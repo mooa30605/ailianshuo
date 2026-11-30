@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>從活動到課程：主任與老師一起發展校訂課程（一小時分享）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Pingtung Paiwan cultural accent refinements + Traditional Chinese typography */
+      --paiwan-ochre: #8c6423;
+      --paiwan-ochre-wash: #efe5cf;
+      --paiwan-teal: #295954;
+      --paiwan-teal-wash: #dce7e3;
+      --paiwan-clay-wash: #f2e1dc;
+      --paiwan-moss-wash: #e0e8dd;
+      --surface-elevated: #faf8f3;
+      --focus-ring-halo: rgb(158 59 43 / 0.18);
+      --subtle-shadow: 0 2px 10px rgb(28 27 24 / 0.05);
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* 3. Shared foundation tokens */
+      --positive: #395c3d;
+      --warning: #8c6423;
+      --focus: #9e3b2b;
+
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .timecode-en {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Kiln Signature 1: Vertical cinnabar catalog stamp */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 0.4375rem;
+      writing-mode: vertical-rl;
+      background: var(--surface-elevated);
+      user-select: none;
+    }
+
+    /* Paiwan cultural motif divider */
+    .paiwan-ribbon {
+      margin-top: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .paiwan-ribbon svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 18px;
+    }
+
+    /* Kiln Signature 2: Washi-stone panel with 2px sumi spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card.is-accent-clay {
+      background: var(--paiwan-clay-wash);
+      border-left-color: var(--tertiary);
+    }
+    .washi-card.is-accent-moss {
+      background: var(--paiwan-moss-wash);
+      border-left-color: var(--secondary);
+    }
+    .washi-card.is-accent-ochre {
+      background: var(--paiwan-ochre-wash);
+      border-left-color: var(--paiwan-ochre);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section framing */
+    .chapter {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Tags & badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .tag.is-clay {
+      border-color: var(--tertiary);
+      background: var(--paiwan-clay-wash);
+      color: var(--tertiary);
+    }
+    .tag.is-teal {
+      border-color: var(--paiwan-teal);
+      background: var(--paiwan-teal-wash);
+      color: var(--paiwan-teal);
+    }
+    .tag.is-ochre {
+      border-color: var(--paiwan-ochre);
+      background: var(--paiwan-ochre-wash);
+      color: var(--paiwan-ochre);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.5625rem 1.125rem;
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+    .btn-subtle {
+      background: var(--surface-elevated);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-subtle.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select {
+      padding-right: 2.25rem;
+    }
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 3px var(--focus-ring-halo);
+    }
+
+    /* Timeline Roadmap (60 min) */
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .roadmap-step {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.25rem;
+      padding: var(--space-sm);
+      min-height: 44px;
+      border: 1px solid transparent;
+      background: var(--surface-elevated);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .roadmap-step:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .roadmap-step.is-active {
+      background: var(--paiwan-moss-wash);
+      border-color: var(--secondary);
+    }
+    .roadmap-step.is-practice {
+      border-top: 2px solid var(--tertiary);
+    }
+    .roadmap-step .rm-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .roadmap-step .rm-title {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .roadmap-step .rm-task {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Workshop Timer Bar */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: 3px solid var(--paiwan-teal);
+      border-radius: var(--rounded);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: 1.625rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      min-width: 5.5ch;
+    }
+
+    /* Tables */
+    .kiln-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-weight: 600;
+      color: var(--on-surface);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: 0.75rem 0.75rem;
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: 0.875rem 0.75rem;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Diagnostic Worksheet (Grid 1) */
+    .diag-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .diag-row.is-hardest {
+      background: var(--paiwan-clay-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    /* Backward design flow */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .flow-node {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .flow-node.is-focal {
+      border-top-color: var(--tertiary);
+      background: var(--paiwan-ochre-wash);
+    }
+
+    /* Checklist cards */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: 0.75rem var(--space-md);
+      min-height: 44px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item.is-checked {
+      background: var(--paiwan-moss-wash);
+      border-color: var(--secondary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Sentence preview */
+    .sentence-preview {
+      padding: var(--space-lg);
+      background: var(--surface-elevated);
+      border: var(--rule-sumi);
+      border-left: 4px solid var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+    .sentence-slot {
+      border-bottom: 1.5px solid var(--tertiary);
+      color: var(--tertiary);
+      padding: 0 0.25rem;
+      font-weight: 600;
+    }
+
+    /* Six learning nodes */
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .node-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .node-card.is-reading {
+      border-left: 3px solid var(--tertiary);
+      background: var(--paiwan-clay-wash);
+    }
+    .node-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Four-step cycle */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .cycle-step {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .cycle-step.is-active {
+      background: var(--paiwan-teal-wash);
+      border-color: var(--paiwan-teal);
+    }
+
+    /* Evidence card discussion steps */
+    .evidence-prompt-card {
+      background: var(--surface-elevated);
+      border: var(--rule-sumi);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .protocol-step {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal box */
+    .reveal-box {
+      background: var(--paiwan-ochre-wash);
+      border: 1px solid var(--paiwan-ochre);
+      border-left: 4px solid var(--paiwan-ochre);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Sustainability matrix interactive rows */
+    .matrix-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+      border-left: 2px solid transparent;
+    }
+    .matrix-card.is-gap {
+      background: var(--paiwan-clay-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    /* Status banner */
+    .status-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.375rem 0.75rem;
+      background: var(--paiwan-moss-wash);
+      color: var(--positive);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Details / Summary */
+    details.appendix {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.appendix summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.appendix summary::-webkit-details-marker {
+      display: none;
+    }
+    .appendix-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 620px) {
+      .diag-row { grid-template-columns: minmax(0, 1fr); }
+      .matrix-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .roadmap-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .two-col-even, .flow-steps, .cycle-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .masthead { grid-template-columns: minmax(0, 1fr); }
+      .seal-stamp { writing-mode: horizontal-tb; justify-self: start; }
+      .roadmap-strip { grid-template-columns: minmax(0, 1fr); }
+      .diag-row { grid-template-columns: minmax(0, 1fr); }
+      .matrix-card { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="timecode-en">PLC WORKSHOP · 60 MIN</span>
+          <span class="tag is-clay">校訂課程研發社群共備手冊</span>
+          <span class="tag is-teal">屏東教育現場對話</span>
+        </div>
+        <h1 class="display">從活動到課程：主任與老師一起發展校訂課程</h1>
+        <p class="subhead-moss">校訂課程是一群人看著學生的學習，一次一次改出來的。</p>
+        <div class="paiwan-ribbon" aria-hidden="true">
+          <svg viewBox="0 0 600 18" preserveAspectRatio="none">
+            <line x1="0" y1="9" x2="600" y2="9" stroke="var(--outline-variant)" stroke-width="1"/>
+            <g fill="none" stroke-width="1.2">
+              <polygon points="18,9 26,3 34,9 26,15" stroke="var(--tertiary)" fill="var(--paiwan-clay-wash)"/>
+              <circle cx="26" cy="9" r="1.8" fill="var(--tertiary)"/>
+              <polygon points="48,9 54,5 60,9 54,13" stroke="var(--paiwan-ochre)" fill="var(--paiwan-ochre-wash)"/>
+              <polygon points="78,9 86,3 94,9 86,15" stroke="var(--secondary)" fill="var(--paiwan-moss-wash)"/>
+              <circle cx="86" cy="9" r="1.8" fill="var(--secondary)"/>
+              <polygon points="108,9 114,5 120,9 114,13" stroke="var(--paiwan-teal)" fill="var(--paiwan-teal-wash)"/>
+              <polygon points="138,9 146,3 154,9 146,15" stroke="var(--tertiary)" fill="var(--paiwan-clay-wash)"/>
+              <circle cx="146" cy="9" r="1.8" fill="var(--tertiary)"/>
+            </g>
+            <line x1="168" y1="9" x2="588" y2="9" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <polygon points="592,9 596,5 600,9 596,13" fill="var(--tertiary)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-label="手冊標記">一小時分享</div>
+    </header>
+
+    <section id="sec-overview" class="chapter" aria-labelledby="h-overview">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">00 · OVERVIEW &amp; ARCHITECTURE</span>
+          <h2 id="h-overview" class="section-title">分享全貌：這一小時，我們一起帶走什麼？</h2>
+        </div>
+        <span class="tag is-ochre">五個核心問題 × 兩次動手練習</span>
+      </div>
+
+      <p>這場分享為想發展校訂課程的主任與老師設計，重點不在一次完成龐大的課程架構，而是帶走一個下週就能開始的小步驟。先看清全貌，再沿著一小時的推進脈絡，把每一段放進團隊的現場討論裡。</p>
+
+      <div class="card-grid">
+        <article class="washi-card is-accent-moss">
+          <div class="timecode-en">TAKEAWAY 01</div>
+          <div class="value">分辨「辦活動」和「上課程」</div>
+          <p class="note">不必從零開始，從學校現有活動出發，回頭追問學生到底需要學什麼。</p>
+        </article>
+        <article class="washi-card is-accent-clay">
+          <div class="timecode-en">TAKEAWAY 02</div>
+          <div class="value">寫出核心提問與學習證據</div>
+          <p class="note">把想教的單元倒過來設計，讓「怎麼知道學生學會了」在動手前就看得見。</p>
+        </article>
+        <article class="washi-card is-accent-ochre">
+          <div class="timecode-en">TAKEAWAY 03</div>
+          <div class="value">用學生證據決定下一步</div>
+          <p class="note">共備議課不打老師分數，而是帶著一項學生作品，和夥伴一起決定改哪裡。</p>
+        </article>
+      </div>
+
+      <div class="washi-card">
+        <div class="section-kicker">團隊分工圖像 · 各自接住彼此的位置</div>
+        <div class="flow-steps">
+          <div class="flow-node is-focal">
+            <span class="tag is-clay">老師</span>
+            <h3 style="margin-top: var(--space-sm); font-size: 1.125rem;">課程設計者</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">聚焦學生學習起點，設計核心提問、任務與評量證據，並在課堂中真實調整。</p>
+          </div>
+          <div class="flow-node">
+            <span class="tag is-teal">主任</span>
+            <h3 style="margin-top: var(--space-sm); font-size: 1.125rem;">排時間、串資源、顧銜接</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">把共備放進行事曆與課表，連結經費、講師與社區夥伴，守住制度紀錄與交接。</p>
+          </div>
+          <div class="flow-node">
+            <span class="tag">校長與行政</span>
+            <h3 style="margin-top: var(--space-sm); font-size: 1.125rem;">在後面支持</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">營造容許試行與修正的信任空間，作為社群往前推動時的穩定後盾。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-kicker">60 分鐘推進節奏 · 點擊任一段落可前往該站討論</div>
+        <nav class="roadmap-strip" aria-label="一小時分享段落導覽">
+          <button type="button" class="roadmap-step is-active" data-target="sec-opening" onclick="jumpToSection('sec-opening', this)">
+            <span class="rm-time">0–5 分</span>
+            <span class="rm-title">開場：聲音問題</span>
+            <span class="rm-task">想一個家鄉聲音</span>
+          </button>
+          <button type="button" class="roadmap-step" data-target="sec-step1" onclick="jumpToSection('sec-step1', this)">
+            <span class="rm-time">5–13 分</span>
+            <span class="rm-title">一、活動到課程</span>
+            <span class="rm-task">兩人診斷學校活動</span>
+          </button>
+          <button type="button" class="roadmap-step is-practice" data-target="sec-step2" onclick="jumpToSection('sec-step2', this)">
+            <span class="rm-time">13–23 分</span>
+            <span class="rm-title">二、設計一個單元</span>
+            <span class="rm-task">練習 1：提問與證據</span>
+          </button>
+          <button type="button" class="roadmap-step" data-target="sec-step3" onclick="jumpToSection('sec-step3', this)">
+            <span class="rm-time">23–38 分</span>
+            <span class="rm-title">三、滿州民謠課</span>
+            <span class="rm-task">聽故事，記借用做法</span>
+          </button>
+          <button type="button" class="roadmap-step is-practice" data-target="sec-step4" onclick="jumpToSection('sec-step4', this)">
+            <span class="rm-time">38–50 分</span>
+            <span class="rm-title">四、一群人改課</span>
+            <span class="rm-task">練習 2：證據卡議課</span>
+          </button>
+          <button type="button" class="roadmap-step" data-target="sec-step5" onclick="jumpToSection('sec-step5', this)">
+            <span class="rm-time">50–55 分</span>
+            <span class="rm-title">五、讓課程走得久</span>
+            <span class="rm-task">對照學校一個缺口</span>
+          </button>
+          <button type="button" class="roadmap-step" data-target="sec-closing" onclick="jumpToSection('sec-closing', this)">
+            <span class="rm-time">55–60 分</span>
+            <span class="rm-title">收束：下週一小步</span>
+            <span class="rm-task">填行動卡與約時間</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="timer-bar" aria-label="現場共備討論計時器">
+        <div>
+          <div class="section-kicker" style="margin-bottom: 2px;">現場帶領計時小幫手</div>
+          <p class="muted" id="timer-label">選擇練習時段，協助現場把握對話節奏</p>
+        </div>
+        <div class="btn-row">
+          <span id="timer-display" class="timer-readout" aria-live="polite">03:00</span>
+          <button type="button" class="btn btn-subtle" onclick="setTimerPreset(3, '活動診斷 / 個人寫作 / 行動卡（3 分鐘）')">3 分</button>
+          <button type="button" class="btn btn-subtle" onclick="setTimerPreset(6, '練習 1：提問與互檢（6 分鐘）')">6 分</button>
+          <button type="button" class="btn btn-subtle" onclick="setTimerPreset(9, '練習 2：證據卡三步議課（9 分鐘）')">9 分</button>
+          <button type="button" id="timer-toggle-btn" class="btn btn-primary" onclick="toggleTimer()">開始計時</button>
+          <button type="button" class="btn" onclick="resetTimer()">重設</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-opening" class="chapter reveal-on-scroll" aria-labelledby="h-opening">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">00–05 MIN · OPENING QUESTION</span>
+          <h2 id="h-opening" class="section-title">開場：滿州只有一種聲音嗎？</h2>
+        </div>
+        <span class="tag">暖身與懸念</span>
+      </div>
+
+      <div class="two-col">
+        <div class="washi-card is-accent-ochre">
+          <div class="section-kicker">先問現場的夥伴</div>
+          <p style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-md);">「說到你的家鄉，你想到什麼聲音？」</p>
+          <div class="field">
+            <label for="input-hometown-sound" class="field-label">記下你腦海裡的第一個家鄉聲音</label>
+            <input id="input-hometown-sound" type="text" class="input" placeholder="例如：海浪拍岸、部落古謠、市場叫賣或客運報站聲…" oninput="updateField('hometownSound', this.value)">
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <span class="muted">快速靈感：</span>
+            <button type="button" class="btn btn-subtle" onclick="fillHometownSound('落山風吹過屋瓦與樹梢的聲音')">落山風聲</button>
+            <button type="button" class="btn btn-subtle" onclick="fillHometownSound('長輩在院子裡聊天與哼唱古謠')">長輩哼唱</button>
+            <button type="button" class="btn btn-subtle" onclick="fillHometownSound('清晨菜市場與漁港的招呼聲')">清晨市集</button>
+          </div>
+        </div>
+
+        <div class="washi-card is-accent-clay">
+          <div class="timecode-en">THE MYSTERY TO SOLVE</div>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.25rem;">留給第三段的懸念</h3>
+          <p style="margin-top: var(--space-sm);">一門從「民謠」出發的七年級校訂課程，期末 701 四組學生的報告主題，卻<strong>沒有一個是民謠</strong>。</p>
+          <p class="muted" style="margin-top: var(--space-sm);">為什麼這沒有偏題，反而被團隊視為重要的收穫？我們在第三段案例現場揭曉。</p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" onclick="jumpToSection('sec-step3-reveal', null)">先記下疑問，看案例揭曉</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-step1" class="chapter reveal-on-scroll" aria-labelledby="h-step1">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">05–13 MIN · FROM ACTIVITY TO CURRICULUM</span>
+          <h2 id="h-step1" class="section-title">一、從活動到課程：校訂課程從哪裡開始？</h2>
+        </div>
+        <span class="tag is-clay">兩人對話（3 分鐘）</span>
+      </div>
+
+      <div class="washi-card is-accent-moss">
+        <p style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 600;">核心原則：先問學生需要學什麼，再決定做什麼活動。</p>
+        <p style="margin-top: var(--space-xs);">學校現有的活動是很好的起點，不必從零開始。關鍵是拿四把尺，把「熱鬧辦完的活動」檢視成「學生帶得走的課程」。</p>
+      </div>
+
+      <div class="card-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 2px;">學員工作單 · 第一格</div>
+            <h3 style="font-size: 1.25rem;">活動診斷：挑一個自己學校的活動，找出最答不出來的那一題</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-subtle" onclick="loadDiagDemo('folk')">代入示範：歲末民謠展演</button>
+            <button type="button" class="btn btn-subtle" onclick="loadDiagDemo('fieldtrip')">代入示範：社區走讀踏查</button>
+            <button type="button" class="btn" onclick="clearDiagDemo()">清空重寫</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: var(--space-md); max-width: 520px;">
+          <label for="input-diag-activity" class="field-label">我想診斷的學校活動</label>
+          <input id="input-diag-activity" type="text" class="input" placeholder="寫下一個你們學校每年都會辦的活動…" oninput="updateField('diagActivity', this.value)">
+        </div>
+
+        <div id="diag-rows" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        </div>
+
+        <div id="diag-summary" class="washi-card" style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <p class="muted" id="diag-summary-text">尚未標記最答不出來的那一題。兩人討論後，可在右側點選最卡關的那一題。</p>
+          <span class="tag is-clay" id="diag-hardest-badge">待標記卡關題</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-step2" class="chapter reveal-on-scroll" aria-labelledby="h-step2">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">13–23 MIN · DESIGNING A UNIT</span>
+          <h2 id="h-step2" class="section-title">二、設計一個單元：想讓學生探究什麼、怎麼知道學會了？</h2>
+        </div>
+        <span class="tag is-clay">練習 1：個人 3 分 ＋ 互檢 3 分</span>
+      </div>
+
+      <div class="two-col-even">
+        <div class="washi-card">
+          <div class="section-kicker">倒著設計順序（說明 4 分）</div>
+          <div class="flow-steps" style="margin-top: var(--space-sm);">
+            <div class="flow-node is-focal">
+              <div class="timecode-en">STEP 01</div>
+              <strong style="display: block; margin-top: 4px;">先定目標</strong>
+              <span class="muted" style="font-size: 0.875rem;">學生要帶走什麼能力與理解？</span>
+            </div>
+            <div class="flow-node">
+              <div class="timecode-en">STEP 02</div>
+              <strong style="display: block; margin-top: 4px;">再找證據</strong>
+              <span class="muted" style="font-size: 0.875rem;">從什麼作品或表現看得出來？</span>
+            </div>
+            <div class="flow-node">
+              <div class="timecode-en">STEP 03</div>
+              <strong style="display: block; margin-top: 4px;">最後排活動</strong>
+              <span class="muted" style="font-size: 0.875rem;">設計支撐探究的學習任務。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="washi-card is-accent-moss">
+          <div class="section-kicker">好提問的三把檢查尺</div>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>答案是否不只一個？</strong>（避開標準答案的是非題）</li>
+            <li><strong>學生的生活經驗用得上嗎？</strong>（能從家庭、部落、社區帶進線索）</li>
+            <li><strong>需要找證據才能回答嗎？</strong>（不能只靠猜測或直接複製）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="washi-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 2px;">學員工作單 · 第二格</div>
+            <h3 style="font-size: 1.25rem;">核心提問與證據組裝台</h3>
+          </div>
+          <button type="button" class="btn btn-subtle" onclick="loadUnitExample()">帶入滿州七年級示例參考</button>
+        </div>
+
+        <div class="card-grid" style="gap: var(--space-md);">
+          <div class="field">
+            <label for="unit-material" class="field-label">1. 透過什麼素材</label>
+            <input id="unit-material" type="text" class="input" placeholder="例如：家鄉歌曲、地方訪談與報導…" oninput="updateUnitField('material', this.value)">
+          </div>
+          <div class="field">
+            <label for="unit-question" class="field-label">2. 探究什麼核心提問</label>
+            <input id="unit-question" type="text" class="input" placeholder="例如：滿州只有一種聲音嗎？" oninput="updateUnitField('question', this.value)">
+          </div>
+          <div class="field">
+            <label for="unit-output" class="field-label">3. 最後能做出什麼</label>
+            <input id="unit-output" type="text" class="input" placeholder="例如：盤點生活聲音並完成主題簡報…" oninput="updateUnitField('output', this.value)">
+          </div>
+          <div class="field">
+            <label for="unit-evidence" class="field-label">4. 從哪項證據知道學會了</label>
+            <input id="unit-evidence" type="text" class="input" placeholder="例如：聲音盤點單、抓錯學習單與口頭報告" oninput="updateUnitField('evidence', this.value)">
+          </div>
+        </div>
+
+        <div id="unit-sentence-preview" class="sentence-preview" style="margin-top: var(--space-lg);">
+          學生透過<span class="sentence-slot" id="slot-material">（素材）</span>，探究<span class="sentence-slot" id="slot-question">（核心提問）</span>，最後能<span class="sentence-slot" id="slot-output">（做出什麼）</span>，我們從<span class="sentence-slot" id="slot-evidence">（哪項證據）</span>知道他學會了。
+        </div>
+
+        <div style="margin-top: var(--space-lg);">
+          <div class="section-kicker">與夥伴互檢（3 分鐘）· 勾選通過的項目</div>
+          <div class="two-col-even" id="peer-check-list" style="gap: var(--space-sm);">
+          </div>
+          <p id="peer-check-feedback" class="muted" style="margin-top: var(--space-sm);">勾選上方四項互檢條件，確認提問與證據是否真正對齊。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-step3" class="chapter reveal-on-scroll" aria-labelledby="h-step3">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">23–38 MIN · CASE STUDY: MANZHOU FOLK SONG</span>
+          <h2 id="h-step3" class="section-title">三、案例：滿州民謠課怎麼長出來？</h2>
+        </div>
+        <span class="tag is-teal">115-1 七年級實施版</span>
+      </div>
+
+      <p>核心態度：<strong>看清楚學生之後，課程敢於調整。</strong>先前的民謠策略重視常練習、敢唱能唱與舞台展演；到了 115-1 七年級，團隊看見現場三個真實條件，決定把課重新定錨。</p>
+
+      <div class="card-grid">
+        <article class="washi-card is-accent-clay">
+          <div class="timecode-en">CONTEXT 01</div>
+          <div class="value">多元背景</div>
+          <p class="note">學生具多元文化背景，生活裡保有古謠、教會、家庭與部落的多元聲音。</p>
+        </article>
+        <article class="washi-card">
+          <div class="timecode-en">CONTEXT 02</div>
+          <div class="value">國小多已彈唱過</div>
+          <p class="note">滿州、永港兩所國小的學生在國小階段多已累積彈唱經驗，國中需要往下一層推進。</p>
+        </article>
+        <article class="washi-card">
+          <div class="timecode-en">CONTEXT 03</div>
+          <div class="value">近十年無藝能教師</div>
+          <p class="note">正視師資條件限制，改以「說故事、記錄、訪談」來傳承在地文化。</p>
+        </article>
+      </div>
+
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 2px;">六個學習節點（7 分鐘）· 核心提問「滿州只有一種聲音嗎？」</div>
+            <p class="muted">閱讀是貫穿整門課的線：節點 1 練擷取與說理，節點 3 練質疑與對照來源。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="filter-all-nodes" class="btn btn-subtle is-active" onclick="setNodeFilter('all')">看全部六個節點</button>
+            <button type="button" id="filter-reading-nodes" class="btn btn-subtle" onclick="setNodeFilter('reading')">只凸顯閱讀主線（節點 1、3）</button>
+          </div>
+        </div>
+
+        <div class="nodes-grid" id="six-nodes-grid">
+        </div>
+      </div>
+
+      <div>
+        <div class="section-kicker">三個可以借用的做法（5 分鐘）· 點選想帶回課堂的靈感</div>
+        <div class="card-grid" id="borrowable-grid">
+        </div>
+      </div>
+
+      <div id="sec-step3-reveal" class="reveal-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <div class="timecode-en" style="color: var(--paiwan-ochre);">ANSWER TO OPENING QUESTION</div>
+            <h3 style="font-size: 1.25rem; margin-top: 2px;">揭曉開場問題：為什麼 701 四組報告都不是民謠，反而是收穫？</h3>
+          </div>
+          <button type="button" id="btn-reveal-mystery" class="btn btn-tertiary" onclick="toggleMysteryReveal()">揭曉課程現場的答案</button>
+        </div>
+        <div id="mystery-answer-panel" class="is-hidden" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--paiwan-ochre);">
+          <p style="font-family: var(--font-headline); font-size: 1.1875rem; font-weight: 600;">四個非民謠的主題，正是學生用作品回答了「不只一種」。</p>
+          <p class="muted" style="margin-top: var(--space-xs);">當老師願意先說自己的日常歌聲、開放學生盤點生活裡的聲音，原本可能害羞或覺得自己不會唱的孩子，也能把家庭、部落與土地的聲音帶進教室，完成真正的文化連結與表達。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-step4" class="chapter reveal-on-scroll" aria-labelledby="h-step4">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">38–50 MIN · LESSON STUDY &amp; EVIDENCE</span>
+          <h2 id="h-step4" class="section-title">四、一群人改課：老師怎麼一起看課、改課？</h2>
+        </div>
+        <span class="tag is-clay">練習 2：看證據卡議課（9 分鐘）</span>
+      </div>
+
+      <div class="washi-card is-accent-moss">
+        <p style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 600;">社群公約：大家看的是學生的學習，不是打老師分數。</p>
+        <p class="muted" style="margin-top: var(--space-xs);">起步不需要很多人，1–3 人就可以組成彈性小組。點選下方循環步驟，確認每一次共備與議課的分工焦點。</p>
+      </div>
+
+      <div>
+        <div class="cycle-grid" id="cycle-grid">
+        </div>
+        <div id="cycle-detail" class="washi-card" style="margin-top: var(--space-md);">
+        </div>
+      </div>
+
+      <div class="evidence-prompt-card">
+        <div class="timecode-en">EVIDENCE CARD · 3–4 人一組討論（9 分鐘）</div>
+        <h3 style="font-size: 1.3125rem; margin-top: var(--space-xs);">現場真實證據卡：從學生回答看見斷點</h3>
+        <p style="font-family: var(--font-headline); font-size: 1.1875rem; margin-top: var(--space-sm); padding: var(--space-md); background: var(--surface-container-low); border-radius: var(--rounded);">
+          「課裡教過 AI 查證。後來回答『哪些事不能交給 AI』時，13 位學生全都寫個資或隱私，幾乎沒人寫查證或判斷。」
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg);">
+          <div class="protocol-step">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">第 1 步（2 分）｜我們看到什麼？先不給建議。</strong>
+              <span class="tag">只描述事實</span>
+            </div>
+            <div class="field">
+              <label for="ev-step1" class="field-label">組內觀察到的學生學習現象</label>
+              <textarea id="ev-step1" class="textarea" placeholder="練習把「應該怎麼教」先放一邊，只寫出 13 位學生的反應呈現什麼現象…" oninput="updateField('evStep1', this.value)"></textarea>
+            </div>
+          </div>
+
+          <div class="protocol-step">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">第 2 步（3 分）｜可能的原因有哪兩種以上？還缺什麼證據？</strong>
+              <span class="tag is-ochre">多向歸因</span>
+            </div>
+            <div class="two-col-even" style="gap: var(--space-md);">
+              <div class="field">
+                <label for="ev-step2-reasons" class="field-label">兩種以上的可能原因</label>
+                <textarea id="ev-step2-reasons" class="textarea" placeholder="例如：題目問法讓學生聯想到資安、或課堂查證練習太短未形成遷移…" oninput="updateField('evStep2Reasons', this.value)"></textarea>
+              </div>
+              <div class="field">
+                <label for="ev-step2-missing" class="field-label">還缺什麼證據才能確認？</label>
+                <textarea id="ev-step2-missing" class="textarea" placeholder="例如：回頭看原本抓錯學習單的表現、或追問學生當時怎麼想…" oninput="updateField('evStep2Missing', this.value)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="protocol-step">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+              <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">第 3 步（4 分）｜如果只改一個地方，改哪裡？改完看什麼？</strong>
+              <span class="tag is-clay">聚焦單點微調</span>
+            </div>
+            <div class="field">
+              <label for="ev-step3" class="field-label">下一堂課只改這一個設計，以及預期回收的證據</label>
+              <textarea id="ev-step3" class="textarea" placeholder="寫下只改哪個提問或步驟，以及改完後要看學生寫出什麼…" oninput="updateField('evStep3', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-linen);">
+          <button type="button" id="btn-reveal-reflection" class="btn btn-subtle" onclick="toggleReflectionReveal()">討論後展開：原課程團隊的反思方向</button>
+          <div id="reflection-panel" class="is-hidden washi-card is-accent-ochre" style="margin-top: var(--space-md);">
+            <div class="timecode-en">ORIGINAL TEAM REFLECTION</div>
+            <p style="margin-top: var(--space-xs); font-weight: 500;">「之後每次用 AI，可以多問『你怎麼知道是對的？』。這是下一輪可以試的方向，成效還要再看。」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-step5" class="chapter reveal-on-scroll" aria-labelledby="h-step5">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">50–55 MIN · INSTITUTIONAL SUSTAINABILITY</span>
+          <h2 id="h-step5" class="section-title">五、讓課程走得久：換了人，課程還在嗎？</h2>
+        </div>
+        <span class="tag is-teal">對照自己學校的一個缺口</span>
+      </div>
+
+      <p>核心原則：<strong>課程要留在團隊裡，不只留在某一個人身上。</strong>檢視「時間、資源、紀錄、交接」四個環節，標記出你們學校目前最需要優先補上的那一塊。</p>
+
+      <div class="card-wrapper" style="border-top: var(--rule-sumi); border-bottom: var(--rule-sumi);">
+        <div id="sustainability-matrix">
+        </div>
+      </div>
+
+      <div id="gap-advice-box" class="washi-card is-accent-clay is-hidden">
+        <div class="timecode-en">SCHOOL GAP FOCUS</div>
+        <h3 id="gap-advice-title" style="font-size: 1.1875rem; margin-top: 2px;"></h3>
+        <p id="gap-advice-body" class="muted" style="margin-top: var(--space-xs);"></p>
+      </div>
+    </section>
+
+    <section id="sec-closing" class="chapter reveal-on-scroll" aria-labelledby="h-closing">
+      <div class="chapter-head">
+        <div>
+          <span class="timecode-en">55–60 MIN · NEXT WEEK'S SMALL STEP</span>
+          <h2 id="h-closing" class="section-title">收束：下週的一小步，我從哪裡開始？</h2>
+        </div>
+        <span class="tag is-clay">填卡 3 分 ＋ 互相說出來 2 分</span>
+      </div>
+
+      <div class="washi-card is-accent-ochre">
+        <p style="font-family: var(--font-headline); font-size: 1.375rem; font-weight: 600;">「先開始試，再持續試。你的學校，還有哪些聲音沒被聽見？」</p>
+      </div>
+
+      <div class="washi-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 2px;">學員工作單 · 第三格</div>
+            <h3 style="font-size: 1.25rem;">下週行動卡：和一位夥伴約定一個具體的起點</h3>
+          </div>
+          <span class="status-inline" id="save-status-badge">筆記只存在這台裝置</span>
+        </div>
+
+        <div class="two-col-even" style="gap: var(--space-md);">
+          <div class="field">
+            <label for="act-problem" class="field-label">我想處理的一個學習問題</label>
+            <input id="act-problem" type="text" class="input" placeholder="例如：學生做簡報常直接複製文字，不會查證來源" oninput="updateActionField('problem', this.value)">
+          </div>
+          <div class="field">
+            <label for="act-first-try" class="field-label">只先試的一件事</label>
+            <input id="act-first-try" type="text" class="input" placeholder="例如：在下次任務裡加進「圈出一個疑點」" oninput="updateActionField('firstTry', this.value)">
+          </div>
+          <div class="field">
+            <label for="act-partner" class="field-label">我要找的一位夥伴</label>
+            <input id="act-partner" type="text" class="input" placeholder="例如：同年級導師或教學組／教務主任" oninput="updateActionField('partner', this.value)">
+          </div>
+          <div class="field">
+            <label for="act-time" class="field-label">第一次共備的日期與時間</label>
+            <input id="act-time" type="text" class="input" placeholder="例如：下週三上午 10:10 空堂" oninput="updateActionField('meetingTime', this.value)">
+          </div>
+        </div>
+        <div class="field" style="margin-top: var(--space-md);">
+          <label for="act-evidence" class="field-label">要收的一項學生證據</label>
+          <input id="act-evidence" type="text" class="input" placeholder="例如：拍下 5 位學生的抓錯學習單帶去共備桌討論" oninput="updateActionField('evidence', this.value)">
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-linen); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div class="muted" id="completion-readout">工作單紀錄狀態：尚未填寫完成</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportWorksheet()">匯出完整工作單 (.txt)</button>
+            <button type="button" class="btn" onclick="toggleSummaryPreview()">預覽討論整理</button>
+            <button type="button" id="btn-reset-all" class="btn" onclick="handleResetAll(this)">重設工作單</button>
+          </div>
+        </div>
+
+        <div id="export-feedback" class="muted" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+
+        <div id="summary-preview-box" class="is-hidden" style="margin-top: var(--space-md);">
+          <div class="field">
+            <label for="summary-preview-text" class="field-label">社群討論工作單整理（可複製帶走）</label>
+            <textarea id="summary-preview-text" class="textarea" rows="12" readonly style="font-family: var(--font-label); font-size: 0.875rem;"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'curriculum-share-v1';
+      window.notebookAppApi = {
+        getAppState: async function () {
+          try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+        },
+        setAppState: async function (state) { localStorage.setItem(KEY, JSON.stringify(state)); },
+        triggerFileDownload: function (file) {
+          var url = URL.createObjectURL(new Blob(['\ufeff' + file.content], { type: 'text/plain;charset=utf-8' }));
+          var a = document.createElement('a');
+          a.href = url; a.download = file.filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+      };
+    })();
+  </script>
+  <script>
+    const DIAG_QUESTIONS = [
+      { id: `q1`, title: `1. 學生為什麼想學？`, hint: `動機與生活連結` },
+      { id: `q2`, title: `2. 這門課要回答什麼問題？`, hint: `核心探究問題` },
+      { id: `q3`, title: `3. 學生帶得走什麼能力？`, hint: `可遷移的素養或技能` },
+      { id: `q4`, title: `4. 看什麼證據，知道他學會了？`, hint: `看得見的作品或表現` }
+    ];
+
+    const PEER_CHECKS = [
+      { id: `c1`, label: `答案不只一個` },
+      { id: `c2`, label: `學生的生活經驗用得上` },
+      { id: `c3`, label: `要找證據才能回答` },
+      { id: `c4`, label: `證據真的看得出目標有沒有達成` }
+    ];
+
+    const SIX_NODES = [
+      {
+        num: `01`,
+        name: `聽見`,
+        action: `先讀題再看《滿州女士》，擷取訊息並說理由`,
+        evidence: `觀影學習單`,
+        reading: true,
+        readingNote: `閱讀主線：擷取訊息與說理`
+      },
+      {
+        num: `02`,
+        name: `生成`,
+        action: `用提示詞讓 AI 生圖、做故事，比較結果`,
+        evidence: `作品牆`,
+        reading: false,
+        readingNote: ``
+      },
+      {
+        num: `03`,
+        name: `查證`,
+        action: `圈出 AI 文章的疑點，再讀原始報導對照`,
+        evidence: `抓錯學習單`,
+        reading: true,
+        readingNote: `閱讀主線：質疑與對照來源`
+      },
+      {
+        num: `04`,
+        name: `連結`,
+        action: `盤點自己生活裡的家鄉聲音並發表`,
+        evidence: `聲音盤點單`,
+        reading: false,
+        readingNote: ``
+      },
+      {
+        num: `05`,
+        name: `表達`,
+        action: `規劃四頁簡報，檢查 AI 圖片`,
+        evidence: `企劃單、檢查表`,
+        reading: false,
+        readingNote: ``
+      },
+      {
+        num: `06`,
+        name: `分享`,
+        action: `畫學習時間軸，上台報告`,
+        evidence: `時間軸、口頭報告`,
+        reading: false,
+        readingNote: ``
+      }
+    ];
+
+    const BORROWABLE = [
+      {
+        id: `b1`,
+        title: `1. 老師先說自己的故事`,
+        body: `老師分享搭客運回恆春時聽到的歌。這個示範讓學生敢談「不夠正式」的聲音，例如阿嬤罵人。`
+      },
+      {
+        id: `b2`,
+        title: `2. 在地經驗可以用來查證`,
+        body: `學生質疑 AI 文章：「男性也有在唱，我們學校年輕人也在學。」生活經驗成為比對資料的第一把尺。`
+      },
+      {
+        id: `b3`,
+        title: `3. 從斷言變成提問`,
+        body: `一組原本寫下對性別地位的斷言，簡報最後改成問句，以「尊重與理解」收尾。`
+      }
+    ];
+
+    const CYCLE_STEPS = [
+      {
+        id: `step1`,
+        label: `01 共備`,
+        summary: `說清楚這節課要看什麼證據。`,
+        detail: `入班前不需要寫滿完美劇本，而是夥伴先對齊「這節課最想看到學生產出什麼證據」。`
+      },
+      {
+        id: `step2`,
+        label: `02 觀課`,
+        summary: `記錄學生做了什麼、說了什麼。`,
+        detail: `觀課者的眼睛聚焦在學生身上，記下原話、停頓或卡關的地方，而不是評斷授課老師表現。`
+      },
+      {
+        id: `step3`,
+        label: `03 議課`,
+        summary: `談證據、卡關與原因。`,
+        detail: `先把「我建議你可以…」收起來，大家一起看蒐集到的學生證據，討論背後可能的兩種以上原因。`
+      },
+      {
+        id: `step4`,
+        label: `04 再共備`,
+        summary: `改一個地方，帶進下一堂課。`,
+        detail: `每次只決定改一個地方（一個提問、一張學習單或一個檢核點），帶進下一堂課再驗證。`
+      }
+    ];
+
+    const SUSTAIN_ROWS = [
+      {
+        id: `time`,
+        aspect: `時間`,
+        director: `把共備排進行事曆與課表`,
+        teacher: `每次帶一件學生作品來談`,
+        advice: `如果最缺的是「時間」，建議主任先把一學期兩到三次的固定共備時段排進課表空堂，老師只要帶著一件沒改完的學生作品來即可，大幅降低開會負擔。`
+      },
+      {
+        id: `resource`,
+        aspect: `資源`,
+        director: `串連經費、講師與社區夥伴`,
+        teacher: `提出課程真正需要的支援`,
+        advice: `如果最缺的是「資源」，建議先從校內「目前想解決的學生問題」出發，由老師具體寫出缺的是哪一段文化田調或材料支援，主任再對準計畫經費與社區耆老。`
+      },
+      {
+        id: `record`,
+        aspect: `紀錄`,
+        director: `建立共用資料夾與檔名規則`,
+        teacher: `留下教案、評量、修改理由`,
+        advice: `如果最缺的是「紀錄」，先不要急著寫華麗手冊，先統一共用資料夾與檔名規則，並在教案最後留一欄「為什麼這樣改」，下一位老師才看得懂脈絡。`
+      },
+      {
+        id: `handover`,
+        aspect: `交接`,
+        director: `安排準接手者入班與交接說明`,
+        teacher: `寫一頁交接：上到哪、卡在哪、找誰幫忙`,
+        advice: `如果最缺的是「交接」，學期中就可安排準接手教師入班觀課一次，期末用一頁講清楚「上到哪、學生卡在哪、文化上找誰幫忙」，課程就不會隨人員異動消失。`
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        hometownSound: ``,
+        diagActivity: ``,
+        diagAnswers: {
+          q1: { current: ``, need: `` },
+          q2: { current: ``, need: `` },
+          q3: { current: ``, need: `` },
+          q4: { current: ``, need: `` }
+        },
+        diagHardest: ``,
+        unit: {
+          material: ``,
+          question: ``,
+          output: ``,
+          evidence: ``
+        },
+        peerChecks: { c1: false, c2: false, c3: false, c4: false },
+        nodeFilter: `all`,
+        borrowed: [],
+        mysteryRevealed: false,
+        activeCycleStep: `step1`,
+        evStep1: ``,
+        evStep2Reasons: ``,
+        evStep2Missing: ``,
+        evStep3: ``,
+        reflectionRevealed: false,
+        schoolGap: ``,
+        action: {
+          problem: ``,
+          firstTry: ``,
+          partner: ``,
+          meetingTime: ``,
+          evidence: ``
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+    let saveTimerId = null;
+    let timerSeconds = 180;
+    let timerIntervalId = null;
+    let timerRunning = false;
+
+    function getApi() {
+      return typeof window.notebookAppApi !== `undefined` ? window.notebookAppApi : null;
+    }
+
+    function scheduleSave() {
+      const badge = document.getElementById(`save-status-badge`);
+      if (badge) badge.textContent = `正在保存…`;
+      if (saveTimerId) clearTimeout(saveTimerId);
+      saveTimerId = setTimeout(async () => {
+        const api = getApi();
+        if (api && typeof api.setAppState === `function`) {
+          try {
+            await api.setAppState(appState);
+          } catch (e) {
+            /* ignore transient storage error */
+          }
+        }
+        const b = document.getElementById(`save-status-badge`);
+        if (b) b.textContent = `已儲存在這台裝置`;
+        updateCompletionReadout();
+      }, 220);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* Navigation & Timer */
+    function jumpToSection(targetId, btnEl) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      if (btnEl) {
+        document.querySelectorAll(`.roadmap-step`).forEach(el => el.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function renderTimer() {
+      const el = document.getElementById(`timer-display`);
+      if (el) el.textContent = formatTime(timerSeconds);
+    }
+
+    function setTimerPreset(minutes, labelText) {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      timerRunning = false;
+      timerSeconds = minutes * 60;
+      renderTimer();
+      const label = document.getElementById(`timer-label`);
+      if (label) label.textContent = labelText;
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (btn) btn.textContent = `開始計時`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById(`timer-toggle-btn`);
+      if (timerRunning) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+        timerRunning = false;
+        if (btn) btn.textContent = `繼續計時`;
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 180;
+      timerRunning = true;
+      if (btn) btn.textContent = `暫停`;
+      timerIntervalId = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          renderTimer();
+        } else {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+          timerRunning = false;
+          if (btn) btn.textContent = `時間到（重設）`;
+          const label = document.getElementById(`timer-label`);
+          if (label) label.textContent = `討論時間結束，可邀請夥伴分享剛才的一句發現`;
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      setTimerPreset(3, `選擇練習時段，協助現場把握對話節奏`);
+    }
+
+    /* Field updaters */
+    function updateField(key, val) {
+      appState[key] = val;
+      scheduleSave();
+    }
+
+    function fillHometownSound(text) {
+      appState.hometownSound = text;
+      const input = document.getElementById(`input-hometown-sound`);
+      if (input) input.value = text;
+      scheduleSave();
+    }
+
+    /* Grid 1: Activity Diagnosis */
+    function renderDiagRows() {
+      const container = document.getElementById(`diag-rows`);
+      if (!container) return;
+      container.innerHTML = DIAG_QUESTIONS.map(q => {
+        const ans = appState.diagAnswers[q.id] || { current: ``, need: `` };
+        const isHardest = appState.diagHardest === q.id;
+        return `
+          <div class="diag-row ${isHardest ? `is-hardest` : ``}">
+            <div>
+              <div style="font-family: var(--font-headline); font-weight: 600; font-size: 1rem;">${escapeHtml(q.title)}</div>
+              <div class="muted" style="font-size: 0.8125rem;">${escapeHtml(q.hint)}</div>
+            </div>
+            <div class="field">
+              <label for="diag-cur-${q.id}" class="field-label">目前的回答</label>
+              <input id="diag-cur-${q.id}" type="text" class="input" value="${escapeHtml(ans.current)}" placeholder="目前怎麼做或怎麼說…" oninput="updateDiagAnswer('${q.id}', 'current', this.value)">
+            </div>
+            <div class="field">
+              <label for="diag-need-${q.id}" class="field-label">還要補什麼</label>
+              <input id="diag-need-${q.id}" type="text" class="input" value="${escapeHtml(ans.need)}" placeholder="還缺少的線索或設計…" oninput="updateDiagAnswer('${q.id}', 'need', this.value)">
+            </div>
+            <button type="button" class="btn ${isHardest ? `btn-tertiary` : `btn-subtle`}" onclick="toggleHardest('${q.id}')">
+              ${isHardest ? `最答不出來` : `標記這題`}
+            </button>
+          </div>
+        `;
+      }).join(``);
+      updateDiagSummary();
+    }
+
+    function updateDiagAnswer(qId, part, val) {
+      if (!appState.diagAnswers[qId]) appState.diagAnswers[qId] = { current: ``, need: `` };
+      appState.diagAnswers[qId][part] = val;
+      scheduleSave();
+    }
+
+    function toggleHardest(qId) {
+      appState.diagHardest = appState.diagHardest === qId ? `` : qId;
+      renderDiagRows();
+      scheduleSave();
+    }
+
+    function updateDiagSummary() {
+      const textEl = document.getElementById(`diag-summary-text`);
+      const badgeEl = document.getElementById(`diag-hardest-badge`);
+      if (!textEl || !badgeEl) return;
+      const found = DIAG_QUESTIONS.find(q => q.id === appState.diagHardest);
+      if (found) {
+        const act = appState.diagActivity ? `「${appState.diagActivity}」` : `這項活動`;
+        textEl.textContent = `${act}目前最答不出來的是「${found.title}」——這正是活動轉型成課程的第一個切入點。`;
+        badgeEl.textContent = `已標記：${found.hint}`;
+      } else {
+        textEl.textContent = `尚未標記最答不出來的那一題。兩人討論後，可在右側點選最卡關的那一題。`;
+        badgeEl.textContent = `待標記卡關題`;
+      }
+    }
+
+    function loadDiagDemo(preset) {
+      if (preset === `folk`) {
+        appState.diagActivity = `校慶／歲末民謠舞台展演（示範情境）`;
+        appState.diagAnswers = {
+          q1: { current: `有舞台表演機會、練習熟練度`, need: `尚未連結學生生活裡真正關心的聲音` },
+          q2: { current: `尚未設定具體探究提問`, need: `補上「為什麼唱、誰在聽」的核心問題` },
+          q3: { current: `敢上台、能完整彈唱一首歌`, need: `增加資料查證、訪談記錄與表達能力` },
+          q4: { current: `只看比賽或展演當天是否順利`, need: `設計日常課堂就能看見的學習單與盤點表` }
+        };
+        appState.diagHardest = `q2`;
+      } else {
+        appState.diagActivity = `社區走讀與戶外踏查（示範情境）`;
+        appState.diagAnswers = {
+          q1: { current: `離開教室、體驗新鮮環境`, need: `踏查前先讓學生從自己的家鄉經驗提出疑問` },
+          q2: { current: `只安排參觀路線，未定探究核心問題`, need: `先設定一個沒有標準答案的地方提問` },
+          q3: { current: `認識幾個地名與導覽故事`, need: `練習做筆記摘要與對照不同說法` },
+          q4: { current: `只有活動大合照與心得單`, need: `改用具體觀察證據與小組整理報告` }
+        };
+        appState.diagHardest = `q4`;
+      }
+      const actInput = document.getElementById(`input-diag-activity`);
+      if (actInput) actInput.value = appState.diagActivity;
+      renderDiagRows();
+      scheduleSave();
+    }
+
+    function clearDiagDemo() {
+      appState.diagActivity = ``;
+      appState.diagAnswers = {
+        q1: { current: ``, need: `` },
+        q2: { current: ``, need: `` },
+        q3: { current: ``, need: `` },
+        q4: { current: ``, need: `` }
+      };
+      appState.diagHardest = ``;
+      const actInput = document.getElementById(`input-diag-activity`);
+      if (actInput) actInput.value = ``;
+      renderDiagRows();
+      scheduleSave();
+    }
+
+    /* Grid 2: Unit Design */
+    function updateUnitField(key, val) {
+      appState.unit[key] = val;
+      renderUnitSentence();
+      scheduleSave();
+    }
+
+    function renderUnitSentence() {
+      const m = document.getElementById(`slot-material`);
+      const q = document.getElementById(`slot-question`);
+      const o = document.getElementById(`slot-output`);
+      const e = document.getElementById(`slot-evidence`);
+      if (m) m.textContent = appState.unit.material.trim() || `（素材）`;
+      if (q) q.textContent = appState.unit.question.trim() || `（核心提問）`;
+      if (o) o.textContent = appState.unit.output.trim() || `（做出什麼）`;
+      if (e) e.textContent = appState.unit.evidence.trim() || `（哪項證據）`;
+    }
+
+    function loadUnitExample() {
+      appState.unit = {
+        material: `《滿州女士》、AI 報導對照與生活聲音記錄`,
+        question: `滿州只有一種聲音嗎？`,
+        output: `規劃四頁簡報並畫出學習時間軸上台分享`,
+        evidence: `觀影學習單、抓錯學習單、聲音盤點單與口頭報告`
+      };
+      const mIn = document.getElementById(`unit-material`);
+      const qIn = document.getElementById(`unit-question`);
+      const oIn = document.getElementById(`unit-output`);
+      const eIn = document.getElementById(`unit-evidence`);
+      if (mIn) mIn.value = appState.unit.material;
+      if (qIn) qIn.value = appState.unit.question;
+      if (oIn) oIn.value = appState.unit.output;
+      if (eIn) eIn.value = appState.unit.evidence;
+      renderUnitSentence();
+      scheduleSave();
+    }
+
+    function renderPeerChecks() {
+      const list = document.getElementById(`peer-check-list`);
+      if (!list) return;
+      list.innerHTML = PEER_CHECKS.map(item => {
+        const checked = !!appState.peerChecks[item.id];
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="togglePeerCheck('${item.id}', this.checked)">
+            <span>${escapeHtml(item.label)}</span>
+          </label>
+        `;
+      }).join(``);
+      const count = PEER_CHECKS.filter(i => appState.peerChecks[i.id]).length;
+      const fb = document.getElementById(`peer-check-feedback`);
+      if (fb) {
+        if (count === 4) {
+          fb.textContent = `四項互檢全數通過！這是一組兼具開放性、生活連結與實證檢核的單元起點。`;
+        } else if (count > 0) {
+          fb.textContent = `目前通過 ${count} / 4 項；建議和夥伴看一看未勾選的那一項，微調提問或證據的說法。`;
+        } else {
+          fb.textContent = `勾選上方四項互檢條件，確認提問與證據是否真正對齊。`;
+        }
+      }
+    }
+
+    function togglePeerCheck(id, val) {
+      appState.peerChecks[id] = !!val;
+      renderPeerChecks();
+      scheduleSave();
+    }
+
+    /* Step 3: Six Nodes & Borrowable Practices */
+    function renderSixNodes() {
+      const grid = document.getElementById(`six-nodes-grid`);
+      if (!grid) return;
+      const onlyReading = appState.nodeFilter === `reading`;
+      grid.innerHTML = SIX_NODES.map(n => {
+        const dimmed = onlyReading && !n.reading;
+        return `
+          <article class="node-card ${n.reading ? `is-reading` : ``} ${dimmed ? `is-dimmed` : ``}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="timecode-en">NODE ${n.num}</span>
+              ${n.reading ? `<span class="tag is-clay">${escapeHtml(n.readingNote)}</span>` : `<span class="tag">學習節點</span>`}
+            </div>
+            <h3 style="font-size: 1.25rem;">${escapeHtml(n.name)}</h3>
+            <p style="font-size: 0.9375rem;"><strong>學生做什麼：</strong>${escapeHtml(n.action)}</p>
+            <div class="muted" style="margin-top: auto; padding-top: var(--space-xs); border-top: var(--rule-linen);">
+              <strong>留下的證據：</strong>${escapeHtml(n.evidence)}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      const btnAll = document.getElementById(`filter-all-nodes`);
+      const btnRead = document.getElementById(`filter-reading-nodes`);
+      if (btnAll) btnAll.classList.toggle(`is-active`, !onlyReading);
+      if (btnRead) btnRead.classList.toggle(`is-active`, onlyReading);
+    }
+
+    function setNodeFilter(mode) {
+      appState.nodeFilter = mode;
+      renderSixNodes();
+      scheduleSave();
+    }
+
+    function renderBorrowable() {
+      const grid = document.getElementById(`borrowable-grid`);
+      if (!grid) return;
+      grid.innerHTML = BORROWABLE.map(b => {
+        const picked = Array.isArray(appState.borrowed) && appState.borrowed.includes(b.id);
+        return `
+          <article class="washi-card ${picked ? `is-accent-moss` : ``}" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <h3 style="font-size: 1.125rem;">${escapeHtml(b.title)}</h3>
+            <p class="muted" style="flex: 1;">${escapeHtml(b.body)}</p>
+            <button type="button" class="btn ${picked ? `btn-primary` : `btn-subtle`}" onclick="toggleBorrow('${b.id}')">
+              ${picked ? `已記下這個做法` : `記下這個想借用的做法`}
+            </button>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleBorrow(id) {
+      if (!Array.isArray(appState.borrowed)) appState.borrowed = [];
+      const idx = appState.borrowed.indexOf(id);
+      if (idx >= 0) appState.borrowed.splice(idx, 1);
+      else appState.borrowed.push(id);
+      renderBorrowable();
+      scheduleSave();
+    }
+
+    function toggleMysteryReveal() {
+      appState.mysteryRevealed = !appState.mysteryRevealed;
+      renderMysteryReveal();
+      scheduleSave();
+    }
+
+    function renderMysteryReveal() {
+      const panel = document.getElementById(`mystery-answer-panel`);
+      const btn = document.getElementById(`btn-reveal-mystery`);
+      if (panel) panel.classList.toggle(`is-hidden`, !appState.mysteryRevealed);
+      if (btn) btn.textContent = appState.mysteryRevealed ? `收起揭曉內容` : `揭曉課程現場的答案`;
+    }
+
+    /* Step 4: Four-step Cycle & Reflection */
+    function renderCycle() {
+      const grid = document.getElementById(`cycle-grid`);
+      const detail = document.getElementById(`cycle-detail`);
+      if (!grid || !detail) return;
+      grid.innerHTML = CYCLE_STEPS.map(s => {
+        const active = appState.activeCycleStep === s.id;
+        return `
+          <button type="button" class="cycle-step ${active ? `is-active` : ``}" onclick="selectCycleStep('${s.id}')">
+            <span class="timecode-en">${escapeHtml(s.label)}</span>
+            <span style="font-family: var(--font-headline); font-weight: 600; font-size: 1rem;">${escapeHtml(s.summary)}</span>
+          </button>
+        `;
+      }).join(``);
+      const current = CYCLE_STEPS.find(s => s.id === appState.activeCycleStep) || CYCLE_STEPS[0];
+      detail.innerHTML = `
+        <div class="section-kicker" style="margin-bottom: 4px;">${escapeHtml(current.label)} · 進行重點</div>
+        <p style="font-weight: 500;">${escapeHtml(current.detail)}</p>
+      `;
+    }
+
+    function selectCycleStep(id) {
+      appState.activeCycleStep = id;
+      renderCycle();
+      scheduleSave();
+    }
+
+    function toggleReflectionReveal() {
+      appState.reflectionRevealed = !appState.reflectionRevealed;
+      renderReflectionReveal();
+      scheduleSave();
+    }
+
+    function renderReflectionReveal() {
+      const panel = document.getElementById(`reflection-panel`);
+      const btn = document.getElementById(`btn-reveal-reflection`);
+      if (panel) panel.classList.toggle(`is-hidden`, !appState.reflectionRevealed);
+      if (btn) btn.textContent = appState.reflectionRevealed ? `收起原課程團隊反思` : `討論後展開：原課程團隊的反思方向`;
+    }
+
+    /* Step 5: Sustainability Matrix */
+    function renderSustainability() {
+      const container = document.getElementById(`sustainability-matrix`);
+      const adviceBox = document.getElementById(`gap-advice-box`);
+      const adviceTitle = document.getElementById(`gap-advice-title`);
+      const adviceBody = document.getElementById(`gap-advice-body`);
+      if (!container) return;
+
+      container.innerHTML = SUSTAIN_ROWS.map(r => {
+        const isGap = appState.schoolGap === r.id;
+        return `
+          <div class="matrix-card ${isGap ? `is-gap` : ``}">
+            <div>
+              <span class="tag ${isGap ? `is-clay` : ``}">要顧的事</span>
+              <h3 style="font-size: 1.25rem; margin-top: 4px;">${escapeHtml(r.aspect)}</h3>
+            </div>
+            <div>
+              <div class="muted" style="font-size: 0.8125rem;">主任可以做</div>
+              <div style="font-weight: 500;">${escapeHtml(r.director)}</div>
+            </div>
+            <div>
+              <div class="muted" style="font-size: 0.8125rem;">老師可以做</div>
+              <div style="font-weight: 500;">${escapeHtml(r.teacher)}</div>
+            </div>
+            <button type="button" class="btn ${isGap ? `btn-tertiary` : `btn-subtle`}" onclick="selectSchoolGap('${r.id}')">
+              ${isGap ? `本校目前缺口` : `標記為本校缺口`}
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      const selected = SUSTAIN_ROWS.find(r => r.id === appState.schoolGap);
+      if (adviceBox && adviceTitle && adviceBody) {
+        if (selected) {
+          adviceBox.classList.remove(`is-hidden`);
+          adviceTitle.textContent = `先補上「${selected.aspect}」這一塊的起步建議`;
+          adviceBody.textContent = selected.advice;
+        } else {
+          adviceBox.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function selectSchoolGap(id) {
+      appState.schoolGap = appState.schoolGap === id ? `` : id;
+      renderSustainability();
+      scheduleSave();
+    }
+
+    /* Step 6: Action Card & Export */
+    function updateActionField(key, val) {
+      appState.action[key] = val;
+      scheduleSave();
+    }
+
+    function updateCompletionReadout() {
+      const readout = document.getElementById(`completion-readout`);
+      if (!readout) return;
+      const parts = [
+        Boolean(appState.diagActivity.trim() || appState.diagHardest),
+        Boolean(appState.unit.question.trim() && appState.unit.evidence.trim()),
+        Boolean(appState.evStep1.trim() || appState.evStep3.trim()),
+        Boolean(appState.action.problem.trim() && appState.action.firstTry.trim())
+      ];
+      const done = parts.filter(Boolean).length;
+      readout.textContent = `工作單四大紀錄進度：已完成 ${done} / 4 個核心區塊`;
+    }
+
+    function buildWorksheetText() {
+      const lines = [];
+      lines.push(`【從活動到課程：主任與老師一起發展校訂課程｜社群工作單整理】`);
+      lines.push(`核心主線：校訂課程是一群人看著學生的學習，一次一次改出來的。`);
+      lines.push(``);
+      lines.push(`■ 開場暖身｜家鄉聲音：${appState.hometownSound || `（未填寫）`}`);
+      lines.push(``);
+      lines.push(`■ 第一格｜活動診斷`);
+      lines.push(`想診斷的活動：${appState.diagActivity || `（未填寫）`}`);
+      DIAG_QUESTIONS.forEach(q => {
+        const a = appState.diagAnswers[q.id] || { current: ``, need: `` };
+        const mark = appState.diagHardest === q.id ? ` [最答不出來]` : ``;
+        lines.push(`- ${q.title}${mark}`);
+        lines.push(`  目前的回答：${a.current || `（未填寫）`}`);
+        lines.push(`  還要補什麼：${a.need || `（未填寫）`}`);
+      });
+      lines.push(``);
+      lines.push(`■ 第二格｜核心提問與證據`);
+      lines.push(`學生透過「${appState.unit.material || `＿＿`}」，探究「${appState.unit.question || `＿＿`}」，最後能「${appState.unit.output || `＿＿`}」，我們從「${appState.unit.evidence || `＿＿`}」知道他學會了。`);
+      const passed = PEER_CHECKS.filter(c => appState.peerChecks[c.id]).map(c => c.label);
+      lines.push(`夥伴互檢已通過：${passed.length ? passed.join(`、`) : `（尚未勾選）`}`);
+      lines.push(``);
+      lines.push(`■ 案例借用｜想帶回課堂的做法`);
+      const borrowedTitles = BORROWABLE.filter(b => (appState.borrowed || []).includes(b.id)).map(b => b.title);
+      lines.push(borrowedTitles.length ? borrowedTitles.join(`；`) : `（尚未標記）`);
+      lines.push(``);
+      lines.push(`■ 練習 2｜學生證據卡三步議課紀錄`);
+      lines.push(`1. 我們看到什麼（不給建議）：${appState.evStep1 || `（未填寫）`}`);
+      lines.push(`2. 兩種以上可能原因：${appState.evStep2Reasons || `（未填寫）`}`);
+      lines.push(`   還缺什麼證據：${appState.evStep2Missing || `（未填寫）`}`);
+      lines.push(`3. 只改一個地方與改完看什麼：${appState.evStep3 || `（未填寫）`}`);
+      lines.push(``);
+      const gapObj = SUSTAIN_ROWS.find(r => r.id === appState.schoolGap);
+      lines.push(`■ 校本缺口對照：${gapObj ? gapObj.aspect : `（尚未標記）`}`);
+      lines.push(``);
+      lines.push(`■ 第三格｜下週行動卡`);
+      lines.push(`- 我想處理的一個學習問題：${appState.action.problem || `（未填寫）`}`);
+      lines.push(`- 只先試的一件事：${appState.action.firstTry || `（未填寫）`}`);
+      lines.push(`- 我要找的一位夥伴：${appState.action.partner || `（未填寫）`}`);
+      lines.push(`- 第一次共備的日期與時間：${appState.action.meetingTime || `（未填寫）`}`);
+      lines.push(`- 要收的一項學生證據：${appState.action.evidence || `（未填寫）`}`);
+      return lines.join(`\n`);
+    }
+
+    function exportWorksheet() {
+      const content = buildWorksheetText();
+      const api = getApi();
+      const fb = document.getElementById(`export-feedback`);
+      if (api && typeof api.triggerFileDownload === `function`) {
+        api.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `活動到課程_社群討論工作單.txt`
+        });
+        if (fb) fb.textContent = `已匯出「活動到課程_社群討論工作單.txt」。`;
+      } else {
+        const preview = document.getElementById(`summary-preview-box`);
+        const area = document.getElementById(`summary-preview-text`);
+        if (area) area.value = content;
+        if (preview) preview.classList.remove(`is-hidden`);
+        if (fb) fb.textContent = `已產生工作單整理文字於下方欄位，可直接選取複製。`;
+      }
+    }
+
+    function toggleSummaryPreview() {
+      const preview = document.getElementById(`summary-preview-box`);
+      const area = document.getElementById(`summary-preview-text`);
+      if (!preview || !area) return;
+      const willShow = preview.classList.contains(`is-hidden`);
+      if (willShow) area.value = buildWorksheetText();
+      preview.classList.toggle(`is-hidden`, !willShow);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設工作單`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設工作單`;
+      appState = createDefaultState();
+      applyStateToDom();
+      scheduleSave();
+      const fb = document.getElementById(`export-feedback`);
+      if (fb) fb.textContent = `已重設所有工作單內容。`;
+    }
+
+    function applyStateToDom() {
+      const mapVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || ``;
+      };
+      mapVal(`input-hometown-sound`, appState.hometownSound);
+      mapVal(`input-diag-activity`, appState.diagActivity);
+      mapVal(`unit-material`, appState.unit.material);
+      mapVal(`unit-question`, appState.unit.question);
+      mapVal(`unit-output`, appState.unit.output);
+      mapVal(`unit-evidence`, appState.unit.evidence);
+      mapVal(`ev-step1`, appState.evStep1);
+      mapVal(`ev-step2-reasons`, appState.evStep2Reasons);
+      mapVal(`ev-step2-missing`, appState.evStep2Missing);
+      mapVal(`ev-step3`, appState.evStep3);
+      mapVal(`act-problem`, appState.action.problem);
+      mapVal(`act-first-try`, appState.action.firstTry);
+      mapVal(`act-partner`, appState.action.partner);
+      mapVal(`act-time`, appState.action.meetingTime);
+      mapVal(`act-evidence`, appState.action.evidence);
+
+      renderDiagRows();
+      renderUnitSentence();
+      renderPeerChecks();
+      renderSixNodes();
+      renderBorrowable();
+      renderMysteryReveal();
+      renderCycle();
+      renderReflectionReveal();
+      renderSustainability();
+      updateCompletionReadout();
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      const api = getApi();
+      if (api && typeof api.getAppState === `function`) {
+        try {
+          const saved = await api.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(createDefaultState(), saved);
+            appState.diagAnswers = Object.assign(createDefaultState().diagAnswers, saved.diagAnswers || {});
+            appState.unit = Object.assign(createDefaultState().unit, saved.unit || {});
+            appState.peerChecks = Object.assign(createDefaultState().peerChecks, saved.peerChecks || {});
+            appState.action = Object.assign(createDefaultState().action, saved.action || {});
+          }
+        } catch (e) {
+          /* fallback to default state */
+        }
+      }
+      renderTimer();
+      applyStateToDom();
+      setupScrollReveal();
+      if (api && typeof api.notifyAppReady === `function`) {
+        api.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
