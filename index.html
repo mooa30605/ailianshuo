@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>《愛蓮說》六堂課互動式教學指南｜國中二年級國文</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 2px solid var(--secondary);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #3b5e3c;
+      --positive-bg: #e2ebe0;
+      --warning: #8a5c1e;
+      --warning-bg: #efe6d4;
+      --error-bg: #f2e1df;
+      --focus: #1c1b18;
+
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Kiln typography */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    .subsection-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: inline-block;
+    }
+
+    .kicker-zh {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-block;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .caption-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Treatment 1: Vertical cinnabar seal stamp (one per page) */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 0.425rem;
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+      background-color: var(--background);
+    }
+
+    /* Masthead controls & quick index */
+    .masthead-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-linen);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Treatment 2: Washi-stone panel with 2px sumi left spine */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-moss {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Major Section framing */
+    .part-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .part-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header-block {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-sumi);
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* 6-lesson plan cards */
+    .lesson-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .lesson-card.is-done {
+      background-color: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .lesson-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lesson-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .lesson-check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .progress-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Tables (Kiln style: 1px sumi top/bottom header, linen row dividers, no vertical rules) */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background-color: transparent;
+    }
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Dynasty Timeline */
+    .timeline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .dynasty-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      font-size: 0.8125rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .dynasty-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .dynasty-btn.has-context {
+      border-bottom: 2px solid var(--secondary);
+    }
+    .dynasty-btn.is-song {
+      border-bottom: 2px solid var(--tertiary);
+    }
+    .dynasty-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .dynasty-btn .yr {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.82;
+    }
+
+    /* Interactive Classical Text & Annotations (Part 3) */
+    .text-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .classical-paper {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+    }
+
+    .classical-para {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+    .classical-para:last-child {
+      margin-bottom: 0;
+    }
+
+    .para-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-right: var(--space-sm);
+      vertical-align: middle;
+    }
+
+    .gloss-token {
+      display: inline;
+      background-color: transparent;
+      border: none;
+      border-bottom: 2px solid var(--secondary);
+      padding: 0.12rem 0.18rem;
+      margin: 0 0.05rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .gloss-token:hover {
+      background-color: var(--surface-container-high);
+    }
+    .gloss-token.is-active {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-bottom-color: var(--tertiary);
+    }
+    .gloss-num {
+      font-family: var(--font-label);
+      font-size: 0.75em;
+      vertical-align: super;
+      margin-left: 1px;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .gloss-token.is-active .gloss-num {
+      color: var(--on-primary);
+    }
+
+    .gloss-panel {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .gloss-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .gloss-term {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .gloss-phonetic {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .gloss-nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .translation-drawer {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .translation-drawer.is-open {
+      display: block;
+    }
+
+    /* Lotus Anatomy SVG Explorer */
+    .lotus-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .lotus-svg-wrap {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .lotus-part-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .lotus-part-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .lotus-part-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tone selector */
+    .tone-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Quizzes & Interactive Inputs (Part 4) */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn.is-selected-correct {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.is-selected-wrong {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.is-visible {
+      display: block;
+    }
+    .feedback-box.is-correct {
+      background-color: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background-color: var(--error-bg);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Form Controls with visible labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .kiln-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .kiln-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-linen);
+      border-bottom: var(--rule-sumi);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Dual Reading & Extended Text */
+    .dual-text-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flower-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flower-specimen {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    details.kiln-details {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.kiln-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.kiln-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .footer-block {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 820px) {
+      .text-workspace,
+      .asymmetric-grid,
+      .asymmetric-grid-reverse,
+      .lotus-explorer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .classical-paper {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Static Masthead -->
+    <header class="masthead">
+      <div>
+        <span class="kicker-mono">GRADE 8 CHINESE LITERATURE · SIX-LESSON CURRICULUM</span>
+        <h1 class="display-title">《愛蓮說》六堂課互動教學指南</h1>
+        <p class="subhead-moss">北宋・周敦頤《周濂溪先生全集》｜國中二年級國文四步驟循序教學脈絡</p>
+
+        <div class="masthead-meta-row">
+          <button type="button" class="btn btn-ghost" onclick="exportLearningLog()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>匯出課堂學習紀錄</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-all-btn" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重設互動進度</span>
+          </button>
+        </div>
+
+        <p class="caption-muted" style="margin-top: var(--space-sm);">作答和筆記只會存在這台裝置的瀏覽器，老師看不到；完成後請按「匯出課堂學習紀錄」繳交。使用共用裝置時，用完請按兩次「重設互動進度」。</p>
+        <nav class="nav-strip" aria-label="四步驟教學章節導覽">
+          <a class="nav-anchor" href="#part-1">第一部分：課程架構與重點</a>
+          <a class="nav-anchor" href="#part-2">第二部分：導讀與作者介紹</a>
+          <a class="nav-anchor" href="#part-3">第三部分：課文與注釋詳解</a>
+          <a class="nav-anchor" href="#part-4">第四部分：鑑賞思考與練習</a>
+        </nav>
+      </div>
+
+      <div class="seal-stamp" aria-label="國文二上第七課印記">第七課・愛蓮說</div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- 第一部分：課程整體架構與課程學習重點提醒                         -->
+    <!-- ================================================================ -->
+    <section id="part-1" class="part-section reveal-section" aria-labelledby="part-1-title">
+      <div class="section-header-block">
+        <div>
+          <span class="kicker-mono">PART 01 / CURRICULUM &amp; FOCUS</span>
+          <h2 id="part-1-title" class="section-heading">第一部分：課程整體架構與課程學習重點提醒</h2>
+          <p class="prose">先掌握六堂課的教學節奏、五大學習重點、「說」與「論」的文體差異，以及周敦頤所處的宋代歷史坐標。</p>
+        </div>
+        <span class="tag-chip">建議教學時數：6 堂課</span>
+      </div>
+
+
+      <!-- 六堂課教學進度追蹤器 -->
+      <div>
+        <h3 class="subsection-heading">六堂課循序教學進度表</h3>
+        <div class="progress-summary-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker-zh">全單元教學進度</span>
+            <strong id="lesson-progress-text" style="margin-left: var(--space-sm);">已完成 0 / 6 堂課</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="lesson-progress-bar">
+            <div class="progress-fill" id="lesson-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="lesson-card" id="lesson-card-1">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 01</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-1" onchange="toggleLessonDone(1, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">課程導航、文體與時代坐標</h4>
+            <p class="caption-muted">說明五項學習重點、「說」與「論」的文體介紹，並從春秋至民國時間軸定位北宋。</p>
+            <a class="nav-anchor" href="#part-1" style="align-self:flex-start;">前往第一部分</a>
+          </article>
+
+          <article class="lesson-card" id="lesson-card-2">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 02</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-2" onchange="toggleLessonDone(2, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">篇章導讀與周敦頤生平</h4>
+            <p class="caption-muted">掌握閱讀課文三大焦點，認識周敦頤「宋代理學之祖」的人品、政績與濂溪書堂。</p>
+            <a class="nav-anchor" href="#part-2" style="align-self:flex-start;">前往第二部分</a>
+          </article>
+
+          <article class="lesson-card" id="lesson-card-3">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 03</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-3" onchange="toggleLessonDone(3, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">課文第一段精讀與注釋①–⑨</h4>
+            <p class="caption-muted">解析晉陶淵明愛菊、李唐愛牡丹與作者獨愛蓮花的七項形象描寫與關鍵字音義。</p>
+            <a class="nav-anchor" href="#part-3" style="align-self:flex-start;">前往第三部分</a>
+          </article>
+
+          <article class="lesson-card" id="lesson-card-4">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 04</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-4" onchange="toggleLessonDone(4, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">課文第二段、注釋⑩–⑮與語氣</h4>
+            <p class="caption-muted">釐清三花代表的人格類型，透過朗讀「噫！菊之愛……」聽出作者感嘆與寄託。</p>
+            <a class="nav-anchor" href="#tone-section" style="align-self:flex-start;">前往語氣賞析</a>
+          </article>
+
+          <article class="lesson-card" id="lesson-card-5">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 05</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-5" onchange="toggleLessonDone(5, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">鑑賞分析與問題思考討論</h4>
+            <p class="caption-muted">統整「象徵」與「比較陪襯」寫作手法，分組討論言外之意、菊蓮異同與君子植物。</p>
+            <a class="nav-anchor" href="#part-4" style="align-self:flex-start;">前往鑑賞與思考</a>
+          </article>
+
+          <article class="lesson-card" id="lesson-card-6">
+            <div class="lesson-card-top">
+              <span class="kicker-mono">LESSON 06</span>
+              <label class="lesson-check-label">
+                <input type="checkbox" id="chk-lesson-6" onchange="toggleLessonDone(6, this.checked)">
+                <span>已完成</span>
+              </label>
+            </div>
+            <h4 class="subsection-heading" style="margin:0;">應用練習、雙文對讀與延伸探索</h4>
+            <p class="caption-muted">完成文意理解、蓮與君子對照表、梅櫻菊雙文對讀測驗，並賞析涵琴《獨對一池蓮》。</p>
+            <a class="nav-anchor" href="#practice-section" style="align-self:flex-start;">前往應用練習</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- 五大學習重點提醒 -->
+      <div>
+        <h3 class="subsection-heading">本課五大核心學習重點提醒</h3>
+        <div class="card-grid">
+          <div class="washi-card">
+            <span class="kicker-zh">重點一｜聆聽</span>
+            <p class="value" style="font-size: 1.25rem;">聽出文中感嘆的語氣</p>
+            <p class="note">留意文末「噫！」、「何人？」、「宜乎眾矣！」的情感起伏。</p>
+          </div>
+          <div class="washi-card">
+            <span class="kicker-zh">重點二｜口說</span>
+            <p class="value" style="font-size: 1.25rem;">說出作者喜愛蓮花的原因</p>
+            <p class="note">能用自己的話敘述生長環境、花梗、香氣與亭亭淨植之姿。</p>
+          </div>
+          <div class="washi-card">
+            <span class="kicker-zh">重點三｜閱讀</span>
+            <p class="value" style="font-size: 1.25rem;">理解三種花卉的象徵含義</p>
+            <p class="note">分辨菊（隱逸者）、牡丹（富貴者）、蓮（君子者）的象徵。</p>
+          </div>
+          <div class="washi-card">
+            <span class="kicker-zh">重點四｜寫作</span>
+            <p class="value" style="font-size: 1.25rem;">學習用「比較」襯托主旨</p>
+            <p class="note">以菊花正襯、牡丹反襯，凸顯蓮花高潔的君子品格。</p>
+          </div>
+          <div class="washi-card">
+            <span class="kicker-zh">重點五｜素養</span>
+            <p class="value" style="font-size: 1.25rem;">體認君子品德，陶冶人格</p>
+            <p class="note">自我省思在日常生活中如何潔身自持、守正處世。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課文補給站：說體介紹 + 朝代時間軸 -->
+      <div class="asymmetric-grid">
+        <div class="washi-card">
+          <span class="kicker-zh">課文補給站｜文體認識</span>
+          <h3 class="subsection-heading" style="margin-top: var(--space-xs);">「說」與「論」的文體介紹</h3>
+          <div class="kiln-table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th scope="col">文體</th>
+                  <th scope="col">別稱與性質</th>
+                  <th scope="col">書寫內容與特色</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>說</strong></td>
+                  <td>又稱「雜說」，古代散文文體</td>
+                  <td>用來<strong>解說事理或表達看法</strong>；舉凡介紹事物、生活感想、讀書心得等，都可用這種文體表達。</td>
+                </tr>
+                <tr>
+                  <td><strong>論</strong></td>
+                  <td>與「說」性質相近</td>
+                  <td>內容以<strong>論證道理、辨別分析</strong>為主。</td>
+                </tr>
+                <tr>
+                  <td><strong>合稱</strong></td>
+                  <td>「論說文」</td>
+                  <td>因「說」與「論」性質相近，後世常將二者合稱為「論說文」。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="washi-card-moss">
+          <span class="kicker-zh">時代坐標｜課本朝代時間軸</span>
+          <h3 class="subsection-heading" style="margin-top: var(--space-xs);">從春秋到民國：點選朝代查看課文關聯</h3>
+          <div class="timeline-strip" id="dynasty-strip" role="group" aria-label="中國朝代時間軸"></div>
+          <div id="dynasty-detail" style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-linen);">
+            <p class="prose" style="font-size: 0.9375rem;"><strong>宋（960年–1279年）</strong>：周敦頤生於北宋真宗天禧元年（西元一○一七），卒於神宗熙寧六年（西元一○七三），開創宋代理學並寫就《愛蓮說》。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 第二部分：課文導讀與作者介紹                                     -->
+    <!-- ================================================================ -->
+    <section id="part-2" class="part-section reveal-section" aria-labelledby="part-2-title">
+      <div class="section-header-block">
+        <div>
+          <span class="kicker-mono">PART 02 / INTRODUCTION &amp; AUTHOR</span>
+          <h2 id="part-2-title" class="section-heading">第二部分：課文導讀與作者介紹</h2>
+          <p class="prose">進入課文逐字解析前，先透過篇章導讀把握全篇寫作脈絡，並認識作者周敦頤「人品高潔、胸襟坦蕩」的君子風範。</p>
+        </div>
+        <span class="tag-chip">第 2 堂課核心</span>
+      </div>
+
+
+      <div class="asymmetric-grid">
+        <!-- 篇章導讀與閱讀三要點 -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <article class="washi-card">
+            <span class="kicker-zh">篇章導讀</span>
+            <h3 class="subsection-heading" style="margin-top: var(--space-xs);">藉蓮花喻君子，感嘆世風</h3>
+            <p class="prose">本文選自<strong>《周濂溪先生全集》</strong>。作者藉本文說明自己喜愛蓮花的原因，描述蓮花的各種特質來象徵<strong>君子的高尚品格</strong>，並以<strong>菊花</strong>和<strong>牡丹</strong>作為陪襯，發出感嘆：社會上能潔身自持、守正處世的人不多，而一心追求富貴的人卻不少。</p>
+          </article>
+
+          <article class="washi-card-moss">
+            <span class="kicker-zh">閱讀課文時，應注意幾點</span>
+            <h3 class="subsection-heading" style="margin-top: var(--space-xs);">課前閱讀三大引導問題</h3>
+            <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm);">
+              <li><strong>一、蓮花特質與君子品德的關係：</strong>作者從生長環境、花梗外形、香氣與觀賞感受四個面向，分別對應君子的哪些修養？</li>
+              <li><strong>二、文末作者感嘆的言外之意：</strong>連用「鮮有聞」、「何人」、「宜乎眾矣」，對當時社會風氣流露什麼樣的省思？</li>
+              <li><strong>三、以菊花、牡丹來襯托蓮花的寫作手法：</strong>菊花與牡丹各自代表哪一類人？它們如何凸顯蓮花的可貴？</li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- 作者介紹：周敦頤 -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="card-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="washi-card">
+              <span class="kicker-zh">字號與尊稱</span>
+              <p class="value" style="font-size: 1.375rem;">周敦頤</p>
+              <p class="note">字茂叔，世稱濂溪先生</p>
+            </div>
+            <div class="washi-card">
+              <span class="kicker-zh">生卒年與享壽</span>
+              <p class="value" style="font-size: 1.375rem;">1017–1073</p>
+              <p class="note">天禧元年至熙寧六年，年五十七</p>
+            </div>
+          </div>
+
+          <article class="washi-card">
+            <span class="kicker-zh">作者介紹｜北宋理學之祖</span>
+            <h3 class="subsection-heading" style="margin-top: var(--space-xs);">籍貫、仕途與思想成就</h3>
+            <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm);">
+              <li><strong>籍貫出身：</strong>北宋道州營道（今湖南省永州市道縣）人。</li>
+              <li><strong>為官品格：</strong>曾任州縣地方官，<strong>為官正直清廉，政績頗佳</strong>；人品高潔，胸襟坦蕩。</li>
+              <li><strong>學術貢獻：</strong>開創了融合佛、道思想的儒學——<strong>「理學」</strong>，被尊為<strong>宋代理學之祖</strong>。</li>
+              <li><strong>晚年與著作：</strong>晚年隱居廬山，建<strong>濂溪書堂</strong>居住，世稱濂溪先生。後人編有<strong>《周濂溪先生全集》</strong>。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 第三部分：課文與注釋詳細說明                                     -->
+    <!-- ================================================================ -->
+    <section id="part-3" class="part-section reveal-section" aria-labelledby="part-3-title">
+      <div class="section-header-block">
+        <div>
+          <span class="kicker-mono">PART 03 / TEXT &amp; ANNOTATIONS</span>
+          <h2 id="part-3-title" class="section-heading">第三部分：課文與注釋詳細說明</h2>
+          <p class="prose">點擊課文中帶有底線與編號（①～⑮）的詞語，右側將同步顯示讀音、詞義與講解要點；亦可展開白話釋義與全表複習。</p>
+        </div>
+        <span class="tag-chip">第 3–4 堂課核心</span>
+      </div>
+
+
+      <!-- 互動點讀課文 + 注釋詳解面板 -->
+      <div class="text-workspace">
+        <div>
+          <div class="classical-paper" aria-label="愛蓮說課文互動點讀區">
+            <p class="classical-para">
+              <span class="para-badge">第一段</span>水陸草木之花，可愛者甚<button type="button" class="gloss-token is-active" data-gloss="1" onclick="selectGloss(1)">蕃<span class="gloss-num">①</span></button>：晉陶淵明獨愛菊，自<button type="button" class="gloss-token" data-gloss="2" onclick="selectGloss(2)">李唐<span class="gloss-num">②</span></button>來，世人盛愛牡丹。予獨愛蓮之<button type="button" class="gloss-token" data-gloss="3" onclick="selectGloss(3)">出淤泥而不染<span class="gloss-num">③</span></button>，<button type="button" class="gloss-token" data-gloss="4" onclick="selectGloss(4)">濯清漣而不妖<span class="gloss-num">④</span></button>；<button type="button" class="gloss-token" data-gloss="5" onclick="selectGloss(5)">中通外直<span class="gloss-num">⑤</span></button>，<button type="button" class="gloss-token" data-gloss="6" onclick="selectGloss(6)">不蔓不枝<span class="gloss-num">⑥</span></button>；香遠<button type="button" class="gloss-token" data-gloss="7" onclick="selectGloss(7)">益<span class="gloss-num">⑦</span></button>清，<button type="button" class="gloss-token" data-gloss="8" onclick="selectGloss(8)">亭亭淨植<span class="gloss-num">⑧</span></button>，可遠觀而不可<button type="button" class="gloss-token" data-gloss="9" onclick="selectGloss(9)">褻玩<span class="gloss-num">⑨</span></button>焉。
+            </p>
+            <p class="classical-para">
+              <span class="para-badge">第二段</span>予<button type="button" class="gloss-token" data-gloss="10" onclick="selectGloss(10)">謂<span class="gloss-num">⑩</span></button>：菊，花之<button type="button" class="gloss-token" data-gloss="11" onclick="selectGloss(11)">隱逸者<span class="gloss-num">⑪</span></button>也；牡丹，花之富貴者也；蓮，花之君子者也。<button type="button" class="gloss-token" data-gloss="12" onclick="selectGloss(12)">噫<span class="gloss-num">⑫</span></button>！<button type="button" class="gloss-token" data-gloss="13" onclick="selectGloss(13)">菊之愛<span class="gloss-num">⑬</span></button>，陶後<button type="button" class="gloss-token" data-gloss="14" onclick="selectGloss(14)">鮮<span class="gloss-num">⑭</span></button>有聞。蓮之愛，同予者何人？牡丹之愛，<button type="button" class="gloss-token" data-gloss="15" onclick="selectGloss(15)">宜乎<span class="gloss-num">⑮</span></button>眾矣！
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="toggle-translation-btn" aria-expanded="false" onclick="toggleTranslation()">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span>展開／收合段旨與語譯對照</span>
+            </button>
+          </div>
+
+          <div class="translation-drawer" id="translation-drawer">
+            <p class="kicker-zh" style="margin-bottom: var(--space-xs);">語譯與句意對照</p>
+            <p class="prose" style="margin-bottom: var(--space-md);"><strong>第一段：</strong>水上和陸地上的草木花卉，值得喜愛的非常眾多：晉朝陶淵明唯獨喜愛菊花，自從唐代以來，世上的人們大多喜愛牡丹。我唯獨喜愛蓮花從水底爛泥中生長出來卻不受汙染，在清水中洗滌卻不顯妖媚；花梗中空而外表挺直，不蔓生細莖也不旁生枝條；香氣散播得越遠越顯清芬，高挺潔淨地直立水中，只能遠遠觀賞而不可態度輕慢地玩弄。</p>
+            <p class="prose"><strong>第二段：</strong>我認為：菊花，是花中的隱居高士；牡丹，是花中的富貴人家；蓮花，是花中的品德君子。唉！喜愛菊花的人，陶淵明之後就很少聽說了。喜愛蓮花的人，和我志同道合的還有什麼人呢？喜愛牡丹的人，應當是很多了！</p>
+          </div>
+        </div>
+
+        <!-- 注釋詳解即時面板 -->
+        <aside class="gloss-panel" aria-live="polite" aria-label="課文注釋詳解卡">
+          <div class="gloss-header">
+            <div>
+              <span class="kicker-mono" id="gloss-index-label">NOTE 01 / 15</span>
+              <h3 class="gloss-term" id="gloss-term">蕃</h3>
+            </div>
+            <span class="gloss-phonetic" id="gloss-phonetic">音 ㄈㄢˊ（通「繁」）</span>
+          </div>
+
+          <div>
+            <p class="kicker-zh" style="margin-bottom: var(--space-xs);">課本注釋</p>
+            <p class="prose" id="gloss-meaning">凡，通「繁」，眾多。</p>
+          </div>
+
+          <div class="washi-card" style="background-color: var(--background); padding: var(--space-sm) var(--space-md);">
+            <p class="kicker-zh" style="margin-bottom: var(--space-xs);">課堂解析重點</p>
+            <p class="caption-muted" id="gloss-note" style="color: var(--on-surface);">開篇以「水陸草木之花，可愛者甚蕃」總起百花之盛，為後文「獨愛菊」、「盛愛牡丹」與「獨愛蓮」鋪墊背景。</p>
+          </div>
+
+          <div class="gloss-nav-row">
+            <button type="button" class="btn btn-ghost" id="gloss-prev-btn" onclick="stepGloss(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>上一條</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="gloss-next-btn" onclick="stepGloss(1)">
+              <span>下一條</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 互動式蓮花結構與君子品德圖解 -->
+      <div>
+        <h3 class="subsection-heading">蓮花形象與君子品德視覺圖解</h3>
+        <div class="lotus-explorer">
+          <div class="lotus-svg-wrap">
+            <svg viewBox="0 0 320 340" width="100%" role="img" aria-label="蓮花結構與君子品德示意圖">
+              <!-- Water & ripples -->
+              <rect x="10" y="210" width="300" height="58" fill="var(--surface-container)" rx="2" />
+              <path id="svg-water" d="M22 222 Q70 215 118 222 T214 222 T298 222" fill="none" stroke="var(--secondary)" stroke-width="2" />
+              <path d="M36 238 Q95 232 154 238 T282 238" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <!-- Mud layer -->
+              <rect id="svg-mud" x="10" y="268" width="300" height="54" fill="var(--surface-container-high)" rx="2" />
+              <path d="M10 268 Q85 262 160 268 T310 268" fill="none" stroke="var(--data-4)" stroke-width="2" />
+              <!-- Stem: 中通外直、不蔓不枝 -->
+              <line id="svg-stem" x1="160" y1="295" x2="160" y2="112" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round" />
+              <line x1="160" y1="295" x2="160" y2="112" stroke="var(--background)" stroke-width="2" stroke-dasharray="6 4" />
+              <!-- Lotus leaf -->
+              <path d="M160 225 C120 190 70 185 52 204 C85 212 128 214 160 225 Z" fill="var(--secondary)" opacity="0.85" />
+              <!-- Lotus flower petals: 亭亭淨植、濯清漣而不妖 -->
+              <g id="svg-flower">
+                <path d="M160 52 C142 78 142 110 160 120 C178 110 178 78 160 52 Z" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2" />
+                <path d="M160 120 C130 112 118 84 134 62 C148 76 154 102 160 120 Z" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.8" />
+                <path d="M160 120 C190 112 202 84 186 62 C172 76 166 102 160 120 Z" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.8" />
+                <path d="M160 120 C118 116 102 95 114 78 C132 88 146 104 160 120 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+                <path d="M160 120 C202 116 218 95 206 78 C188 88 174 104 160 120 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              </g>
+              <!-- Fragrance arcs: 香遠益清 -->
+              <g id="svg-scent" stroke="var(--data-4)" stroke-width="1.5" fill="none" stroke-dasharray="4 4">
+                <path d="M116 54 Q96 36 72 34" />
+                <path d="M204 54 Q224 36 248 34" />
+                <path d="M160 40 Q160 20 160 12" />
+              </g>
+              <!-- Labels -->
+              <text x="20" y="300" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">水底淤泥（出淤泥而不染）</text>
+              <text x="20" y="252" fill="var(--secondary)" font-size="12" font-family="var(--font-body)">清漣之水（濯清漣而不妖）</text>
+              <text x="176" y="176" fill="var(--on-surface)" font-size="12" font-family="var(--font-body)">中通外直，不蔓不枝</text>
+              <text x="206" y="48" fill="var(--data-4)" font-size="12" font-family="var(--font-body)">香遠益清</text>
+            </svg>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <button type="button" class="lotus-part-btn is-active" data-part="0" onclick="selectLotusPart(0)">
+              <span><strong>1. 生長環境：</strong>出淤泥而不染</span>
+              <span class="kicker-zh">潔身自愛</span>
+            </button>
+            <button type="button" class="lotus-part-btn" data-part="1" onclick="selectLotusPart(1)">
+              <span><strong>2. 生長環境：</strong>濯清漣而不妖</span>
+              <span class="kicker-zh">品格清高</span>
+            </button>
+            <button type="button" class="lotus-part-btn" data-part="2" onclick="selectLotusPart(2)">
+              <span><strong>3. 花梗形態：</strong>中通外直，不蔓不枝</span>
+              <span class="kicker-zh">行為正直</span>
+            </button>
+            <button type="button" class="lotus-part-btn" data-part="3" onclick="selectLotusPart(3)">
+              <span><strong>4. 花朵香氣：</strong>香遠益清</span>
+              <span class="kicker-zh">芬芳遠播</span>
+            </button>
+            <button type="button" class="lotus-part-btn" data-part="4" onclick="selectLotusPart(4)">
+              <span><strong>5. 觀賞感受：</strong>亭亭淨植，可遠觀而不可褻玩焉</span>
+              <span class="kicker-zh">令人敬仰</span>
+            </button>
+
+            <div class="washi-card" style="background-color: var(--background); margin-top: var(--space-xs);">
+              <p class="kicker-zh" id="lotus-detail-aspect">生長環境｜出淤泥而不染</p>
+              <p class="prose" id="lotus-detail-text" style="margin-top: var(--space-xs);">蓮從水底爛泥中生長出來卻不受汙染，象徵君子即使處於混濁環境，仍能潔身自愛，不同流合汙。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二段語氣朗讀賞析 -->
+      <div id="tone-section" class="washi-card-moss">
+        <span class="kicker-zh">第 4 堂課｜聆聽與口說練習</span>
+        <h3 class="subsection-heading" style="margin-top: var(--space-xs);">聽出文末三句感嘆的語氣層次</h3>
+        <div class="tone-btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary" aria-pressed="true" data-tone="0" onclick="selectTone(0)">① 噫！菊之愛，陶後鮮有聞。</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-tone="1" onclick="selectTone(1)">② 蓮之愛，同予者何人？</button>
+          <button type="button" class="btn btn-secondary" aria-pressed="false" data-tone="2" onclick="selectTone(2)">③ 牡丹之愛，宜乎眾矣！</button>
+        </div>
+        <div id="tone-display" style="background-color: var(--background); padding: var(--space-md); border-radius: var(--rounded); border: var(--rule-linen);">
+          <p class="prose" style="font-family: var(--font-headline); font-size: 1.25rem; margin-bottom: var(--space-xs);">「噫！／菊之愛，／陶後／鮮有聞。」</p>
+          <p class="prose" style="font-size: 0.9375rem;"><strong>語氣與情感：</strong>以嘆息聲「噫！」開頭，語調低沉惋惜——真正能超脫塵俗、如陶淵明般隱居守節的人，在陶淵明之後已經很少聽見了。</p>
+        </div>
+      </div>
+
+      <!-- 全部 15 條注釋總表 (可展開) -->
+      <details class="kiln-details">
+        <summary>
+          <span>展開完整注釋總覽表（第 ① 至 ⑮ 條）</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="kiln-table-wrap" style="margin-top: var(--space-md);">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th scope="col">編號</th>
+                <th scope="col">詞語</th>
+                <th scope="col">讀音與釋義（依據課本注釋）</th>
+              </tr>
+            </thead>
+            <tbody id="all-gloss-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 第四部分：鑑賞分析、問題思考與應用練習                           -->
+    <!-- ================================================================ -->
+    <section id="part-4" class="part-section reveal-section" aria-labelledby="part-4-title">
+      <div class="section-header-block">
+        <div>
+          <span class="kicker-mono">PART 04 / ANALYSIS, REFLECTION &amp; PRACTICE</span>
+          <h2 id="part-4-title" class="section-heading">第四部分：鑑賞分析、問題思考與應用練習</h2>
+          <p class="prose">統整全文「文意主旨」、「寫作手法」與「素養涵養」，引導學生進行深度問題思考，並透過三項應用練習與延伸短文驗證學習成果。</p>
+        </div>
+        <span class="tag-chip">第 5–6 堂課核心</span>
+      </div>
+
+
+      <!-- 鑑賞分析三支柱 + 三花比較表 -->
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="kicker-zh">鑑賞分析一｜文意主旨</span>
+          <h3 class="subsection-heading" style="margin-top: var(--space-xs);">詠物言志，闡明君子品德</h3>
+          <p class="prose" style="font-size: 0.9375rem;">以「出淤泥而不染」象徵潔身自愛、不同流合汙；「濯清漣而不妖」象徵品格清高、不媚世隨俗；「中通外直，不蔓不枝」表現行為正直、不攀附關係；「香遠益清，亭亭淨植，可遠觀而不可褻玩焉」形容品德醇美、芬芳遠播，影響他人且令人敬仰。</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="kicker-zh">鑑賞分析二｜寫作手法</span>
+          <h3 class="subsection-heading" style="margin-top: var(--space-xs);">象徵與比較陪襯</h3>
+          <p class="prose" style="font-size: 0.9375rem;">以菊花、牡丹和蓮花的形象，象徵隱士、世人和君子的特質，並以菊花與牡丹作為陪襯，凸顯蓮花的高潔，使君子的品格具體化。這種「象徵」和「比較」的手法，不僅豐富了文章的文學性，也增加了說服力。</p>
+        </article>
+
+        <article class="washi-card-moss">
+          <span class="kicker-zh">鑑賞分析三｜素養省思</span>
+          <h3 class="subsection-heading" style="margin-top: var(--space-xs);">留白引導，自我修養</h3>
+          <p class="prose" style="font-size: 0.9375rem;">作者在文中並未明白批判世人汲汲追求富貴的不當，也未直接評論隱逸的是非，而是讓我們自行領悟什麼才是理想的人格，並以此作為自己修養品格的模範。</p>
+        </article>
+      </div>
+
+      <!-- 三花比較表 -->
+      <div class="washi-card">
+        <span class="kicker-zh">寫作手法結構化整理</span>
+        <h3 class="subsection-heading" style="margin-top: var(--space-xs);">菊花、牡丹、蓮花對照比較表</h3>
+        <div class="kiln-table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th scope="col">花卉</th>
+                <th scope="col">象徵人格</th>
+                <th scope="col">喜愛代表</th>
+                <th scope="col">世人態度（文末感嘆）</th>
+                <th scope="col">襯托作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>菊花</strong></td>
+                <td>花之隱逸者也（隱士）</td>
+                <td>晉・陶淵明</td>
+                <td>陶後鮮有聞（稀少）</td>
+                <td>正襯（同具高潔，但偏重獨善其身）</td>
+              </tr>
+              <tr>
+                <td><strong>牡丹</strong></td>
+                <td>花之富貴者也（追逐富貴的世人）</td>
+                <td>自李唐來，世人盛愛</td>
+                <td>宜乎眾矣（眾多）</td>
+                <td>反襯（世俗競逐富貴，更顯君子可貴）</td>
+              </tr>
+              <tr>
+                <td><strong>蓮花</strong></td>
+                <td>花之君子者也（君子）</td>
+                <td>北宋・周敦頤（予獨愛）</td>
+                <td>同予者何人（知音難尋）</td>
+                <td>全文主旨核心（兼善天下、守正不阿）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 問題思考（3 題） -->
+      <div>
+        <h3 class="subsection-heading">問題思考（課堂討論與筆記區）</h3>
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="quiz-card">
+            <div class="field-group">
+              <label class="field-label" for="think-1">問題一：作者雖指出菊和牡丹的人格形象，但沒有直接評論，你認為他的言外之意為何？</label>
+              <textarea id="think-1" class="kiln-textarea" oninput="saveReflection(1, this.value)" placeholder="寫下你的觀察或課堂討論重點……"></textarea>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="field-group">
+              <label class="field-label" for="think-2">問題二：本文以菊象徵隱士，以蓮象徵君子，二者皆具有高潔自持的正面形象，然其相異之處為何？</label>
+              <textarea id="think-2" class="kiln-textarea" oninput="saveReflection(2, this.value)" placeholder="寫下隱士與君子入世／出世態度的差別……"></textarea>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="field-group">
+              <label class="field-label" for="think-3">問題三：除了蓮之外，你認為還有哪種植物也可以象徵君子的品德？請舉例說明。</label>
+              <textarea id="think-3" class="kiln-textarea" oninput="saveReflection(3, this.value)" placeholder="例如：梅花、竹子、松柏……說明它象徵什麼品格"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 應用練習區 -->
+      <div id="practice-section" style="display: grid; gap: var(--space-xl);">
+        <h3 class="subsection-heading" style="border-bottom: var(--rule-sumi); padding-bottom: var(--space-sm);">應用練習一：文意理解測驗（共 5 題）</h3>
+        <div id="mc-quiz-list" style="display: grid; gap: var(--space-md);"></div>
+
+        <!-- 應用練習二：蓮與君子對照表互動配對 -->
+        <div>
+          <h3 class="subsection-heading" style="border-bottom: var(--rule-sumi); padding-bottom: var(--space-sm);">應用練習二：蓮與君子特質對照配對</h3>
+          <div class="washi-card" style="margin-bottom: var(--space-md);">
+            <span class="kicker-zh">配對選項代號說明</span>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+              <li><strong>A：</strong>行為正直，不攀附關係</li>
+              <li><strong>B：</strong>品德醇美，芬芳遠播，可以影響他人</li>
+              <li><strong>C：</strong>品格清高，不媚世隨俗</li>
+              <li><strong>D：</strong>人格高潔，令人敬仰而不敢輕慢玩弄</li>
+              <li><strong>E：</strong>潔身自愛，不同流合汙</li>
+            </ul>
+          </div>
+
+          <div class="kiln-table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th scope="col">描寫面向</th>
+                  <th scope="col">蓮花特質</th>
+                  <th scope="col">選擇象徵的君子品德（A–E）</th>
+                  <th scope="col">結果</th>
+                </tr>
+              </thead>
+              <tbody id="match-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="checkMatching()">核對配對答案</button>
+            <span id="match-score-text" class="prose" style="font-weight: 600;"></span>
+          </div>
+        </div>
+
+        <!-- 應用練習三：雙文對讀閱讀測驗 -->
+        <div>
+          <h3 class="subsection-heading" style="border-bottom: var(--rule-sumi); padding-bottom: var(--space-sm);">應用練習三：雙文對讀閱讀測驗</h3>
+          <div class="dual-text-grid" style="margin-bottom: var(--space-lg);">
+            <article class="washi-card">
+              <span class="kicker-zh">（甲）梅花與櫻花的辨別</span>
+              <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">唐代黃蘗禪師有「不經一番寒徹骨，焉得梅花撲鼻香」之句傳世，北宋王安石寫牆角數枝梅花獨自綻放：「遙知不是雪，為有暗香來。」梅花不懼嚴寒，不與群芳爭豔，凜然傲立於天地之間，我國政府取其堅韌高潔的形象，作為民族精神的象徵，並於民國五十三年正式將國花訂為「梅花」。對於梅花，許多人只知其名而不知其形，經常將它與「櫻花」混淆。兩者乍看相似，事實上，梅花的花瓣為圓潤形，櫻花的花瓣尖端則有缺口。而梅花的花梗極短，且單朵生長；櫻花的花梗較長，常見多朵叢生。</p>
+            </article>
+
+            <article class="washi-card-moss">
+              <span class="kicker-zh">（乙）日本的櫻花與菊花</span>
+              <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">「日本的國花是櫻花」，這句話對，但也不對。日本政府並沒有明文規定國花是何種花卉，「櫻花」是一種約定俗成的默契。日本人喜愛櫻花，因其初綻代表寒冬已去，大地春來，象徵挺過逆境之後迎來希望。櫻花盛開的花期僅約一週，轉瞬即逝，顯出生命的虛幻與無常，也代表追求生命的燦爛而不懼死亡。除了櫻花，「菊花」在日本人心中亦有重要地位。據傳，菊花是由中國傳入日本，進而成為日本皇室的象徵，並廣為使用。舉凡皇室器物、一般人民的護照、硬幣，甚至傳統糕點皆可見菊花的身影。所以，「日本的國花是菊花」，同樣的道理，這句話對，但也不對。</p>
+            </article>
+          </div>
+
+          <!-- 題 1 植物形態示意圖 ①②③ -->
+          <div class="washi-card" style="margin-bottom: var(--space-md);">
+            <span class="kicker-zh">第 1 題觀察圖卡（請依據（甲）文花瓣形狀與花梗特徵辨識）</span>
+            <div class="flower-compare-grid" style="margin-top: var(--space-sm);">
+              <!-- ① 櫻花：花瓣尖端有缺口 + 長梗叢生 -->
+              <div class="flower-specimen">
+                <p style="margin: 0 0 var(--space-xs); font-weight: 600;">圖 ①</p>
+                <svg viewBox="0 0 140 130" width="120" height="110" role="img" aria-label="圖一花卉：花瓣尖端有缺口、花梗較長且多朵叢生">
+                  <path d="M25 112 Q65 98 115 92" stroke="var(--outline)" stroke-width="3" fill="none" />
+                  <line x1="58" y1="100" x2="45" y2="56" stroke="var(--secondary)" stroke-width="2" />
+                  <line x1="64" y1="99" x2="92" y2="52" stroke="var(--secondary)" stroke-width="2" />
+                  <!-- Blossom A (notched petals) -->
+                  <g transform="translate(45,48)">
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(0)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(72)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(144)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(216)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(288)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="3" fill="var(--tertiary)" />
+                  </g>
+                  <!-- Blossom B (notched petals) -->
+                  <g transform="translate(92,44)">
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(0)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(72)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(144)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(216)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <path d="M0 0 C-9 -4 -11 -15 -5 -20 L0 -15 L5 -20 C11 -15 9 -4 0 0 Z" transform="rotate(288)" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="3" fill="var(--tertiary)" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- ② 梅花：花瓣圓潤 + 短梗單生 -->
+              <div class="flower-specimen">
+                <p style="margin: 0 0 var(--space-xs); font-weight: 600;">圖 ②</p>
+                <svg viewBox="0 0 140 130" width="120" height="110" role="img" aria-label="圖二花卉：花瓣圓潤、花梗極短且單朵生長">
+                  <path d="M22 96 Q70 84 118 82" stroke="var(--outline)" stroke-width="3.5" fill="none" />
+                  <line x1="70" y1="86" x2="70" y2="75" stroke="var(--secondary)" stroke-width="2" />
+                  <g transform="translate(70,60)">
+                    <circle cx="0" cy="-12" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="11" cy="-3" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="7" cy="10" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="-7" cy="10" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="-11" cy="-3" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="4" fill="var(--data-4)" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- ③ 梅花：花瓣圓潤 + 短梗單生 -->
+              <div class="flower-specimen">
+                <p style="margin: 0 0 var(--space-xs); font-weight: 600;">圖 ③</p>
+                <svg viewBox="0 0 140 130" width="120" height="110" role="img" aria-label="圖三花卉：花瓣圓潤、花梗極短且單朵生長">
+                  <path d="M24 102 Q72 86 116 74" stroke="var(--outline)" stroke-width="3.5" fill="none" />
+                  <line x1="68" y1="88" x2="64" y2="79" stroke="var(--secondary)" stroke-width="2" />
+                  <g transform="translate(62,64)">
+                    <circle cx="0" cy="-12" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="11" cy="-3" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="7" cy="10" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="-7" cy="10" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="-11" cy="-3" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="4" fill="var(--data-4)" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="dual-quiz-list" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+      </div>
+
+      <!-- 延伸探索：《獨對一池蓮》 -->
+      <div>
+        <h3 class="subsection-heading" style="border-bottom: var(--rule-sumi); padding-bottom: var(--space-sm);">延伸探索：涵琴《獨對一池蓮》（出自《酸橘子》）</h3>
+        <details class="kiln-details" style="margin-bottom: var(--space-md);">
+          <summary>
+            <span>點擊展開閱讀《獨對一池蓮》全文與注釋</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <div style="margin-top: var(--space-md); display: grid; gap: var(--space-md);">
+            <p class="prose">你喜歡蓮花嗎？你是不是也曾經單獨的面對著一整池的蓮花呢？那樣的繽紛美麗，是一種讓人驚詫的美。</p>
+            <p class="prose">我曾在白河住過漫長的歲月，白河，是蓮花的故鄉。我曾經見過她最美的姿容，搖曳在薰風中。因緣有時而盡，對人是這樣，對地方也依然。後來，我終究離開了白河，轉往臺北任教。</p>
+            <p class="prose">臺北也有美麗的蓮花，在植物園。每到夏季，當我想念白河時，我就搭車到植物園小坐，孤單的對著那一池的蓮花，默默的想著自己的心事。有時也想起在白河的老朋友，以及曾經在課堂上相處的學生。</p>
+            <p class="prose">歲月果真如飛的逝去，逐漸老了年華。應該慶幸的是，也讓自己多有歷練，不再咄咄逼人①，而是多了一分沉穩和慈悲。</p>
+            <p class="prose">植物園裡的蓮花也是美的，有許多專家妥為照料，這兒的蓮花純為觀賞用，所以力求賞心悅目。我卻覺得：多少也是一種桎梏②。還是白河的蓮花輕鬆自在，長在天地之間，隨風搖擺，那寬闊的蓮葉，彷彿在對著你招手。如果植物園的蓮花像端莊的淑女名媛，高不可攀。那麼白河的蓮花，不過是小家碧玉，就像鄰家女孩一般的可親。各有各的優點，隨人所愛了。</p>
+            <p class="prose">我的朋友學攝影，還特地到植物園拍蓮花，天未亮，就前往等待，等第一道曙光的出現，等蓮花甦醒的容顏，……靜靜的等，就像等一個夢想的實現。好大的興頭啊，我心裡暗自佩服，卻無法起而仿效。我也可以早起，為閱讀，為晨泳，卻不太可能為拍照。果然，各有所愛。因為心有所屬，也就無有怨尤了。</p>
+            <p class="prose">周敦頤的一篇〈愛蓮說〉，千古流傳。周敦頤因此成了蓮花的知己。〈愛蓮說〉裡也的確提出了蓮花種種的特質，如：中通外直，不妖不媚；如：出淤泥而不染。引申的含義也就多了。君子即使遭逢亂世，有志未伸，也應潔身自愛，不宜隨波逐流。清麗脫俗的蓮，也的確給了騷人墨客③許多的啟發，難怪留下的詩詞文章無法估量了。</p>
+            <p class="prose">雨天的蓮花也是美的。雨停了，我們可以看到蓮葉上滾動的水珠，在陽光下，閃爍著光芒。多麼像是孩子慧黠的眼睛，滴溜滴溜的轉著，啊，每當風兒拂過，一個不留神，竟然跌落，成了蓮葉下的大水珠了。夜晚時，你靜靜的聆聽，雨打蓮葉，那聲音也如詩，就響在我們深夜的夢裡。大概也只有在白河，那麼寧靜的鄉間生活，才能跟蓮如此親近吧！</p>
+            <p class="prose">植物園裡，有這麼一池蓮，依舊讓人感謝。它讓我遺忘紅塵紛擾，獨對一池蓮，在寧靜中，我仍然是歡喜的。在植物園裡，我靜坐默想，久了，會不會也成了另外一株蓮呢？你呢？你也喜歡蓮花嗎？</p>
+            <div class="washi-card" style="background-color: var(--background);">
+              <span class="kicker-zh">課本注釋</span>
+              <ol style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+                <li><strong>咄咄逼人：</strong>指盛氣凌人，使人驚懼。咄，音ㄉㄨㄛˋ（課本標註：音咄）。</li>
+                <li><strong>桎梏：</strong>音ㄓˋ ㄍㄨˋ（課本標註：音至梏），束縛。</li>
+                <li><strong>騷人墨客：</strong>風雅的文士。</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+
+        <div class="dual-text-grid">
+          <div class="quiz-card">
+            <div class="field-group">
+              <label class="field-label" for="think-4">想一想（1）：你認為作者比較喜歡白河的蓮花，還是植物園裡的蓮花？為什麼？</label>
+              <textarea id="think-4" class="kiln-textarea" oninput="saveReflection(4, this.value)" placeholder="寫下文中對白河與植物園蓮花的描寫線索……"></textarea>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <div class="field-group">
+              <label class="field-label" for="think-5">想一想（2）：〈愛蓮說〉及本文都提出了蓮花受人喜愛的原因。你喜歡蓮花嗎？為什麼？</label>
+              <textarea id="think-5" class="kiln-textarea" oninput="saveReflection(5, this.value)" placeholder="結合生活觀察或品格體會，寫下自己的想法……"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-block">
+      <p class="caption-muted">資料來源：國中二年級上學期國文課本第七課《愛蓮說》（周敦頤《周濂溪先生全集》）、雙文對讀與延伸探索《獨對一池蓮》（涵琴《酸橘子》）。</p>
+      <span class="kicker-mono" id="save-status-indicator"></span>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Data Definitions (Strictly grounded in source material, backtick strings)
+    // =========================================================================
+    const DYNASTIES = [
+      { id: 'chunqiu', name: '春秋', year: '前770年', note: `春秋時期（前770年–前403年）：諸子百家萌芽，為儒家思想源頭。` },
+      { id: 'zhanguo', name: '戰國', year: '前403年', note: `戰國時期（前403年–前221年）：散文與說理傳統日漸成熟。` },
+      { id: 'qin', name: '秦', year: '前221年', note: `秦代（前221年–前202年）。` },
+      { id: 'han', name: '漢', year: '前202年', note: `漢代（前202年–220年）。` },
+      { id: 'weijin', name: '魏晉南北朝', year: '220年', hasContext: true, note: `魏晉南北朝（220年–581年）：文中「晉陶淵明獨愛菊」即處於此時期之東晉。` },
+      { id: 'sui', name: '隋', year: '581年', note: `隋代（581年–618年）。` },
+      { id: 'tang', name: '唐', year: '618年', hasContext: true, note: `唐代（618年–907年）：唐代由李淵建國，故稱「李唐」。文中言「自李唐來，世人盛愛牡丹」。` },
+      { id: 'wudai', name: '五代十國', year: '907年', note: `五代十國（907年–960年）。` },
+      { id: 'song', name: '宋', year: '960年', isSong: true, note: `宋代（960年–1279年）：周敦頤生於北宋真宗天禧元年（1017），卒於神宗熙寧六年（1073），開創宋代理學並著有《愛蓮說》。` },
+      { id: 'yuan', name: '元', year: '1279年', note: `元代（1279年–1368年）。` },
+      { id: 'ming', name: '明', year: '1368年', note: `明代（1368年–1644年）。` },
+      { id: 'qing', name: '清', year: '1644年', note: `清代（1644年–1912年）。` },
+      { id: 'roc', name: '民國', year: '1912年', hasContext: true, note: `民國（1912年–）：雙文對讀（甲）文提及民國五十三年正式將國花訂為「梅花」。` }
+    ];
+
+    const GLOSSARY = [
+      { id: 1, term: `蕃`, phonetic: `音 ㄈㄢˊ（課本標註：音凡）`, meaning: `凡，通「繁」，眾多。`, note: `開篇點出草木之花極為眾多，進而引出「獨愛」、「盛愛」的比較。` },
+      { id: 2, term: `李唐`, phonetic: `朝代專稱`, meaning: `唐代由李淵建國，故稱李唐。`, note: `盛唐富麗繁華，世人普遍喜愛雍容華貴的牡丹，與周敦頤的志趣形成對比。` },
+      { id: 3, term: `出淤泥而不染`, phonetic: `淤，音 ㄩ（課本標註：音淤）`, meaning: `指蓮從水底的爛泥中生長出來，卻不受汙染。`, note: `象徵君子能潔身自愛，不同流合汙。` },
+      { id: 4, term: `濯清漣而不妖`, phonetic: `濯，音 ㄓㄨㄛˊ；漣，音 ㄌㄧㄢˊ`, meaning: `指蓮生長於清水中卻不妖媚。濯，洗滌。清漣，此指清水。漣，水面的波紋。`, note: `象徵君子品格清高，不媚世隨俗。` },
+      { id: 5, term: `中通外直`, phonetic: `蓮梗結構`, meaning: `指蓮的花梗中空，外表挺直。`, note: `「中通」寓意胸襟通達，「外直」表現行為正直不阿。` },
+      { id: 6, term: `不蔓不枝`, phonetic: `生長形態`, meaning: `不蔓生細莖，不旁生枝條。`, note: `與「中通外直」合起來，象徵君子行為正直，不攀附權貴關係。` },
+      { id: 7, term: `益`, phonetic: `副詞`, meaning: `更加。`, note: `修飾「清」，說明蓮花的香氣傳得越遠，越發顯得清芬高雅。` },
+      { id: 8, term: `亭亭淨植`, phonetic: `植，立`, meaning: `指蓮高挺而潔淨的直立水中。亭亭，高挺的樣子。植，立。`, note: `描寫蓮花獨立水面的清雅姿態，展現君子端莊莊重的風度。` },
+      { id: 9, term: `褻玩`, phonetic: `褻，音 ㄒㄧㄝˋ（課本標註：音褻）`, meaning: `輕慢玩弄。褻，態度輕慢，不莊重。玩，玩弄。`, note: `「可遠觀而不可褻玩焉」形容君子人格高潔，令人心生敬仰而不敢輕慢。` },
+      { id: 10, term: `謂`, phonetic: `動詞`, meaning: `認為。`, note: `第二段開頭「予謂：……」總結作者對三種花卉人格象徵的評價。` },
+      { id: 11, term: `隱逸者`, phonetic: `代詞「者」`, meaning: `隱居的高士。者，代詞，在此相當於白話「的人」。下文「富貴者」、「君子者」的「者」字，意思相同。`, note: `「……者也」為文言文常見的判斷句型，語氣肯定分明。` },
+      { id: 12, term: `噫`, phonetic: `音 ㄧˋ（課本標註：音億）`, meaning: `嘆息聲。`, note: `為文末三連感嘆的起筆，聽出作者深沉的慨嘆語氣（學習重點：聆聽）。` },
+      { id: 13, term: `菊之愛`, phonetic: `「之」為助詞`, meaning: `愛菊（的人）。之，助詞。下文「蓮之愛」、「牡丹之愛」語法相同。`, note: `此處「之」字將賓語提前（原為「愛菊」），用以強調所愛之對象。` },
+      { id: 14, term: `鮮`, phonetic: `音 ㄒㄧㄢˇ（課本標註：音顯）`, meaning: `少。`, note: `「陶後鮮有聞」意指在陶淵明之後，真正愛菊隱逸的人就很少聽聞了。` },
+      { id: 15, term: `宜乎`, phonetic: `「乎」為助詞，無義`, meaning: `應當。乎，助詞，無義。`, note: `「牡丹之愛，宜乎眾矣！」帶有微諷世俗競逐富貴的深意。` }
+    ];
+
+    const LOTUS_PARTS = [
+      { aspect: `生長環境｜出淤泥而不染`, text: `蓮從水底爛泥中生長出來卻不受汙染，象徵君子即使處於混濁環境，仍能潔身自愛，不同流合汙。` },
+      { aspect: `生長環境｜濯清漣而不妖`, text: `蓮生長在清水波紋中洗滌卻不妖媚，象徵君子品格清高，不媚世隨俗。` },
+      { aspect: `花梗形態｜中通外直，不蔓不枝`, text: `蓮的花梗中空而外表挺直，不蔓生細莖也不旁生枝條，表現君子行為正直，不攀附關係的形象。` },
+      { aspect: `花朵香氣｜香遠益清`, text: `蓮花香氣愈遠愈加清芬，形容君子品德醇美，芬芳遠播，能夠感化影響他人。` },
+      { aspect: `觀賞感受｜亭亭淨植，可遠觀而不可褻玩焉`, text: `蓮高挺潔淨地直立水中，只能遠遠觀賞而不可輕慢玩弄，形容君子人格高潔，令人心生敬仰。` }
+    ];
+
+    const TONES = [
+      {
+        line: `「噫！／菊之愛，／陶後／鮮有聞。」`,
+        detail: `以嘆息聲「噫！」開頭，語調低沉惋惜——真正能超脫塵俗、如陶淵明般隱居守節的人，在陶淵明之後已經很少聽見了。`
+      },
+      {
+        line: `「蓮之愛，／同予者／何人？」`,
+        detail: `使用反詰問句，讀時尾音略揚而帶感慨——像我一樣喜愛蓮花、堅守君子品格的同道中人，究竟有誰呢？流露知音難尋與對理想人格的期盼。`
+      },
+      {
+        line: `「牡丹之愛，／宜乎／眾矣！」`,
+        detail: `以感嘆收束全文，「眾矣」語氣加重——追逐富貴名利的人應當非常多吧！不直接斥責，卻在對比中展現對世風的委婉針砭。`
+      }
+    ];
+
+    const MC_QUESTIONS = [
+      {
+        id: 'mc1',
+        stem: `1. 「予獨愛蓮之出淤泥而不染，濯清漣而不妖。」由這句話可知，作者喜愛蓮的哪些特質？`,
+        options: [
+          { key: 'A', text: `出塵脫俗，俏麗多姿` },
+          { key: 'B', text: `平易近人，和藹親切` },
+          { key: 'C', text: `氣宇不凡，威風凜凜` },
+          { key: 'D', text: `潔身自愛，端莊高雅` }
+        ],
+        answer: 'D',
+        explain: `「出淤泥而不染」指不受汙染（潔身自愛），「濯清漣而不妖」指不妖媚（端莊高雅），故選 (D)。`
+      },
+      {
+        id: 'mc2',
+        stem: `2. 「中通外直，不蔓不枝；香遠益清，亭亭淨植，可遠觀而不可褻玩焉。」根據這段文字，關於蓮所象徵的君子特質，下列分析何者正確？`,
+        options: [
+          { key: 'A', text: `「中通外直」代表君子坦率直爽` },
+          { key: 'B', text: `「不蔓不枝」指君子不攀附權貴` },
+          { key: 'C', text: `「香遠益清」代表君子恬淡寡欲` },
+          { key: 'D', text: `「亭亭淨植」指君子清靜無為` }
+        ],
+        answer: 'B',
+        explain: `「不蔓不枝」不蔓生細莖、不旁生枝條，表現君子行為正直、不攀附關係（權貴），故選 (B)。`
+      },
+      {
+        id: 'mc3',
+        stem: `3. 「菊，花之隱逸者也；牡丹，花之富貴者也；蓮，花之君子者也。」關於作者對這三種花的評論，下列說明何者正確？`,
+        options: [
+          { key: 'A', text: `菊花代表遠離塵囂，獨善其身的隱士` },
+          { key: 'B', text: `牡丹代表樂於分享，慷慨布施的富人` },
+          { key: 'C', text: `蓮花代表修身養性，不問世事的君子` },
+          { key: 'D', text: `由此評論可見作者三種花都喜愛` }
+        ],
+        answer: 'A',
+        explain: `「隱逸者」指隱居的高士（遠離塵囂、獨善其身）；作者僅「獨愛蓮」，並非三種花都愛，故選 (A)。`
+      },
+      {
+        id: 'mc4',
+        stem: `4. 「噫！菊之愛，陶後鮮有聞。蓮之愛，同予者何人？牡丹之愛，宜乎眾矣！」關於這段文字的含義，下列敘述何者正確？`,
+        options: [
+          { key: 'A', text: `懷抱道德理想的人到處都有` },
+          { key: 'B', text: `追名逐利的人沒有從前多` },
+          { key: 'C', text: `社會上多數人都能棄惡從善` },
+          { key: 'D', text: `隱居守節的人已不復多見` }
+        ],
+        answer: 'D',
+        explain: `「菊之愛，陶後鮮（少）有聞」意指在陶淵明之後，如菊花般隱居守節的人已很少聽聞，故選 (D)。`
+      },
+      {
+        id: 'mc5',
+        stem: `5. 關於本文，下列敘述何者正確？`,
+        options: [
+          { key: 'A', text: `採平鋪直敘的方式，直接說明對於三種花的好惡` },
+          { key: 'B', text: `先說明獨愛蓮花的原因，再敘述三種花象徵的人格特質` },
+          { key: 'C', text: `全文採對比手法，藉由菊花來襯托牡丹高潔的氣質` },
+          { key: 'D', text: `全文託物言志，以稱頌菊花來傳達對隱居山林的嚮往` }
+        ],
+        answer: 'B',
+        explain: `第一段先寫「予獨愛蓮之……」的原因，第二段再分述菊（隱逸）、牡丹（富貴）、蓮（君子）的象徵與感嘆，故選 (B)。`
+      }
+    ];
+
+    const MATCH_ROWS = [
+      { id: 'm1', aspect: `生長環境`, trait: `出淤泥而不染`, answer: 'E' },
+      { id: 'm2', aspect: `生長環境`, trait: `濯清漣而不妖`, answer: 'C' },
+      { id: 'm3', aspect: `花梗`, trait: `中通外直，不蔓不枝`, answer: 'A' },
+      { id: 'm4', aspect: `香氣`, trait: `香遠益清`, answer: 'B' },
+      { id: 'm5', aspect: `觀賞感受`, trait: `亭亭淨植，可遠觀而不可褻玩焉`, answer: 'D' }
+    ];
+
+    const MATCH_OPTIONS = [
+      { key: 'A', label: `A. 行為正直，不攀附關係` },
+      { key: 'B', label: `B. 品德醇美，芬芳遠播，可以影響他人` },
+      { key: 'C', label: `C. 品格清高，不媚世隨俗` },
+      { key: 'D', label: `D. 人格高潔，令人敬仰而不敢輕慢玩弄` },
+      { key: 'E', label: `E. 潔身自愛，不同流合汙` }
+    ];
+
+    const DUAL_QUESTIONS = [
+      {
+        id: 'dq1',
+        stem: `1. 根據（甲）文與上方觀察圖卡，下列圖片與花種的配對何者正確？`,
+        options: [
+          { key: 'A', text: `① 櫻花／ ② 櫻花／ ③ 梅花` },
+          { key: 'B', text: `① 梅花／ ② 梅花／ ③ 櫻花` },
+          { key: 'C', text: `① 櫻花／ ② 梅花／ ③ 梅花` },
+          { key: 'D', text: `① 梅花／ ② 櫻花／ ③ 櫻花` }
+        ],
+        answer: 'C',
+        explain: `依（甲）文說明：梅花花瓣圓潤、花梗極短且單朵生長（圖②、圖③）；櫻花花瓣尖端有缺口、花梗較長且多朵叢生（圖①），故選 (C)。`
+      },
+      {
+        id: 'dq2',
+        stem: `2. 根據（乙）文，下列何者最接近日本人喜愛櫻花的原因？`,
+        options: [
+          { key: 'A', text: `櫻花初綻，象徵新生與希望` },
+          { key: 'B', text: `櫻花形貌寓有族群融合之意` },
+          { key: 'C', text: `櫻花怒放於盛夏，展現無限生機` },
+          { key: 'D', text: `櫻花代表皇室與人民的緊密關係` }
+        ],
+        answer: 'A',
+        explain: `（乙）文指出櫻花初綻代表寒冬已去、大地春來，象徵「挺過逆境之後迎來希望」，故選 (A)。`
+      },
+      {
+        id: 'dq3',
+        stem: `3. 根據兩文，下列敘述何者正確？`,
+        options: [
+          { key: 'A', text: `正式國花的訂定通常來自國民約定俗成的默契` },
+          { key: 'B', text: `梅花與櫻花共通的精神象徵為不畏逆境的堅韌生命力` },
+          { key: 'C', text: `日本國花為櫻花、菊花並列，其中櫻花更加受到大眾喜愛` },
+          { key: 'D', text: `梅花與菊花由中國傳入日本，皆有淡泊安然、逍遙自在的含義` }
+        ],
+        answer: 'B',
+        explain: `（甲）文梅花不懼嚴寒、堅韌高潔；（乙）文櫻花象徵挺過逆境迎來希望，二者共通象徵為不畏逆境的堅韌生命力，故選 (B)。`
+      }
+    ];
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let appState = {
+      completedLessons: [],
+      selectedDynasty: 'song',
+      activeGlossId: 1,
+      translationOpen: false,
+      activeLotusPart: 0,
+      activeTone: 0,
+      mcAnswers: {},
+      matchAnswers: {},
+      matchChecked: false,
+      dualAnswers: {},
+      reflections: {}
+    };
+
+    // =========================================================================
+    // Rendering Functions
+    // =========================================================================
+    function renderDynasties() {
+      const strip = document.getElementById('dynasty-strip');
+      if (!strip) return;
+      strip.innerHTML = '';
+      DYNASTIES.forEach(function(d) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dynasty-btn';
+        if (d.hasContext) btn.classList.add('has-context');
+        if (d.isSong) btn.classList.add('is-song');
+        if (appState.selectedDynasty === d.id) btn.classList.add('is-active');
+        btn.setAttribute('onclick', `selectDynasty('${d.id}')`);
+        btn.innerHTML = `<span class="yr">${d.year}</span><strong>${d.name}</strong>`;
+        strip.appendChild(btn);
+      });
+      renderDynastyDetail();
+    }
+
+    function renderDynastyDetail() {
+      const detail = document.getElementById('dynasty-detail');
+      if (!detail) return;
+      const found = DYNASTIES.find(function(d) { return d.id === appState.selectedDynasty; }) || DYNASTIES[8];
+      detail.innerHTML = `<p class="prose" style="font-size: 0.9375rem;"><strong>${found.name}（${found.year}）</strong>：${found.note}</p>`;
+    }
+
+    function renderAllGlossTable() {
+      const tbody = document.getElementById('all-gloss-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      GLOSSARY.forEach(function(item) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.id}</td><td><strong>${item.term}</strong></td><td>${item.phonetic}｜${item.meaning}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderGlossPanel() {
+      const item = GLOSSARY.find(function(g) { return g.id === appState.activeGlossId; }) || GLOSSARY[0];
+      const idxEl = document.getElementById('gloss-index-label');
+      const termEl = document.getElementById('gloss-term');
+      const phoEl = document.getElementById('gloss-phonetic');
+      const meanEl = document.getElementById('gloss-meaning');
+      const noteEl = document.getElementById('gloss-note');
+      const prevBtn = document.getElementById('gloss-prev-btn');
+      const nextBtn = document.getElementById('gloss-next-btn');
+
+      if (idxEl) idxEl.textContent = `NOTE ${String(item.id).padStart(2, '0')} / 15`;
+      if (termEl) termEl.textContent = item.term;
+      if (phoEl) phoEl.textContent = item.phonetic;
+      if (meanEl) meanEl.textContent = item.meaning;
+      if (noteEl) noteEl.textContent = item.note;
+      if (prevBtn) prevBtn.disabled = item.id <= 1;
+      if (nextBtn) nextBtn.disabled = item.id >= GLOSSARY.length;
+
+      document.querySelectorAll('.gloss-token').forEach(function(btn) {
+        const gid = Number(btn.getAttribute('data-gloss'));
+        if (gid === item.id) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+    }
+
+    function renderLotusPart() {
+      const idx = appState.activeLotusPart;
+      const part = LOTUS_PARTS[idx] || LOTUS_PARTS[0];
+      const aspectEl = document.getElementById('lotus-detail-aspect');
+      const textEl = document.getElementById('lotus-detail-text');
+      if (aspectEl) aspectEl.textContent = part.aspect;
+      if (textEl) textEl.textContent = part.text;
+
+      document.querySelectorAll('.lotus-part-btn').forEach(function(btn) {
+        const p = Number(btn.getAttribute('data-part'));
+        if (p === idx) btn.classList.add('is-active');
+        else btn.classList.remove('is-active');
+      });
+
+      const partIds = ['svg-mud', 'svg-water', 'svg-stem', 'svg-scent', 'svg-flower'];
+      partIds.forEach(function(elId, i) {
+        const node = document.getElementById(elId);
+        if (!node) return;
+        node.style.opacity = i === idx ? '1' : '0.45';
+      });
+    }
+
+    function renderTone() {
+      const idx = appState.activeTone;
+      const tone = TONES[idx] || TONES[0];
+      const box = document.getElementById('tone-display');
+      if (box) {
+        box.innerHTML = `<p class="prose" style="font-family: var(--font-headline); font-size: 1.25rem; margin-bottom: var(--space-xs);">${tone.line}</p><p class="prose" style="font-size: 0.9375rem;"><strong>語氣與情感：</strong>${tone.detail}</p>`;
+      }
+      document.querySelectorAll('[data-tone]').forEach(function(btn) {
+        const t = Number(btn.getAttribute('data-tone'));
+        btn.setAttribute('aria-pressed', t === idx ? 'true' : 'false');
+      });
+    }
+
+    function renderQuizList(containerId, questions, answerMap, handlerName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      questions.forEach(function(q) {
+        const card = document.createElement('article');
+        card.className = 'quiz-card';
+        const chosen = answerMap[q.id] || null;
+        const isCorrect = chosen === q.answer;
+
+        let optionsHtml = '<div class="quiz-options">';
+        q.options.forEach(function(opt) {
+          let cls = 'quiz-option-btn';
+          if (chosen === opt.key) {
+            cls += isCorrect ? ' is-selected-correct' : ' is-selected-wrong';
+          }
+          optionsHtml += `<button type="button" class="${cls}" onclick="${handlerName}('${q.id}', '${opt.key}')"><strong>(${opt.key})</strong><span>${opt.text}</span></button>`;
+        });
+        optionsHtml += '</div>';
+
+        let feedbackHtml = '';
+        if (chosen) {
+          const fbCls = isCorrect ? 'feedback-box is-visible is-correct' : 'feedback-box is-visible is-wrong';
+          const verdict = isCorrect ? `答對了！` : `再想想看，正確答案為 (${q.answer})。`;
+          feedbackHtml = `<div class="${fbCls}"><strong>${verdict}</strong> ${q.explain}</div>`;
+        } else {
+          feedbackHtml = `<div class="feedback-box"></div>`;
+        }
+
+        card.innerHTML = `<p class="prose" style="font-weight: 600;">${q.stem}</p>${optionsHtml}${feedbackHtml}`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderMatchingTable() {
+      const tbody = document.getElementById('match-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      let correctCount = 0;
+      MATCH_ROWS.forEach(function(row) {
+        const val = appState.matchAnswers[row.id] || '';
+        const isCorrect = val === row.answer;
+        if (appState.matchChecked && isCorrect) correctCount += 1;
+
+        let selectOptions = `<option value="">請選擇代號</option>`;
+        MATCH_OPTIONS.forEach(function(opt) {
+          const sel = val === opt.key ? 'selected' : '';
+          selectOptions += `<option value="${opt.key}" ${sel}>${opt.label}</option>`;
+        });
+
+        let resultCell = `<span class="caption-muted">尚未核對</span>`;
+        if (appState.matchChecked) {
+          if (!val) {
+            resultCell = `<span style="color: var(--warning); font-weight: 600;">尚未作答</span>`;
+          } else if (isCorrect) {
+            resultCell = `<span style="color: var(--positive); font-weight: 600;">正確（${row.answer}）</span>`;
+          } else {
+            resultCell = `<span style="color: var(--error); font-weight: 600;">應為 ${row.answer}</span>`;
+          }
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${row.aspect}</strong></td>
+          <td>${row.trait}</td>
+          <td>
+            <label for="sel-${row.id}" class="caption-muted" style="display:block; font-size:0.75rem; margin-bottom:var(--space-xs);">選擇「${row.trait}」對應品德</label>
+            <select id="sel-${row.id}" class="kiln-select" onchange="setMatchAnswer('${row.id}', this.value)">${selectOptions}</select>
+          </td>
+          <td>${resultCell}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const scoreEl = document.getElementById('match-score-text');
+      if (scoreEl) {
+        scoreEl.textContent = appState.matchChecked ? `本次配對得分：${correctCount} / ${MATCH_ROWS.length}` : '';
+      }
+    }
+
+    function renderLessonsProgress() {
+      const count = appState.completedLessons.length;
+      const textEl = document.getElementById('lesson-progress-text');
+      const barEl = document.getElementById('lesson-progress-bar');
+      const fillEl = document.getElementById('lesson-progress-fill');
+
+      if (textEl) textEl.textContent = `已完成 ${count} / 6 堂課`;
+      if (barEl) barEl.setAttribute('aria-valuenow', String(count));
+      if (fillEl) fillEl.style.width = `${Math.round((count / 6) * 100)}%`;
+
+      for (let i = 1; i <= 6; i++) {
+        const chk = document.getElementById(`chk-lesson-${i}`);
+        const card = document.getElementById(`lesson-card-${i}`);
+        const done = appState.completedLessons.indexOf(i) !== -1;
+        if (chk) chk.checked = done;
+        if (card) {
+          if (done) card.classList.add('is-done');
+          else card.classList.remove('is-done');
+        }
+      }
+    }
+
+    function renderReflections() {
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`think-${i}`);
+        if (el) {
+          el.value = appState.reflections[String(i)] || '';
+        }
+      }
+    }
+
+    function renderTranslationDrawer() {
+      const drawer = document.getElementById('translation-drawer');
+      const btn = document.getElementById('toggle-translation-btn');
+      if (drawer) {
+        if (appState.translationOpen) drawer.classList.add('is-open');
+        else drawer.classList.remove('is-open');
+      }
+      if (btn) {
+        btn.setAttribute('aria-expanded', appState.translationOpen ? 'true' : 'false');
+      }
+    }
+
+    // =========================================================================
+    // Persistence Helpers (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'ailianshuo-student-v1';
+
+    function persistState() {
+      const ind = document.getElementById('save-status-indicator');
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (ind) ind.textContent = '已儲存在這台裝置';
+      } catch (e) {
+        if (ind) ind.textContent = '無法儲存，離開前請先匯出紀錄';
+      }
+    }
+
+    // =========================================================================
+    // Hoisted Event Handlers (Required by Defensive JS)
+    // =========================================================================
+    function toggleLessonDone(lessonNum, checked) {
+      const idx = appState.completedLessons.indexOf(lessonNum);
+      if (checked && idx === -1) {
+        appState.completedLessons.push(lessonNum);
+      } else if (!checked && idx !== -1) {
+        appState.completedLessons.splice(idx, 1);
+      }
+      renderLessonsProgress();
+      persistState();
+    }
+
+    function selectDynasty(id) {
+      appState.selectedDynasty = id;
+      renderDynasties();
+      persistState();
+    }
+
+    function selectGloss(id) {
+      appState.activeGlossId = id;
+      renderGlossPanel();
+      persistState();
+    }
+
+    function stepGloss(delta) {
+      const next = appState.activeGlossId + delta;
+      if (next >= 1 && next <= GLOSSARY.length) {
+        appState.activeGlossId = next;
+        renderGlossPanel();
+        persistState();
+      }
+    }
+
+    function toggleTranslation() {
+      appState.translationOpen = !appState.translationOpen;
+      renderTranslationDrawer();
+      persistState();
+    }
+
+    function selectLotusPart(idx) {
+      appState.activeLotusPart = idx;
+      renderLotusPart();
+      persistState();
+    }
+
+    function selectTone(idx) {
+      appState.activeTone = idx;
+      renderTone();
+      persistState();
+    }
+
+    function answerMcQuestion(qid, key) {
+      appState.mcAnswers[qid] = key;
+      renderQuizList('mc-quiz-list', MC_QUESTIONS, appState.mcAnswers, 'answerMcQuestion');
+      persistState();
+    }
+
+    function setMatchAnswer(rowId, val) {
+      appState.matchAnswers[rowId] = val;
+      appState.matchChecked = false;
+      renderMatchingTable();
+      persistState();
+    }
+
+    function checkMatching() {
+      appState.matchChecked = true;
+      renderMatchingTable();
+      persistState();
+    }
+
+    function answerDualQuestion(qid, key) {
+      appState.dualAnswers[qid] = key;
+      renderQuizList('dual-quiz-list', DUAL_QUESTIONS, appState.dualAnswers, 'answerDualQuestion');
+      persistState();
+    }
+
+    function saveReflection(num, value) {
+      appState.reflections[String(num)] = value;
+      persistState();
+    }
+
+    function exportLearningLog() {
+      const lines = [
+        `《愛蓮說》六堂課互動學習紀錄`,
+        `================================`,
+        `已完成堂次：${appState.completedLessons.length} / 6 堂（堂號：${appState.completedLessons.join('、') || '尚無'}）`,
+        ``,
+        `【問題思考與延伸探索筆記】`,
+        `1. 菊與牡丹的言外之意：${appState.reflections['1'] || '（未填寫）'}`,
+        `2. 隱士與君子相異之處：${appState.reflections['2'] || '（未填寫）'}`,
+        `3. 象徵君子的其他植物：${appState.reflections['3'] || '（未填寫）'}`,
+        `4. 白河與植物園蓮花比較：${appState.reflections['4'] || '（未填寫）'}`,
+        `5. 我是否喜歡蓮花及原因：${appState.reflections['5'] || '（未填寫）'}`,
+        ``,
+        `【文意理解測驗作答】`
+      ];
+      MC_QUESTIONS.forEach(function(q) {
+        const a = appState.mcAnswers[q.id] || '未作答';
+        lines.push(`${q.stem} -> 作答：${a}`);
+      });
+      lines.push(``);
+      lines.push(`【雙文對讀測驗作答】`);
+      DUAL_QUESTIONS.forEach(function(q) {
+        const a = appState.dualAnswers[q.id] || '未作答';
+        lines.push(`${q.stem} -> 作答：${a}`);
+      });
+
+      const content = lines.join('\n');
+      const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '愛蓮說學習紀錄.txt';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>再點一次確認重設</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>重設互動進度</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = {
+        completedLessons: [],
+        selectedDynasty: 'song',
+        activeGlossId: 1,
+        translationOpen: false,
+        activeLotusPart: 0,
+        activeTone: 0,
+        mcAnswers: {},
+        matchAnswers: {},
+        matchChecked: false,
+        dualAnswers: {},
+        reflections: {}
+      };
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      renderLessonsProgress();
+      renderDynasties();
+      renderAllGlossTable();
+      renderGlossPanel();
+      renderTranslationDrawer();
+      renderLotusPart();
+      renderTone();
+      renderQuizList('mc-quiz-list', MC_QUESTIONS, appState.mcAnswers, 'answerMcQuestion');
+      renderMatchingTable();
+      renderQuizList('dual-quiz-list', DUAL_QUESTIONS, appState.dualAnswers, 'answerDualQuestion');
+      renderReflections();
+    }
+
+    // =========================================================================
+    // Initialization
+    // =========================================================================
+    function initApp() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === 'object') appState = Object.assign(appState, saved);
+      } catch (e) {
+        // 沒有可用的紀錄時，使用預設狀態
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
