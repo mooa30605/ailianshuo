@@ -32,7 +32,14 @@ button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .38 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>")}
 .tag{position:absolute;transform:translate(-50%,-50%);z-index:2;font-size:13px;line-height:1.4;padding:3px 9px;border-radius:10px;background:#fffdf8e6;color:var(--ink);border:1px solid #d9c5bd;white-space:nowrap;pointer-events:none;font-weight:700}
 .tag.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:599px){.tag{font-size:11px;padding:2px 6px}}
+.tag.ep{pointer-events:auto;cursor:pointer;font-size:11px;padding:1px 6px;border-radius:8px;border-width:1.5px;font-weight:700;opacity:.92}
+.tag.ep.quiz{background:var(--lit);color:#fff;border-color:#fff;box-shadow:0 2px 6px #c2577f55}
+.tag.ep.lit{background:#ffc83a;color:#5a3a00;border-color:#fff}
+.tag.ep:hover{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:8px 0 0}
+.legend i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:8px;border:1.5px solid #d9c5bd;background:#fffdf8;color:var(--ink);margin-right:4px}
+.legend i.q{background:var(--lit);color:#fff;border-color:var(--lit)}.legend i.l{background:#ffc83a;color:#5a3a00;border-color:#ffc83a}
+@media(max-width:599px){.tag{font-size:11px;padding:2px 6px}.tag.ep{font-size:10px;padding:0 4px}}
 #tip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 12px));max-width:250px;min-width:150px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid var(--lit);background:#fffdf8;box-shadow:0 6px 18px #4a2a3a33;font-size:15px;line-height:1.45;display:none}
 #tip.show{display:block}
 #tip b{color:var(--lit)}
@@ -42,9 +49,10 @@ button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 #count{margin-right:auto;font-weight:700}
 </style>
-<div class="bar"><span id="count" aria-live="polite"></span><button id="home">回到全景</button></div>
+<div class="bar"><span id="count" aria-live="polite"></span><button id="music" aria-pressed="false">🎵 音樂：關</button><button id="home">回到全景</button></div>
 <div id="stage" aria-label="3D 點亮地圖，拖曳可旋轉"><div id="tip" role="dialog" aria-live="polite"></div></div>
-<p class="sub">滑鼠移到房子上會顯示集數；點房子可以去收聽或答題。拖曳旋轉，雙指或滾輪縮放。</p>
+<p class="legend"><span><i class="q">08</i>可以答題</span><span><i class="l">★08</i>已點亮</span><span><i>12</i>可以收聽</span></p>
+<p class="sub">點房子或上面的小標籤，可以去收聽或答題。拖曳旋轉，雙指或滾輪縮放；手機放大後會看到全部集數標籤。</p>
 
 <style>
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
@@ -113,6 +121,27 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeQuiz()});
 let armed=false;
 $("reset").onclick=()=>{const b=$("reset");if(!armed){armed=true;b.textContent="再按一次確定清除";setTimeout(()=>{armed=false;b.textContent="清除紀錄"},3000);return}armed=false;b.textContent="清除紀錄";done.clear();save();refresh()};
 
+// 背景音樂：瀏覽器即時合成（音樂盒＋柔和和弦），不需下載音檔
+const Music=(()=>{let ctx,master,timer=null,on=false,step=0,next=0,last=4;
+ const scale=[0,2,4,7,9,12,14,16,19,21],chords=[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]],f=s=>261.63*Math.pow(2,s/12);
+ function init(){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;const dl=ctx.createDelay();dl.delayTime.value=.45;const fb=ctx.createGain();fb.gain.value=.33;const wet=ctx.createGain();wet.gain.value=.28;
+  master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ctx.destination)}
+ function note(fr,t,dur,type,vol,att){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+ function tick(){const beat=.62;while(next<ctx.currentTime+1.2){const ch=chords[Math.floor(step/8)%4];
+   if(step%8===0){ch.forEach(s=>{note(f(s-12),next,beat*8.6,"sine",.045,1.6);note(f(s-12)*1.004,next,beat*8.6,"triangle",.016,2)});note(f(ch[0]-24),next,beat*8,"sine",.05,.9)}
+   if(Math.random()<.6){last=Math.max(0,Math.min(scale.length-1,last+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));note(f(scale[last]+12),next,1.7,"sine",.06,.008);note(f(scale[last]+24),next,.7,"sine",.01,.008)}
+   step++;next+=beat}}
+ function ramp(v,s){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+s)}
+ document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+ return{set(v){on=v;try{if(on){if(!ctx)init();ctx.resume();next=Math.max(next,ctx.currentTime+.1);ramp(.9,2.5);if(!timer)timer=setInterval(tick,300)}else if(ctx){ramp(0,.6);setTimeout(()=>{if(!on){clearInterval(timer);timer=null;ctx.suspend()}},700)}}catch(e){on=false}},
+  chime(){if(!on||!ctx)return;const t=ctx.currentTime+.05;[0,4,7,12,16].forEach((s,i)=>note(f(s+12),t+i*.11,1.5,"sine",.09,.008))},get on(){return on}}})();
+const MKEY="manzhou-music";let musicWanted=true;try{musicWanted=localStorage.getItem(MKEY)!=="off"}catch(e){}
+const showMusic=()=>{$("music").textContent="🎵 音樂："+(Music.on?"開":"關");$("music").setAttribute("aria-pressed",Music.on)};
+$("music").onclick=()=>{Music.set(!Music.on);musicWanted=Music.on;try{localStorage.setItem(MKEY,Music.on?"on":"off")}catch(e){}showMusic()};
+const firstTouch=e=>{if(e.target&&e.target.id==="music")return;removeEventListener("pointerdown",firstTouch,true);removeEventListener("keydown",firstTouch,true);if(musicWanted&&!Music.on){Music.set(true);showMusic()}};
+addEventListener("pointerdown",firstTouch,true);addEventListener("keydown",firstTouch,true);
+
 let view=null;
 function refresh(){
  const total=Object.keys(QUIZ).length;
@@ -161,7 +190,7 @@ function init3D(){
  const CREAM=0xfff6ea,PINK=0xe98fb3,GOLD=0xffc83a,SKIN=0xffdcc0,INK=0x3b2a3a;
 
  const tags=[];
- const addTag=(text,cls,v)=>{const el=document.createElement("span");el.className="tag "+cls;el.textContent=text;stage.insertBefore(el,tip);tags.push({el,v});return el};
+ const addTag=(text,cls,v,click)=>{const el=document.createElement(click?"button":"span");el.className="tag "+cls;el.textContent=text;if(click){el.type="button";el.onclick=click}stage.insertBefore(el,tip);const t={el,v};tags.push(t);return t};
  const hoverables=[];
  const hoverable=(root,info)=>root.traverse(o=>{if(o.isMesh&&!o.userData.noInk&&!o.material.transparent){o.userData.hover=info;hoverables.push(o)}});
 
@@ -279,7 +308,7 @@ function init3D(){
   const tile=rbox(9.8,.22,9.8,.1,M(pale(col,.55)),sx*12.75,.12,sz*12.75);tile.castShadow=false;
   const lg=new T.Group();lg.position.set(sx*15.2,.2,sz*15.2);lg.scale.setScalar(.8);scene.add(lg);const top=LANDMARK[zi](lg,col);ink(lg);
   const lhalo=mk(G("lh",()=>new T.SphereGeometry(3,24,16)),glowM(0xffb820,.1),0,2.4,0,lg,false);
-  zonesView.push({z,tile,col,lhalo,tag:addTag(z.name,"zone",new T.Vector3(sx*15.2,top*.8+.9,sz*15.2))});
+  zonesView.push({z,tile,col,lhalo,tag:addTag(z.name,"zone",new T.Vector3(sx*15.2,top*.8+.9,sz*15.2)).el});
   z.eps.forEach((n,i)=>{
    const [u,v]=POS[i],x=sx*u,zz=sz*v;zoneOf[n]=zi;
    const g=new T.Group();g.position.set(x,.22,zz);scene.add(g);const parts=[];
@@ -292,7 +321,8 @@ function init3D(){
    const ring=mk(G("rg",()=>new T.RingGeometry(1.35,1.75,40)),glowM(0xffcf40,.5),0,.08,0,g,false);ring.rotation.x=-Math.PI/2;
    const sparks=Array.from({length:7},(_,j)=>{const s=mk(G("sp",()=>new T.OctahedronGeometry(.11)),new T.MeshBasicMaterial({color:0xffe27a}),Math.cos(j*.9)*1.3,1,Math.sin(j*.9)*1.3,g,false);s.userData.noInk=true;return s});
    const info={type:"house",n,v:new T.Vector3(x,3.4,zz)};parts.forEach(p=>{p.m.userData.hover=info;hoverables.push(p.m)});
-   houses[n]={n,col,g,parts,halo,beam,ring,sparks,phones,pos:[x,zz],door:[x,zz+1.05],front:[x,zz+1.55],pop:-1};
+   const lab=addTag(String(n).padStart(2,"0"),"ep",new T.Vector3(x,3.3,zz),()=>setTip(info,true));lab.el.setAttribute("aria-label",label(n)+" "+TITLES[n]);lab.el.style.borderColor="#"+new T.Color(col).getHexString();lab.ep=n;
+   houses[n]={lab,n,col,g,parts,halo,beam,ring,sparks,phones,pos:[x,zz],door:[x,zz+1.05],front:[x,zz+1.55],pop:-1};
   });
  });
  const list=Object.values(houses);
@@ -365,14 +395,15 @@ function init3D(){
 
  // 答對後的慶祝
  let party=null;
- celebrate=n=>{const h=houses[n];h.pop=0;focusGoal.set(h.pos[0],1,h.pos[1]);zoomGoal=1.9;idle=false;camBack=5;cheer=2.4;setTip(null);
+ celebrate=n=>{Music.chime();const h=houses[n];h.pop=0;focusGoal.set(h.pos[0],1,h.pos[1]);zoomGoal=1.9;idle=false;camBack=5;cheer=2.4;setTip(null);
   if(party)party.forEach(b=>scene.remove(b.m));
   party=Array.from({length:50},(_,i)=>{const b=mk(G("cf",()=>new T.BoxGeometry(.18,.18,.04)),M([PINK,GOLD,h.col,0xffffff][i%4]),h.pos[0],2.4,h.pos[1],null,false);const a=i*2.4;return{m:b,v:[Math.cos(a)*(1+i%5*.45),4.5+i%7*.6,Math.sin(a)*(1+i%5*.45)],t:0}});
   const w=walker(h,ZC[zoneOf[n]],true);w.mode="pre";w.t=.9;w.g.rotation.y=0;
   w.next=list.find(o=>QUIZ[o.n]&&!done.has(o.n))||pick(h)};
 
  view=()=>{list.forEach(h=>{const st=done.has(h.n)?"lit":QUIZ[h.n]?"open":"off";h.parts.forEach(p=>p.m.material=roleMat(p.role,st,h.col));
-   [h.halo,h.beam,h.ring,...h.sparks].forEach(o=>o.visible=st==="lit");h.phones.visible=st==="open"});
+   [h.halo,h.beam,h.ring,...h.sparks].forEach(o=>o.visible=st==="lit");h.phones.visible=false;
+   const el=h.lab.el;el.classList.toggle("quiz",st==="open");el.classList.toggle("lit",st==="lit");el.textContent=(st==="lit"?"★":"")+String(h.n).padStart(2,"0");h.lab.v.y=st==="lit"?4.3:3.3});
   zonesView.forEach(zv=>{const on=zoneLit(zv.z);zv.tile.material=M(pale(zv.col,on?.2:.55));zv.lhalo.visible=on;zv.tag.classList.toggle("on",on)});
   if(tipT)setTip(tipT,pinned)};
 
@@ -385,7 +416,7 @@ function init3D(){
  function frame(now){
   const dt=Math.min(.05,(now-last)/1000||0);last=now;const live=calm?0:dt;clock+=live;
   if(camBack>0){camBack-=dt;if(camBack<=0){focusGoal.set(0,.5,0);zoomGoal=1;idle=true}}
-  if(idle)angle+=(Math.PI/4+Math.sin(clock*.12)*.18-angle)*Math.min(1,dt*1.5);
+  if(idle&&!pinned)angle+=(Math.PI/4+Math.sin(clock*.12)*.18-angle)*Math.min(1,dt*1.5);
   zoom+=(zoomGoal-zoom)*Math.min(1,dt*2.2);focus.lerp(focusGoal,Math.min(1,dt*2.2));
   anim.forEach(f=>f(clock));
   // 校長：平常偶爾揮手，有人答對就雙手歡呼
@@ -405,7 +436,7 @@ function init3D(){
   camera.left=-half*a;camera.right=half*a;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
   camera.position.set(focus.x+Math.sin(angle)*70,focus.y+52,focus.z+Math.cos(angle)*70);camera.lookAt(focus);
   renderer.render(scene,camera);
-  tags.forEach(t=>{const [x,y,ok]=toScreen(t.v);t.el.style.left=x+"px";t.el.style.top=y+"px";t.el.style.visibility=ok?"visible":"hidden"});
+  const small=w<600;tags.forEach(t=>{const [x,y,ok]=toScreen(t.v);t.el.style.left=x+"px";t.el.style.top=y+"px";const show=ok&&!(t.ep&&small&&zoom<1.35&&!QUIZ[t.ep]);t.el.style.visibility=show?"visible":"hidden"});
   if(tipT){const [x,y]=toScreen(tipT.v);tip.style.left=Math.min(w-80,Math.max(80,x))+"px";tip.style.top=Math.max(70,y)+"px"}
   requestAnimationFrame(frame)}
  const pts=new Map();let moved=0,gap=0;const cv=renderer.domElement,clampZ=z=>Math.min(3.2,Math.max(.8,z));
