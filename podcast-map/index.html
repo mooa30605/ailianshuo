@@ -21,8 +21,8 @@ button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 <main>
 <header>
 <h1>滿州學點亮地圖</h1>
-<p>聽完一集，答對一題，那一集的房子就會發出金光。</p>
-<p class="sub">試作版：目前開放 EP08、EP09、EP10。題目還沒經校長確認。</p>
+<p>每一集都是一塊施工中的空地：按「收聽」房子就蓋起來，聽完（答對題目）房子就發出金光。</p>
+<p class="sub">試作版：EP08、EP09、EP10 有小題目，其他集聽完按「我聽完了」點亮。</p>
 </header>
 
 <style>
@@ -32,35 +32,36 @@ button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .38 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>")}
 .tag{position:absolute;transform:translate(-50%,-50%);z-index:2;font-size:13px;line-height:1.4;padding:3px 9px;border-radius:10px;background:#fffdf8e6;color:var(--ink);border:1px solid #d9c5bd;white-space:nowrap;pointer-events:none;font-weight:700}
 .tag.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tag.ep{pointer-events:auto;cursor:pointer;font-size:11px;padding:1px 6px;border-radius:8px;border-width:1.5px;font-weight:700;opacity:.92}
-.tag.ep.quiz{background:var(--lit);color:#fff;border-color:#fff;box-shadow:0 2px 6px #c2577f55}
-.tag.ep.lit{background:#ffc83a;color:#5a3a00;border-color:#fff}
+.tag.ep{pointer-events:auto;cursor:pointer;font-size:11px;padding:1px 6px;border-radius:8px;border:1.5px dashed #b9a69f!important;background:#fffdf8;color:#7a6870;font-weight:700;opacity:.95}
+.tag.ep.built{color:#fff;border-style:solid!important;border-color:#fff!important}
+.tag.ep.lit{background:#ffc83a!important;color:#5a3a00;border-style:solid!important;border-color:#fff!important}
 .tag.ep:hover{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:8px 0 0}
 .legend i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:8px;border:1.5px solid #d9c5bd;background:#fffdf8;color:var(--ink);margin-right:4px}
-.legend i.q{background:var(--lit);color:#fff;border-color:var(--lit)}.legend i.l{background:#ffc83a;color:#5a3a00;border-color:#ffc83a}
+.legend i{border-style:dashed}.legend i.q{background:#e98fb3;color:#fff;border:1.5px solid #e98fb3}.legend i.l{background:#ffc83a;color:#5a3a00;border-color:#ffc83a}
 @media(max-width:599px){.tag{font-size:11px;padding:2px 6px}.tag.ep{font-size:10px;padding:0 4px}}
 #tip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 12px));max-width:250px;min-width:150px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid var(--lit);background:#fffdf8;box-shadow:0 6px 18px #4a2a3a33;font-size:15px;line-height:1.45;display:none}
 #tip.show{display:block}
 #tip b{color:var(--lit)}
 #tip small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
-#tip .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#tip .acts>*{font-size:14px;padding:6px 10px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}#tip .acts .go{background:var(--lit);color:#fff;border-color:var(--lit)}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.acts>*{font-size:14px;padding:6px 10px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff;cursor:pointer}.acts .go{background:var(--lit);color:#fff;border-color:var(--lit)}
 .listen{display:inline-block;margin:4px 0 0;color:var(--lit);font-weight:700}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 #count{margin-right:auto;font-weight:700}
 </style>
-<div class="bar"><span id="count" aria-live="polite"></span><button id="music" aria-pressed="false">🎵 音樂：關</button><button id="home">回到全景</button></div>
+<div class="bar"><span id="count" aria-live="polite"></span><button id="who">👤 登記學習紀錄</button><button id="music" aria-pressed="false">🎵 音樂：關</button><button id="home">回到全景</button></div>
 <div id="stage" aria-label="3D 點亮地圖，拖曳可旋轉"><div id="tip" role="dialog" aria-live="polite"></div></div>
-<p class="legend"><span><i class="q">08</i>可以答題</span><span><i class="l">★08</i>已點亮</span><span><i>12</i>可以收聽</span></p>
-<p class="sub">點房子或上面的小標籤，可以去收聽或答題。拖曳旋轉，雙指或滾輪縮放；手機放大後會看到全部集數標籤。</p>
+<p class="legend"><span><i>12</i>施工中（還沒聽）</span><span><i class="q">12</i>房子蓋好了（按過收聽）</span><span><i class="l">★12</i>聽完、已點亮</span></p>
+<p class="sub">滑鼠移到工地或房子上會顯示完整集名；點一下可以收聽、答題或點亮。拖曳旋轉，雙指或滾輪縮放。</p>
 
 <style>
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
-#list button{text-align:left}
-#list button.done{border-color:var(--lit);color:var(--lit)}
+#list .item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+#list .item.lit{border-color:#ffc83a;background:#fffaea}
+#list .item b{color:var(--lit)}
 #list small{display:block;color:var(--dim)}
 </style>
-<h2>現在可以挑戰</h2>
+<h2>全部集數</h2>
 <div id="list"></div>
 
 <style>
@@ -71,12 +72,31 @@ button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
 #opts{display:grid;gap:8px;margin:12px 0}
 #opts button{text-align:left;background:#fbf5f0}
 #msg{min-height:1.6em;color:var(--lit);font-weight:700}
+#reg{position:fixed;inset:0;background:#3d2b3599;display:none;align-items:center;justify-content:center;z-index:6;padding:12px}
+#reg.open{display:flex}
+#reg form{background:var(--panel);border-radius:18px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:20px}
+#reg label{display:block;margin:10px 0 0;font-weight:700}
+#reg input[type=text],#reg input[type=email],#reg select{display:block;width:100%;font:inherit;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#reg label.ck{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+#reg label.ck input{margin-top:6px}
+#rMsg{color:var(--lit);font-weight:700;min-height:1.4em}
 </style>
 <div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qt">
 <div id="card"><p class="sub" id="qe"></p><h2 id="qt"></h2><a id="ql" class="listen" target="_blank" rel="noopener">🎧 到 Apple Podcasts 收聽這一集</a><p id="qq"></p><div id="opts"></div><p id="msg" aria-live="polite"></p><button id="close">關閉</button></div>
 </div>
 
-<div class="bar"><span class="sub" style="margin-right:auto">點亮紀錄只存在這支裝置的瀏覽器，不收任何個人資料。</span><button id="reset">清除紀錄</button></div>
+<div id="reg" role="dialog" aria-modal="true" aria-labelledby="rT"><form id="rForm">
+<h2 id="rT">登記你的學習紀錄（選填）</h2>
+<p class="sub">登記後，阿毛校長可以看到你聽到哪一集、點亮了哪些房子。不登記也可以照常使用。國中同學請先跟家長說一聲。</p>
+<label>暱稱或姓名<input id="rName" type="text" maxlength="30" autocomplete="nickname"></label>
+<label>Email<input id="rMail" type="email" maxlength="80" autocomplete="email" placeholder="選填，方便學校聯繫你"></label>
+<label>身分<select id="rRole"><option>學生</option><option>家長</option><option>老師</option><option>其他</option></select></label>
+<label class="ck"><input id="rOk" type="checkbox"> 我同意滿州國中記錄上面的資料，以及我的收聽與點亮進度，只用來了解學習狀況。</label>
+<p id="rMsg" aria-live="polite"></p>
+<div class="acts"><button class="go" type="submit">登記</button><button type="button" id="rLater">先不要</button><button type="button" id="rOut" hidden>取消登記</button></div>
+</form></div>
+
+<div class="bar"><span class="sub" id="who-note" style="margin-right:auto"></span><button id="reset">清除進度</button></div>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -94,23 +114,42 @@ const QUIZ={
  8:{title:"AI 是孩子的家教，家長是教練",q:"AI 是家教，家長是教練，那誰才是學習的主角？",opts:["AI","家長","學生"],answer:2},
  9:{title:"19 屆半島歌謠祭來啦！",q:"這集的民謠課程，最想讓孩子成為什麼樣的人？",opts:["把歌背熟的歌手","說出自己故事的人","安靜聽故事的觀眾"],answer:1},
  10:{title:"能當學霸，誰想當學渣？",q:"這集鼓勵孩子用 AI 讀課本時，最重要的態度是？",opts:["讓 AI 直接給答案","敢問，才是真聰明","抄得越快越好"],answer:1}};
-const KEY="manzhou-lights-v1";
-let done=new Set();
-try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").filter(n=>QUIZ[n]))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+// ===== 學校後台：把 Google Apps Script 部署後的網址貼在引號裡 =====
+const ENDPOINT="";
+const KEY="manzhou-lights-v2",UKEY="manzhou-user";
+let done=new Set(),listened=new Set(),user=null;
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){done=new Set(o.d);listened=new Set(o.l)}else JSON.parse(localStorage.getItem("manzhou-lights-v1")||"[]").forEach(n=>{done.add(n);listened.add(n)})}catch(e){}
+try{user=JSON.parse(localStorage.getItem(UKEY)||"null")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({d:[...done],l:[...listened]}))}catch(e){}};
+const stateOf=n=>done.has(n)?"lit":listened.has(n)?"built":"site";
+const stateText=(n,short)=>short?({site:"施工中・點一下看看",built:"房子蓋好了・點一下",lit:"★ 已點亮"})[stateOf(n)]:({site:"施工中：按「收聽這集」，房子就會蓋起來",built:QUIZ[n]?"房子蓋好了！聽完來答題，點亮它":"房子蓋好了！聽完按「我聽完了」點亮它",lit:"★ 已點亮，謝謝你聽完這集"})[stateOf(n)];
+const sorted=set=>[...set].sort((a,b)=>a-b).map(n=>"EP"+String(n).padStart(2,"0")).join(" ");
+function track(action,n){if(!user||!ENDPOINT)return;
+ const body={id:user.id,name:user.name,email:user.email,role:user.role,action,ep:n?label(n):"",title:n?TITLES[n]:"",listened:sorted(listened),lit:sorted(done)};
+ try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
+let buildFx=null,asked=false;
+function markListened(n){track("listen",n);if(listened.has(n))return;listened.add(n);save();if(buildFx)buildFx(n);refresh();
+ if(!user&&!asked){asked=true;let skip=false;try{skip=localStorage.getItem("manzhou-reg-skip")==="1"}catch(e){}if(!skip)setTimeout(openReg,600)}}
+function markDone(n){listened.add(n);done.add(n);save();track("lit",n);refresh();if(celebrate)celebrate(n)}
+function actionsFor(n){const st=stateOf(n),out=[];
+ const btn=(t,c,f)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(c)b.className=c;b.onclick=f;return b};
+ const a=document.createElement("a");a.textContent=st==="site"?"🎧 收聽這集":"🎧 再聽一次";a.href=listenURL(n);a.target="_blank";a.rel="noopener";a.onclick=()=>markListened(n);if(st==="site")a.className="go";
+ if(st==="built")out.push(QUIZ[n]?btn("來答題","go",()=>openQuiz(n)):btn("✓ 我聽完了","go",()=>markDone(n)));
+ if(st==="lit"&&QUIZ[n])out.push(btn("再答一次","",()=>openQuiz(n)));
+ out.push(a);return out}
 const label=n=>"EP"+String(n).padStart(2,"0");
 const $=id=>document.getElementById(id);
-const zoneLit=z=>{const open=z.eps.filter(n=>QUIZ[n]);return open.length>0&&open.every(n=>done.has(n))};
+const zoneLit=z=>z.eps.every(n=>done.has(n));
 
 let current=null,opener=null;
 function openQuiz(n){
  current=n;opener=document.activeElement;$("close").textContent="關閉";const d=QUIZ[n];
- $("qe").textContent=label(n)+(done.has(n)?"　已點亮":"");$("qt").textContent=d.title;$("qq").textContent=d.q;$("ql").href=listenURL(n);$("msg").textContent="";
+ $("qe").textContent=label(n)+(done.has(n)?"　已點亮":"");$("qt").textContent=d.title;$("qq").textContent=d.q;$("ql").href=listenURL(n);$("ql").onclick=()=>markListened(n);$("msg").textContent="";
  $("opts").replaceChildren(...d.opts.map((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>answer(i);return b}));
  $("quiz").classList.add("open");$("opts").firstChild.focus();
 }
 function answer(i){
- if(i===QUIZ[current].answer){done.add(current);save();refresh();$("msg").textContent="答對了！"+label(current)+" 的房子要發光了。";pending=current;$("close").textContent="看它亮起來";$("close").focus()}
+ if(i===QUIZ[current].answer){const first=!done.has(current);listened.add(current);done.add(current);save();if(first)track("lit",current);refresh();$("msg").textContent="答對了！"+label(current)+" 的房子要發光了。";pending=current;$("close").textContent="看它亮起來";$("close").focus()}
  else $("msg").textContent="再想想看，點上面的連結回去聽一下這一集。";
 }
 let pending=null,celebrate=null;
@@ -119,7 +158,7 @@ $("close").onclick=closeQuiz;
 $("quiz").onclick=e=>{if(e.target===$("quiz"))closeQuiz()};
 addEventListener("keydown",e=>{if(e.key==="Escape")closeQuiz()});
 let armed=false;
-$("reset").onclick=()=>{const b=$("reset");if(!armed){armed=true;b.textContent="再按一次確定清除";setTimeout(()=>{armed=false;b.textContent="清除紀錄"},3000);return}armed=false;b.textContent="清除紀錄";done.clear();save();refresh()};
+$("reset").onclick=()=>{const b=$("reset");if(!armed){armed=true;b.textContent="再按一次確定清除";setTimeout(()=>{armed=false;b.textContent="清除進度"},3000);return}armed=false;b.textContent="清除進度";done.clear();listened.clear();save();refresh()};
 
 // 背景音樂：瀏覽器即時合成（音樂盒＋柔和和弦），不需下載音檔
 const Music=(()=>{let ctx,master,timer=null,on=false,step=0,next=0,last=4;
@@ -142,11 +181,29 @@ $("music").onclick=()=>{Music.set(!Music.on);musicWanted=Music.on;try{localStora
 const firstTouch=e=>{if(e.target&&e.target.id==="music")return;removeEventListener("pointerdown",firstTouch,true);removeEventListener("keydown",firstTouch,true);if(musicWanted&&!Music.on){Music.set(true);showMusic()}};
 addEventListener("pointerdown",firstTouch,true);addEventListener("keydown",firstTouch,true);
 
+// 登記
+function openReg(){$("rName").value=user?user.name:"";$("rMail").value=user?user.email:"";$("rRole").value=user?user.role:"學生";$("rOk").checked=!!user;$("rMsg").textContent="";$("rOut").hidden=!user;$("reg").classList.add("open");$("rName").focus()}
+const closeReg=()=>$("reg").classList.remove("open");
+$("who").onclick=openReg;$("rLater").onclick=()=>{try{localStorage.setItem("manzhou-reg-skip","1")}catch(e){}closeReg()};
+$("reg").onclick=e=>{if(e.target===$("reg"))closeReg()};
+$("rOut").onclick=()=>{user=null;try{localStorage.removeItem(UKEY)}catch(e){}closeReg();refresh()};
+$("rForm").onsubmit=e=>{e.preventDefault();const name=$("rName").value.trim(),email=$("rMail").value.trim();
+ if(!name&&!email){$("rMsg").textContent="請至少填暱稱或 Email。";return}
+ if(email&&!$("rMail").checkValidity()){$("rMsg").textContent="Email 格式好像不太對。";return}
+ if(!$("rOk").checked){$("rMsg").textContent="請先勾選同意，才能登記。";return}
+ const id=user&&user.id||("U"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ user={id,name,email,role:$("rRole").value};try{localStorage.setItem(UKEY,JSON.stringify(user))}catch(e){}
+ track("register");closeReg();refresh()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeReg()});
+
 let view=null;
 function refresh(){
- const total=Object.keys(QUIZ).length;
- $("count").textContent="已點亮 "+done.size+" / "+total+(done.size===total?"　開放中的區域全亮了！":"");
- $("list").replaceChildren(...Object.keys(QUIZ).map(Number).map(n=>{const b=document.createElement("button");b.className=done.has(n)?"done":"";b.textContent=(done.has(n)?"★ ":"")+label(n)+" "+QUIZ[n].title;const s=document.createElement("small");s.textContent=done.has(n)?"已點亮，可再看一次":"聽完了，來答題";b.append(s);b.onclick=()=>openQuiz(n);return b}));
+ $("who").textContent=user?"👤 "+(user.name||user.email):"👤 登記學習紀錄";
+ $("who-note").textContent=user?(ENDPOINT?"已登記，你的進度會同步給學校。":"已登記；學校的紀錄表還沒接上，目前進度只存在這支裝置。"):"進度存在這支裝置的瀏覽器；登記後才會傳給學校。";
+ $("count").textContent="已蓋好 "+listened.size+"・已點亮 "+done.size+" / 16"+(done.size===16?"　全部點亮了！":"");
+ $("list").replaceChildren(...Object.keys(TITLES).map(Number).map(n=>{const d=document.createElement("div");d.className="item "+stateOf(n);
+  const t=document.createElement("div"),b=document.createElement("b");b.textContent=(done.has(n)?"★ ":"")+label(n)+"　";t.append(b,TITLES[n]);
+  const s=document.createElement("small");s.textContent=stateText(n);const ac=document.createElement("div");ac.className="acts";ac.append(...actionsFor(n));d.append(t,s,ac);return d}));
  if(view)view();
 }
 
@@ -305,24 +362,31 @@ function init3D(){
  const zoneOf={};
  ZONES.forEach((z,zi)=>{
   const [sx,sz]=CORNER[zi],col=ZC[zi];
-  const tile=rbox(9.8,.22,9.8,.1,M(pale(col,.55)),sx*12.75,.12,sz*12.75);tile.castShadow=false;
   const lg=new T.Group();lg.position.set(sx*15.2,.2,sz*15.2);lg.scale.setScalar(.8);scene.add(lg);const top=LANDMARK[zi](lg,col);ink(lg);
   const lhalo=mk(G("lh",()=>new T.SphereGeometry(3,24,16)),glowM(0xffb820,.1),0,2.4,0,lg,false);
-  zonesView.push({z,tile,col,lhalo,tag:addTag(z.name,"zone",new T.Vector3(sx*15.2,top*.8+.9,sz*15.2)).el});
+  zonesView.push({z,col,lhalo,tag:addTag(z.name,"zone",new T.Vector3(sx*15.2,top*.8+.9,sz*15.2)).el});
   z.eps.forEach((n,i)=>{
    const [u,v]=POS[i],x=sx*u,zz=sz*v;zoneOf[n]=zi;
    const g=new T.Group();g.position.set(x,.22,zz);scene.add(g);const parts=[];
    STYLE[zi](g,(m,role)=>{m.material=roleMat(role,"off",col);parts.push({m,role});return m});
-   flat(.9,1.1,0xf3dfca,x,.25,zz+1.4);flat(Math.abs(x-sx*7.5)+.9,.9,0xf3dfca,(x+sx*7.5)/2,.24,zz+1.55);
+   // 施工中的空白基地
+   const site=new T.Group();site.position.set(x,.2,zz);scene.add(site);const WD=M(0xd8b88f),CONE=M(0xf3925a);
+   rbox(2.4,.14,2.2,.06,M(0xcfae88),0,.07,0,site);
+   [[-1.05,-.95],[1.05,-.95],[-1.05,.95],[1.05,.95]].forEach(c=>{cyl(.07,.17,.4,CONE,c[0],.33,c[1],site,10);cyl(.125,.125,.07,M(0xffffff),c[0],.33,c[1],site,10)});
+   [[-.6,-.5],[.6,-.5],[-.6,.5],[.6,.5]].forEach(c=>box(.08,1.2,.08,WD,c[0],.74,c[1],site));
+   box(1.28,.08,.08,WD,0,1.32,-.5,site);box(1.28,.08,.08,WD,0,1.32,.5,site);box(.08,.08,1.08,WD,-.6,1.32,0,site);box(.08,.08,1.08,WD,.6,1.32,0,site);box(1.28,.08,.08,WD,0,.7,.5,site);
+   box(.42,.17,.26,M(0xd98b6a),-.62,.23,.72,site);box(.42,.17,.26,M(0xe39a78),-.55,.4,.7,site);
+   box(.06,.62,.06,WD,.95,.45,1.0,site);rbox(.6,.38,.07,.05,M(col),.95,.82,1.03,site);
+   ink(site);
    const phones=new T.Group();phones.position.y=3.1;g.add(phones);mk(phonesGeo,M(PINK),0,0,0,phones);[-.32,.32].forEach(px=>cyl(.15,.15,.16,M(PINK),px,-.05,0,phones,16).rotation.z=Math.PI/2);
-   ink(g);
+   ink(g);g.visible=false;
    const halo=mk(G("hh",()=>new T.SphereGeometry(1.9,24,16)),glowM(0xffb820,.16),0,1.2,0,g,false);
    const beam=mk(G("bm",()=>new T.CylinderGeometry(.55,1.25,7,24,1,true)),glowM(0xffb820,.16),0,4.2,0,g,false);
    const ring=mk(G("rg",()=>new T.RingGeometry(1.35,1.75,40)),glowM(0xffcf40,.5),0,.08,0,g,false);ring.rotation.x=-Math.PI/2;
    const sparks=Array.from({length:7},(_,j)=>{const s=mk(G("sp",()=>new T.OctahedronGeometry(.11)),new T.MeshBasicMaterial({color:0xffe27a}),Math.cos(j*.9)*1.3,1,Math.sin(j*.9)*1.3,g,false);s.userData.noInk=true;return s});
-   const info={type:"house",n,v:new T.Vector3(x,3.4,zz)};parts.forEach(p=>{p.m.userData.hover=info;hoverables.push(p.m)});
-   const lab=addTag(String(n).padStart(2,"0"),"ep",new T.Vector3(x,3.3,zz),()=>setTip(info,true));lab.el.setAttribute("aria-label",label(n)+" "+TITLES[n]);lab.el.style.borderColor="#"+new T.Color(col).getHexString();lab.ep=n;
-   houses[n]={lab,n,col,g,parts,halo,beam,ring,sparks,phones,pos:[x,zz],door:[x,zz+1.05],front:[x,zz+1.55],pop:-1};
+   const info={type:"house",n,v:new T.Vector3(x,3.4,zz)};parts.forEach(p=>{p.m.userData.hover=info;hoverables.push(p.m)});site.traverse(o=>{if(o.isMesh&&!o.userData.noInk){o.userData.hover=info;hoverables.push(o)}});const hb=mk(G("hitb",()=>new T.BoxGeometry(2.4,1.6,2.3)),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),0,.8,0,site,false);hb.userData.hover=info;hoverables.push(hb);
+   const lab=addTag(String(n).padStart(2,"0"),"ep",new T.Vector3(x,3.3,zz),()=>setTip(info,true));lab.el.setAttribute("aria-label",label(n)+" "+TITLES[n]);lab.el.onmouseenter=()=>{if(!pinned)setTip(info)};lab.el.onmouseleave=()=>{if(!pinned)setTip(null)};lab.el.style.borderColor="#"+new T.Color(col).getHexString();lab.ep=n;
+   houses[n]={site,grow:-1,waiting:false,lab,n,col,g,parts,halo,beam,ring,sparks,phones,pos:[x,zz],door:[x,zz+1.05],front:[x,zz+1.55],pop:-1};
   });
  });
  const list=Object.values(houses);
@@ -386,9 +450,8 @@ function init3D(){
  function setTip(h,pin){tipT=h||null;pinned=!!(h&&pin);if(!h){tip.classList.remove("show");return}
   const kids=[],el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
   if(h.type==="house"){const n=h.n,b=el("b",0,label(n)+"　");kids.push(b,document.createTextNode(TITLES[n]||""));
-   kids.push(el("small",0,done.has(n)?"★ 已點亮":QUIZ[n]?(pin?"聽完了嗎？來答題點亮它":"點房子：收聽或答題"):(pin?"這集還沒開放答題，可以先去收聽":"點房子：去收聽")));
-   if(pin){const acts=el("div","acts");if(QUIZ[n]){const q=el("button","go",done.has(n)?"再答一次":"來答題");q.type="button";q.onclick=()=>openQuiz(n);acts.append(q)}
-    const a=el("a",0,"🎧 收聽這集");a.href=listenURL(n);a.target="_blank";a.rel="noopener";acts.append(a);kids.push(acts)}
+   kids.push(el("small",0,stateText(n,!pin)));
+   if(pin){const acts=el("div","acts");acts.append(...actionsFor(n));kids.push(acts)}
    tip.style.borderColor="#"+new T.Color(houses[n].col).getHexString()}
   else{kids.push(el("b",0,h.text));tip.style.borderColor=""}
   tip.replaceChildren(...kids);tip.classList.add("show")}
@@ -399,12 +462,16 @@ function init3D(){
   if(party)party.forEach(b=>scene.remove(b.m));
   party=Array.from({length:50},(_,i)=>{const b=mk(G("cf",()=>new T.BoxGeometry(.18,.18,.04)),M([PINK,GOLD,h.col,0xffffff][i%4]),h.pos[0],2.4,h.pos[1],null,false);const a=i*2.4;return{m:b,v:[Math.cos(a)*(1+i%5*.45),4.5+i%7*.6,Math.sin(a)*(1+i%5*.45)],t:0}});
   const w=walker(h,ZC[zoneOf[n]],true);w.mode="pre";w.t=.9;w.g.rotation.y=0;
-  w.next=list.find(o=>QUIZ[o.n]&&!done.has(o.n))||pick(h)};
+  w.next=list.find(o=>o!==h&&!done.has(o.n))||pick(h)};
 
- view=()=>{list.forEach(h=>{const st=done.has(h.n)?"lit":QUIZ[h.n]?"open":"off";h.parts.forEach(p=>p.m.material=roleMat(p.role,st,h.col));
+ const dust=[],buildQ=[];
+ buildFx=n=>{const h=houses[n];h.waiting=true;buildQ.push(n)};
+ function doBuild(n){const h=houses[n];h.waiting=false;h.grow=0;h.g.scale.setScalar(.01);view();focusGoal.set(h.pos[0],1,h.pos[1]);zoomGoal=1.7;idle=false;camBack=3.5;Music.chime();
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2,d=mk(G("dust",()=>new T.SphereGeometry(.35,10,8)),new T.MeshBasicMaterial({color:0xf3e6d6,transparent:true,opacity:.8,depthWrite:false}),h.pos[0]+Math.cos(a)*.8,.5,h.pos[1]+Math.sin(a)*.8,null,false);dust.push({m:d,a,t:0})}}
+ view=()=>{list.forEach(h=>{const st=stateOf(h.n),built=st!=="site"&&!h.waiting;h.site.visible=!built;h.g.visible=built;h.parts.forEach(p=>p.m.material=roleMat(p.role,st==="lit"?"lit":"open",h.col));
    [h.halo,h.beam,h.ring,...h.sparks].forEach(o=>o.visible=st==="lit");h.phones.visible=false;
-   const el=h.lab.el;el.classList.toggle("quiz",st==="open");el.classList.toggle("lit",st==="lit");el.textContent=(st==="lit"?"★":"")+String(h.n).padStart(2,"0");h.lab.v.y=st==="lit"?4.3:3.3});
-  zonesView.forEach(zv=>{const on=zoneLit(zv.z);zv.tile.material=M(pale(zv.col,on?.2:.55));zv.lhalo.visible=on;zv.tag.classList.toggle("on",on)});
+   const el=h.lab.el;el.classList.toggle("built",st==="built");el.classList.toggle("lit",st==="lit");el.style.background=st==="built"?"#"+new T.Color(h.col).getHexString():"";el.textContent=(st==="lit"?"★":"")+String(h.n).padStart(2,"0");h.lab.v.y=st==="lit"?4.3:built?3.3:2.3});
+  zonesView.forEach(zv=>{const on=zoneLit(zv.z);zv.lhalo.visible=on;zv.tag.classList.toggle("on",on)});
   if(tipT)setTip(tipT,pinned)};
 
  let angle=Math.PI/4,zoom=1,zoomGoal=1,idle=true,clock=0,last=0,camBack=0;
@@ -419,6 +486,8 @@ function init3D(){
   if(idle&&!pinned)angle+=(Math.PI/4+Math.sin(clock*.12)*.18-angle)*Math.min(1,dt*1.5);
   zoom+=(zoomGoal-zoom)*Math.min(1,dt*2.2);focus.lerp(focusGoal,Math.min(1,dt*2.2));
   anim.forEach(f=>f(clock));
+  if(buildQ.length&&!document.hidden)doBuild(buildQ.shift());
+  for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.t+=dt;d.m.position.x+=Math.cos(d.a)*dt*1.6;d.m.position.z+=Math.sin(d.a)*dt*1.6;d.m.position.y+=dt*.6;d.m.scale.setScalar(1+d.t*1.5);d.m.material.opacity=.8*(1-d.t/1.2);if(d.t>1.2){scene.remove(d.m);dust.splice(i,1)}}
   // 校長：平常偶爾揮手，有人答對就雙手歡呼
   if(cheer>0){cheer-=dt;const up=2.5+Math.sin(clock*14)*.25;boss.arms[1].rotation.z=up;boss.arms[0].rotation.z=-up;boss.g.position.y=.2+Math.abs(Math.sin(cheer*7))*.15}
   else{const wv=(clock%5)<1.6;boss.arms[1].rotation.z=wv?2.4+Math.sin(clock*10)*.35:.15;boss.arms[0].rotation.z=-.15;boss.g.position.y=.2}
@@ -430,17 +499,18 @@ function init3D(){
    if(h.phones.visible){h.phones.position.y=3.1+Math.sin(clock*2.5+h.n)*.15;h.phones.rotation.y=Math.sin(clock*1.2+h.n)*.6}
    if(h.halo.visible){h.halo.scale.setScalar(1+Math.sin(clock*2.4+h.n)*.08);const q=(clock*.6+h.n*.3)%1;h.ring.scale.setScalar(1+q*.4);h.ring.material.opacity=.55*(1-q);h.beam.rotation.y+=dt;
     h.sparks.forEach((s,j)=>{const p=(clock*.5+j/7)%1;s.position.y=.6+p*3.4;s.rotation.y+=dt*3;s.scale.setScalar(Math.sin(p*Math.PI))})}
+   if(h.grow>=0){h.grow+=dt;const q=Math.min(1,h.grow/.9),e=1+2.7*Math.pow(q-1,3)+1.7*Math.pow(q-1,2);h.g.scale.set(Math.max(.01,e),Math.max(.01,q<1?e*(1+Math.sin(q*9)*.06):1),Math.max(.01,e));if(q>=1){h.grow=-1;h.g.scale.setScalar(1)}}
    if(h.pop>=0){h.pop+=dt;const q=h.pop,a=Math.sin(q*12)*Math.max(0,1-q);h.g.scale.set(1+a*.18,1-a*.14,1+a*.18);if(q>1){h.pop=-1;h.g.scale.setScalar(1)}}});
   if(party){let alive=0;party.forEach(p=>{p.t+=dt;const t=p.t;p.m.position.y=2.4+p.v[1]*t-5*t*t;p.m.position.x+=p.v[0]*dt;p.m.position.z+=p.v[2]*dt;p.m.rotation.set(t*7,t*5,0);p.m.visible=p.m.position.y>.2;alive+=p.m.visible});if(!alive){party.forEach(p=>scene.remove(p.m));party=null}}
   const w=stage.clientWidth,h=stage.clientHeight,a=w/h,half=(a<1.5?30/a:Math.max(21,29/a))/zoom;
   camera.left=-half*a;camera.right=half*a;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
   camera.position.set(focus.x+Math.sin(angle)*70,focus.y+52,focus.z+Math.cos(angle)*70);camera.lookAt(focus);
   renderer.render(scene,camera);
-  const small=w<600;tags.forEach(t=>{const [x,y,ok]=toScreen(t.v);t.el.style.left=x+"px";t.el.style.top=y+"px";const show=ok&&!(t.ep&&small&&zoom<1.35&&!QUIZ[t.ep]);t.el.style.visibility=show?"visible":"hidden"});
+  const small=w<600;tags.forEach(t=>{const [x,y,ok]=toScreen(t.v);t.el.style.left=x+"px";t.el.style.top=y+"px";const show=ok&&!(t.ep&&small&&zoom<1.25&&stateOf(t.ep)==="site"&&!QUIZ[t.ep]);t.el.style.visibility=show?"visible":"hidden"});
   if(tipT){const [x,y]=toScreen(tipT.v);tip.style.left=Math.min(w-80,Math.max(80,x))+"px";tip.style.top=Math.max(70,y)+"px"}
   requestAnimationFrame(frame)}
  const pts=new Map();let moved=0,gap=0;const cv=renderer.domElement,clampZ=z=>Math.min(3.2,Math.max(.8,z));
- const ray=new T.Raycaster(),hitAt=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(hoverables,false)[0];return hit?hit.object.userData.hover:null};
+ const ray=new T.Raycaster(),hitAt=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};const hit=ray.intersectObjects(hoverables,false).find(h=>vis(h.object));return hit?hit.object.userData.hover:null};
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;gap=0};
  cv.onpointermove=e=>{const p=pts.get(e.pointerId);
   if(!p){if(e.pointerType==="mouse"){const h=hitAt(e);if(!pinned&&h!==tipT)setTip(h);cv.style.cursor=h&&h.type==="house"&&QUIZ[h.n]?"pointer":"grab"}return}
