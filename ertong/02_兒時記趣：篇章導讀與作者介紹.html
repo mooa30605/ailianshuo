@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>《兒時記趣》第 2 單元：篇章導讀與作者介紹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette: unbleached linen paper, sumi ink, lichen moss, cinnabar seal */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese first per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Kiln style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 2. Shared semantic & wash tokens */
+      --positive: #3f623d;
+      --positive-bg: rgba(74, 93, 70, 0.11);
+      --warning: #8a5c24;
+      --warning-bg: rgba(138, 111, 72, 0.14);
+      --error-bg: rgba(158, 42, 34, 0.09);
+      --seal-bg: rgba(158, 59, 43, 0.07);
+      --ink-wash-faint: rgba(28, 27, 24, 0.05);
+      --ink-wash-mid: rgba(28, 27, 24, 0.14);
+      --ink-wash-deep: rgba(28, 27, 24, 0.28);
+      --focus: #9e3b2b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Kiln vertical cinnabar seal stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--seal-bg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Header block */
+    .hero-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .unit-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Hero ink-wash scroll artwork */
+    .ink-canvas-frame {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ink-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ink-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Progress & utility bar */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .progress-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons (Kiln: 2px radius, clean sumi fill or outline) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Chapter sections */
+    .chapter {
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+      padding-bottom: var(--space-md);
+    }
+
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Washi cards (Kiln defining treatment #2) */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card-compact {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .stat-note {
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Guided Inquiry / Interactive Question Panels */
+    .inquiry-box {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .inquiry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inquiry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background-color: var(--seal-bg);
+      border: 1px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+    }
+
+    .inquiry-status {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .inquiry-status.done {
+      color: var(--positive);
+    }
+
+    .inquiry-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .option-btn.selected-correct {
+      background-color: var(--positive-bg);
+      box-shadow: inset 3px 0 0 0 var(--positive), 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+    }
+
+    .option-btn.selected-wrong {
+      background-color: var(--error-bg);
+      box-shadow: inset 3px 0 0 0 var(--error), 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .feedback-panel {
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      display: none;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.is-error {
+      border-left-color: var(--error);
+    }
+
+    /* Chapter 2: Three reading pillars + Rhetoric comparison */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pillar-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pillar-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .pillar-btn.active {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--outline);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .pillar-summary {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .pillar-detail-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .skill-tags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .skill-item {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .skill-item-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    .skill-item-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Rhetoric dual mini-check */
+    .rhetoric-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .rhetoric-card {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rhetoric-quote {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mini-choice-btn {
+      flex: 1 1 100px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .mini-choice-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .mini-choice-btn.is-correct {
+      background-color: var(--positive-bg);
+      box-shadow: 0 0 0 1px var(--positive);
+      color: var(--positive);
+    }
+
+    .mini-choice-btn.is-wrong {
+      background-color: var(--error-bg);
+      box-shadow: 0 0 0 1px var(--error);
+      color: var(--error);
+    }
+
+    /* Chapter 3: Dynasty Timeline + Shen Fu interactive life journey */
+    .dynasty-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      align-items: center;
+    }
+
+    .dynasty-node {
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.3;
+    }
+
+    .dynasty-node.is-qing {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .dynasty-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.88;
+    }
+
+    .timeline-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .life-step-btn {
+      flex: 1 1 150px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .life-step-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .life-step-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .life-step-btn.active .life-age {
+      color: var(--surface-container);
+    }
+
+    .life-age {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .life-stage-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .life-stage-display {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    /* Chapter 4: Six Records Interactive Bookshelf */
+    .volumes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .volume-card {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 112px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .volume-card:hover {
+      background-color: var(--surface-container);
+    }
+
+    .volume-card.is-lost {
+      border-left: 3px dashed var(--on-surface-variant);
+      background-color: var(--background);
+    }
+
+    .volume-card.active {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .vol-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .vol-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .vol-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+
+    .vol-status.exists {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .vol-status.lost {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Clean Kiln Table */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Chapter 5: Quiz & Reflection Note */
+    .quiz-deck {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-item {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .note-box {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .note-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .note-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-msg {
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .sources-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-layout,
+      .life-stage-display {
+        grid-template-columns: 1fr;
+      }
+      .hero-top-row {
+        gap: var(--space-md);
+      }
+      .seal-stamp {
+        font-size: 0.75rem;
+        padding: var(--space-xs) 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Opening Section -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="hero-title-group">
+          <span class="unit-tag">《兒時記趣》六堂課系列 ・ 第 2 單元（七年級國文）</span>
+          <h1 class="display-title">篇章導讀與作者介紹</h1>
+          <p class="subhead-moss">跟著清代生活家沈復，用「觀察」與「想像」把日常畫成童趣水墨</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">物外之趣</div>
+      </div>
+
+      <!-- Custom Ink-Wash Illustration: Child gazing at summer mosquitoes transforming into cranes -->
+      <figure class="ink-canvas-frame">
+        <svg class="ink-svg" viewBox="0 0 800 250" role="img" aria-label="水墨童趣插畫：童年沈復蹲在草叢旁仰望，夏夜蚊群在煙霧中化為雲端飛舞的白鶴">
+          <defs>
+            <linearGradient id="mistWash" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--on-surface); stop-opacity: 0.12;" />
+              <stop offset="100%" style="stop-color: var(--background); stop-opacity: 0;" />
+            </linearGradient>
+            <linearGradient id="hillWash" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--on-surface-variant); stop-opacity: 0.22;" />
+              <stop offset="100%" style="stop-color: var(--on-surface); stop-opacity: 0.04;" />
+            </linearGradient>
+            <radialGradient id="cloudWash" cx="65%" cy="32%" r="42%">
+              <stop offset="0%" style="stop-color: var(--secondary); stop-opacity: 0.16;" />
+              <stop offset="100%" style="stop-color: var(--background); stop-opacity: 0;" />
+            </radialGradient>
+          </defs>
+
+          <!-- Paper ground & mountain ink washes -->
+          <rect x="0" y="0" width="800" height="250" fill="var(--background)" />
+          <circle cx="530" cy="80" r="160" fill="url(#cloudWash)" />
+          <path d="M0 175 Q 150 115, 310 158 T 610 142 T 800 170 L 800 250 L 0 250 Z" fill="url(#hillWash)" />
+          <path d="M180 205 Q 360 155, 560 190 T 800 185 L 800 250 L 180 250 Z" fill="url(#mistWash)" />
+
+          <!-- Bamboo & grass tufts on the left (叢草為林) -->
+          <g stroke="var(--secondary)" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M68 232 Q 62 185, 52 150" />
+            <path d="M82 232 Q 86 190, 96 158" />
+            <path d="M95 232 Q 108 202, 118 180" />
+            <path d="M52 178 Q 34 170, 26 178" />
+            <path d="M60 162 Q 78 152, 88 158" />
+            <path d="M88 184 Q 104 172, 114 176" />
+          </g>
+
+          <!-- Ink brush silhouette of crouching child looking up -->
+          <g fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Head tilted upward -->
+            <circle cx="176" cy="176" r="16" fill="var(--surface-container-low)" />
+            <!-- Topknot hair -->
+            <path d="M167 161 Q 160 152, 154 157" stroke-width="3" />
+            <!-- Smiling eye looking up -->
+            <path d="M182 173 Q 186 170, 189 173" stroke-width="2" />
+            <!-- Robe crouching -->
+            <path d="M164 192 Q 144 212, 152 232 L 196 232 Q 204 212, 184 192" fill="var(--surface-container)" />
+            <path d="M184 198 L 204 212" />
+          </g>
+
+          <!-- Dotted trajectory from child's gaze to soaring cranes -->
+          <path d="M206 160 Q 300 112, 415 86" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.4" stroke-dasharray="4 6" />
+
+          <!-- Tiny ink specks (夏蚊) rising and transforming -->
+          <g fill="var(--on-surface)">
+            <circle cx="235" cy="152" r="2" />
+            <circle cx="252" cy="140" r="1.8" />
+            <circle cx="270" cy="148" r="2.2" />
+            <circle cx="292" cy="132" r="2" />
+            <circle cx="315" cy="118" r="1.6" />
+          </g>
+
+          <!-- Ink-wash Clouds (青雲) -->
+          <g fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" opacity="0.65">
+            <path d="M390 105 Q 430 85, 470 98 Q 505 82, 545 96" />
+            <path d="M510 56 Q 555 40, 600 54 Q 645 42, 685 58" />
+            <path d="M615 118 Q 660 102, 710 116" />
+          </g>
+
+          <!-- Three Graceful Cranes in Ink Wash (群鶴舞空) -->
+          <g stroke="var(--on-surface)" stroke-width="2.2" fill="var(--background)" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Crane 1 (center-top) -->
+            <path d="M475 74 Q 495 58, 515 68 Q 528 73, 542 66" />
+            <path d="M495 66 Q 480 42, 462 36 Q 478 55, 488 67" />
+            <path d="M498 67 Q 508 44, 524 38 Q 514 54, 505 68" />
+            <circle cx="536" cy="67" r="1.5" fill="var(--tertiary)" stroke="none" />
+
+            <!-- Crane 2 (upper right) -->
+            <path d="M608 56 Q 626 42, 646 50 Q 658 55, 670 48" />
+            <path d="M626 49 Q 612 28, 594 24 Q 610 40, 620 50" />
+            <path d="M630 50 Q 640 30, 654 25 Q 644 40, 636 51" />
+            <circle cx="664" cy="49" r="1.5" fill="var(--tertiary)" stroke="none" />
+
+            <!-- Crane 3 (lower right) -->
+            <path d="M545 112 Q 560 100, 578 106 Q 588 110, 598 104" />
+            <path d="M560 105 Q 548 88, 534 84 Q 548 97, 555 106" />
+            <path d="M564 106 Q 572 90, 584 86 Q 576 98, 569 107" />
+          </g>
+
+          <!-- Decorative ink seal inside artwork -->
+          <rect x="742" y="188" width="28" height="28" fill="none" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="756" y="207" text-anchor="middle" fill="var(--tertiary)" font-family="Noto Serif TC, serif" font-size="14" font-weight="600">趣</text>
+        </svg>
+        <figcaption class="ink-caption">
+          <span>意象繪意：心之所向，則蚊群化為雲端舞鶴；蹲身細視，則叢草化為林壑。</span>
+          <span>引導目標：先讀懂作者與寫作起點，再進入課文讀解</span>
+        </figcaption>
+      </figure>
+
+      <!-- Student Learning Progress Strip -->
+      <div class="progress-strip" aria-live="polite">
+        <div class="progress-info">
+          <div class="progress-label-row">
+            <span>單元學習進度（引導問答與檢核）</span>
+            <span id="progress-counter">0 / 5 項任務完成</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="progress-actions">
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetClick(this)">重設學習紀錄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter 1: Guided Hook & Origin -->
+    <section class="chapter" id="step-1">
+      <div class="chapter-head">
+        <p class="section-kicker">第一站 ・ 篇章導讀（一）</p>
+        <h2 class="section-title">為什麼尋常小事能變成奇幻世界？</h2>
+        <p class="prose">
+          翻開課本《兒時記趣》，這篇文章節選自清代作品《浮生六記》。作者沈復回憶自己童年時期，既沒有手機，也沒有華麗的玩具，卻能從夏日蚊蟲、牆角花草裡玩出滿心歡喜。課本導讀告訴我們，祕密在於作者把日常生活所見的「尋常事物」，幻想成「新奇的景象」，進而獲得許多「物外之趣」（事物本身以外的樂趣）。
+        </p>
+      </div>
+
+      <div class="inquiry-box" id="inquiry-1">
+        <div class="inquiry-header">
+          <span class="inquiry-badge">引導思考 1</span>
+          <span class="inquiry-status" id="status-q1">尚未作答</span>
+        </div>
+        <p class="inquiry-question">想一想：如果眼前只是一群嗡嗡飛的夏天蚊子，或花臺邊的小草和螞蟻，你覺得沈復靠哪「兩樣法寶」，才能看見別人看不見的樂趣？</p>
+        <div class="options-list">
+          <button type="button" class="option-btn" onclick="answerQ1(this, 'A')">
+            <span class="option-key">A.</span>
+            <span>購買昂貴的放大鏡與精美的畫冊</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ1(this, 'B')">
+            <span class="option-key">B.</span>
+            <span>敏銳的觀察力 ＋ 豐富的想像力</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ1(this, 'C')">
+            <span class="option-key">C.</span>
+            <span>背誦大量古詩詞與歷史故事</span>
+          </button>
+        </div>
+        <div class="feedback-panel" id="feedback-q1"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Three Reading Focuses + Learning Objectives -->
+    <section class="chapter" id="step-2">
+      <div class="chapter-head">
+        <p class="section-kicker">第二站 ・ 篇章導讀（二）</p>
+        <h2 class="section-title">閱讀課文前，先鎖定這三個關鍵重點</h2>
+        <p class="prose">
+          進入古文課文之前，課本「篇章導讀」特別提醒我們，閱讀《兒時記趣》時要抓住三個核心線索。點選左側任一個重點卡，看看接下來讀課文時要留心什麼！
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="pillar-list" role="tablist" aria-label="閱讀課文的三個重點">
+          <button type="button" class="pillar-btn active" id="pillar-btn-0" onclick="selectPillar(0)">
+            <span class="pillar-title">重點一：尋找獲得「物外之趣」的原因</span>
+            <span class="pillar-summary">作者具備什麼樣的眼力與習慣，讓他與眾不同？</span>
+          </button>
+          <button type="button" class="pillar-btn" id="pillar-btn-1" onclick="selectPillar(1)">
+            <span class="pillar-title">重點二：對照「實際景象」與「想像畫面」</span>
+            <span class="pillar-summary">把蚊子、叢草、土礫、蟲蟻，分別變成了什麼？</span>
+          </button>
+          <button type="button" class="pillar-btn" id="pillar-btn-2" onclick="selectPillar(2)">
+            <span class="pillar-title">重點三：拆解「誇飾」與「譬喻」寫作技巧</span>
+            <span class="pillar-summary">作者怎麼用精妙的詞句，把想像描寫得生動有趣？</span>
+          </button>
+        </div>
+
+        <div class="pillar-detail-box" id="pillar-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 5 Curriculum Learning Competencies from p.110 -->
+      <div>
+        <p class="section-kicker">課本學習地圖（寫作・閱讀・素養・口說・聆聽）</p>
+        <div class="skill-tags-grid">
+          <div class="skill-item">
+            <div class="skill-item-kicker">寫作</div>
+            <div class="skill-item-text">學習運用「誇飾」的寫作技巧</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-kicker">閱讀</div>
+            <div class="skill-item-text">掌握題目關鍵字「趣」與內容的對應</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-kicker">素養</div>
+            <div class="skill-item-text">領略生活中的閒情逸趣</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-kicker">口說</div>
+            <div class="skill-item-text">分享個人兒時趣事</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item-kicker">聆聽</div>
+            <div class="skill-item-text">聽出「怡然」與「呀然」的不同語氣</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Inquiry 2: Rhetoric Quick Test -->
+      <div class="inquiry-box" id="inquiry-2">
+        <div class="inquiry-header">
+          <span class="inquiry-badge">引導思考 2</span>
+          <span class="inquiry-status" id="status-q2">完成兩題辨識即可過關（0 / 2）</span>
+        </div>
+        <p class="inquiry-question">小試身手：課本說沈復善用「誇飾」與「譬喻」兩種修辭。請判斷下面兩句出自課文的句子，各用了哪一種技巧？</p>
+        <div class="rhetoric-pair">
+          <div class="rhetoric-card">
+            <div class="rhetoric-quote">①「夏蚊成雷」</div>
+            <p class="prose-muted">把夏天蚊子成群飛舞的嗡嗡聲，說得好像打雷一樣響亮。</p>
+            <div class="choice-row">
+              <button type="button" class="mini-choice-btn" onclick="answerRhetoric(1, '誇飾', this)">誇飾修辭</button>
+              <button type="button" class="mini-choice-btn" onclick="answerRhetoric(1, '譬喻', this)">譬喻修辭</button>
+            </div>
+            <div class="feedback-panel" id="feedback-r1"></div>
+          </div>
+
+          <div class="rhetoric-card">
+            <div class="rhetoric-quote">②「私擬作群鶴舞空」</div>
+            <p class="prose-muted">私自把空中飛舞的蚊群，比擬成一群在天際起舞的白鶴。</p>
+            <div class="choice-row">
+              <button type="button" class="mini-choice-btn" onclick="answerRhetoric(2, '誇飾', this)">誇飾修辭</button>
+              <button type="button" class="mini-choice-btn" onclick="answerRhetoric(2, '譬喻', this)">譬喻修辭</button>
+            </div>
+            <div class="feedback-panel" id="feedback-r2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Author Introduction (Shen Fu) -->
+    <section class="chapter" id="step-3">
+      <div class="chapter-head">
+        <p class="section-kicker">第三站 ・ 作者介紹</p>
+        <h2 class="section-title">走進清代蘇州的直爽藝術家——沈復</h2>
+        <p class="prose">
+          寫出這麼多童心妙語的沈復，究竟是一個什麼樣的人？他生活在距今兩百多年前的清代乾隆年間，一生不愛追逐名利，卻把生命裡的風景與深情，化作一卷流傳後世的散文。
+        </p>
+      </div>
+
+      <!-- Dynasty locator strip from p.110 -->
+      <div>
+        <p class="section-kicker">歷史座標軸：沈復身處的朝代</p>
+        <div class="dynasty-strip" aria-label="中國朝代時間軸，標示清代為沈復所處時代">
+          <span class="dynasty-node">春秋<span class="dynasty-year">前770</span></span>
+          <span class="dynasty-node">戰國<span class="dynasty-year">前403</span></span>
+          <span class="dynasty-node">秦<span class="dynasty-year">前221</span></span>
+          <span class="dynasty-node">漢<span class="dynasty-year">前202</span></span>
+          <span class="dynasty-node">魏晉南北朝<span class="dynasty-year">220</span></span>
+          <span class="dynasty-node">隋<span class="dynasty-year">581</span></span>
+          <span class="dynasty-node">唐<span class="dynasty-year">618</span></span>
+          <span class="dynasty-node">五代十國<span class="dynasty-year">907</span></span>
+          <span class="dynasty-node">宋<span class="dynasty-year">960</span></span>
+          <span class="dynasty-node">元<span class="dynasty-year">1279</span></span>
+          <span class="dynasty-node">明<span class="dynasty-year">1368</span></span>
+          <span class="dynasty-node is-qing">清（沈復）<span class="dynasty-year">1644–1912</span></span>
+          <span class="dynasty-node">民國<span class="dynasty-year">1912</span></span>
+        </div>
+      </div>
+
+      <!-- Shen Fu Profile Washi Cards -->
+      <div class="card-grid">
+        <div class="washi-card-compact">
+          <div class="stat-label">姓名 ・ 字號</div>
+          <p class="stat-value">沈復</p>
+          <p class="stat-note">字三白，號梅逸</p>
+        </div>
+        <div class="washi-card-compact">
+          <div class="stat-label">籍貫 ・ 生卒年</div>
+          <p class="stat-value">清 蘇州人</p>
+          <p class="stat-note">今江蘇省蘇州市；生於乾隆二十八年（西元1763年），卒年不詳</p>
+        </div>
+        <div class="washi-card-compact">
+          <div class="stat-label">性格 ・ 興趣專長</div>
+          <p class="stat-value">性格直爽</p>
+          <p class="stat-note">喜歡遊覽各地園林、擅長繪畫、喜好創作詩文</p>
+        </div>
+      </div>
+
+      <!-- Interactive Shen Fu Life Journey -->
+      <div>
+        <p class="section-kicker">點選人生階段，探索沈復的生平足跡</p>
+        <div class="timeline-buttons" role="tablist" aria-label="沈復生平四階段">
+          <button type="button" class="life-step-btn active" id="life-btn-0" onclick="selectLifeStage(0)">
+            <span class="life-age">二十多歲起</span>
+            <span class="life-stage-label">擔任地方幕僚</span>
+          </button>
+          <button type="button" class="life-step-btn" id="life-btn-1" onclick="selectLifeStage(1)">
+            <span class="life-age">人生歷練</span>
+            <span class="life-stage-label">經商與賣畫為生</span>
+          </button>
+          <button type="button" class="life-step-btn" id="life-btn-2" onclick="selectLifeStage(2)">
+            <span class="life-age">家庭歲月</span>
+            <span class="life-stage-label">與妻陳芸恬淡自樂</span>
+          </button>
+          <button type="button" class="life-step-btn" id="life-btn-3" onclick="selectLifeStage(3)">
+            <span class="life-age">四十六歲時</span>
+            <span class="life-stage-label">出使琉球著書</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="life-stage-display" id="life-stage-panel" aria-live="polite">
+        <div id="life-stage-text">
+          <!-- Populated by JS -->
+        </div>
+        <div>
+          <svg class="ink-svg" viewBox="0 0 280 170" role="img" aria-label="沈復生平水墨意象圖">
+            <rect x="0" y="0" width="280" height="170" fill="var(--background)" />
+            <!-- Distant ink hills -->
+            <path d="M0 135 Q 75 95, 155 128 T 280 120 L 280 170 L 0 170 Z" fill="var(--ink-wash-faint)" />
+            <!-- Motif 0: Brush & Desk Scroll (幕僚) -->
+            <g id="motif-0" opacity="1">
+              <rect x="44" y="94" width="192" height="14" rx="2" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6" />
+              <path d="M84 94 L 84 62 L 196 62 L 196 94" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.6" />
+              <line x1="102" y1="74" x2="178" y2="74" stroke="var(--secondary)" stroke-width="1.5" />
+              <line x1="102" y1="84" x2="156" y2="84" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+              <path d="M214 40 L 204 86" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <!-- Motif 1: Ink Painting Scroll & Plum Blossom (賣畫) -->
+            <g id="motif-1" opacity="0.2">
+              <path d="M65 130 Q 125 90, 185 60" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="152" cy="76" r="5" fill="var(--tertiary)" />
+              <circle cx="176" cy="54" r="4" fill="var(--tertiary)" />
+              <circle cx="132" cy="84" r="4" fill="var(--tertiary)" />
+            </g>
+            <!-- Motif 2: Suzhou Garden Moon Gate & Tea (陳芸與園林) -->
+            <g id="motif-2" opacity="0.2">
+              <circle cx="140" cy="86" r="44" fill="none" stroke="var(--secondary)" stroke-width="2.2" />
+              <path d="M110 116 L 170 116" stroke="var(--on-surface)" stroke-width="1.8" />
+              <path d="M126 116 L 126 104 L 146 104 L 146 116 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.4" />
+            </g>
+            <!-- Motif 3: Sailing Boat to Ryukyu (出使琉球) -->
+            <g id="motif-3" opacity="0.2">
+              <path d="M40 132 Q 90 124, 140 132 T 240 132" fill="none" stroke="var(--secondary)" stroke-width="1.6" />
+              <path d="M98 124 L 182 124 L 166 138 L 112 138 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6" />
+              <path d="M140 124 L 140 60 L 174 108 L 140 112 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.6" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Inquiry 3: Author Profile Detective -->
+      <div class="inquiry-box" id="inquiry-3">
+        <div class="inquiry-header">
+          <span class="inquiry-badge">引導思考 3</span>
+          <span class="inquiry-status" id="status-q3">尚未作答</span>
+        </div>
+        <p class="inquiry-question">作者檔案偵探：以下哪一項敘述「符合」課本對沈復的介紹？</p>
+        <div class="options-list">
+          <button type="button" class="option-btn" onclick="answerQ3(this, 'A')">
+            <span class="option-key">A.</span>
+            <span>他性格嚴肅拘謹，曾高中進士並在朝廷擔任高官</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ3(this, 'B')">
+            <span class="option-key">B.</span>
+            <span>他字三白、號梅逸，擅長繪畫與詩文，四十六歲隨使節團出使琉球期間寫下《浮生六記》</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ3(this, 'C')">
+            <span class="option-key">C.</span>
+            <span>他出生於唐代蘇州，畢生只以經商為業，從未參與公職</span>
+          </button>
+        </div>
+        <div class="feedback-panel" id="feedback-q3"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Deep Dive into Six Records of a Floating Life -->
+    <section class="chapter" id="step-4">
+      <div class="chapter-head">
+        <p class="section-kicker">第四站 ・ 經典解密《浮生六記》</p>
+        <h2 class="section-title">文字樸實、情感真摯的自傳體散文</h2>
+        <p class="prose">
+          《浮生六記》可說是沈復的自傳，全書以六個主題如實記錄自己的經歷與情感。特別的是，中國古典文學作品中很少用長篇幅記錄家庭日常生活；沈復這部書繼宋代李清照〈金石錄後序〉、明代歸有光〈項脊軒志〉之後，真誠描繪與妻子陳芸布衣蔬食、志趣相投的恬淡生活，以及他對養花蒔草、飲食起居與山水園林的獨特美學，在文學史上彌足珍貴。
+        </p>
+      </div>
+
+      <div>
+        <p class="section-kicker">點選六卷書匣，認識各卷主題與保存現況（共 6 記，今僅存 4 記）</p>
+        <div class="volumes-grid" role="tablist" aria-label="浮生六記六卷目錄">
+          <button type="button" class="volume-card active" id="vol-btn-0" onclick="selectVolume(0)">
+            <div>
+              <div class="vol-num">卷一</div>
+              <div class="vol-name">〈閨房記樂〉</div>
+            </div>
+            <span class="vol-status exists">現存</span>
+          </button>
+          <button type="button" class="volume-card" id="vol-btn-1" onclick="selectVolume(1)">
+            <div>
+              <div class="vol-num">卷二</div>
+              <div class="vol-name">〈閒情記趣〉</div>
+            </div>
+            <span class="vol-status exists">現存</span>
+          </button>
+          <button type="button" class="volume-card" id="vol-btn-2" onclick="selectVolume(2)">
+            <div>
+              <div class="vol-num">卷三</div>
+              <div class="vol-name">〈坎坷記愁〉</div>
+            </div>
+            <span class="vol-status exists">現存</span>
+          </button>
+          <button type="button" class="volume-card" id="vol-btn-3" onclick="selectVolume(3)">
+            <div>
+              <div class="vol-num">卷四</div>
+              <div class="vol-name">〈浪遊記快〉</div>
+            </div>
+            <span class="vol-status exists">現存</span>
+          </button>
+          <button type="button" class="volume-card is-lost" id="vol-btn-4" onclick="selectVolume(4)">
+            <div>
+              <div class="vol-num">卷五</div>
+              <div class="vol-name">〈中山記歷〉</div>
+            </div>
+            <span class="vol-status lost">已亡佚</span>
+          </button>
+          <button type="button" class="volume-card is-lost" id="vol-btn-5" onclick="selectVolume(5)">
+            <div>
+              <div class="vol-num">卷六</div>
+              <div class="vol-name">〈養生記道〉</div>
+            </div>
+            <span class="vol-status lost">已亡佚</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="washi-card" id="volume-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Interactive Inquiry 4: Excerpt classification from textbook p.119 -->
+      <div class="inquiry-box" id="inquiry-4">
+        <div class="inquiry-header">
+          <span class="inquiry-badge">引導思考 4</span>
+          <span class="inquiry-status" id="status-q4">尚未作答</span>
+        </div>
+        <p class="inquiry-question">書卷歸位任務：課本閱讀測驗引用了《浮生六記》的一段文字：「平山堂離城約三、四里……雖全是人功，而奇思幻想，點綴天然……其妙處在十餘家之園亭，合而為一，聯絡至山，氣勢俱貫。」猜猜看，這段描寫遊覽園亭山水的文字，最可能出自哪一卷？</p>
+        <div class="options-list">
+          <button type="button" class="option-btn" onclick="answerQ4(this, 'A')">
+            <span class="option-key">A.</span>
+            <span>卷一〈閨房記樂〉</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ4(this, 'B')">
+            <span class="option-key">B.</span>
+            <span>卷三〈坎坷記愁〉</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ4(this, 'C')">
+            <span class="option-key">C.</span>
+            <span>卷四〈浪遊記快〉</span>
+          </button>
+          <button type="button" class="option-btn" onclick="answerQ4(this, 'D')">
+            <span class="option-key">D.</span>
+            <span>卷六〈養生記道〉</span>
+          </button>
+        </div>
+        <div class="feedback-panel" id="feedback-q4"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Summary Table, Comprehensive Check & Ink Notebook -->
+    <section class="chapter" id="step-5">
+      <div class="chapter-head">
+        <p class="section-kicker">第五站 ・ 總整理與隨堂檢核</p>
+        <h2 class="section-title">帶著清晰的知識筆記，迎向課文讀解</h2>
+        <p class="prose">
+          完成了前面四站的探索，把本單元的重點整理成一張精簡對照表，再透過最後的綜合檢核確認自己都掌握了嗎！
+        </p>
+      </div>
+
+      <div class="kiln-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>學習面向</th>
+              <th>核心內容整理</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>文章出處與體裁</strong></td>
+              <td>節選自清代沈復的自傳體散文《浮生六記》，文字樸實、情感真摯。</td>
+            </tr>
+            <tr>
+              <td><strong>作者核心資料</strong></td>
+              <td>沈復，字三白，號梅逸，清蘇州人（生於1763年）。性格直爽，喜遊園林、善繪畫、好詩文；曾任幕僚、經商、賣畫，四十六歲出使琉球期間撰寫《浮生六記》。</td>
+            </tr>
+            <tr>
+              <td><strong>物外之趣的關鍵</strong></td>
+              <td>童年時以「敏銳的觀察力」與「豐富的想像力」，將日常尋常事物幻想成新奇景象。</td>
+            </tr>
+            <tr>
+              <td><strong>課文寫作技巧</strong></td>
+              <td>善用「誇飾」（如夏蚊成雷、拔山倒樹）與「譬喻」（如群鶴舞空、鶴唳雲端）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Comprehensive 3-question mini quiz -->
+      <div class="inquiry-box" id="inquiry-5">
+        <div class="inquiry-header">
+          <span class="inquiry-badge">引導思考 5 ・ 終點檢核</span>
+          <span class="inquiry-status" id="status-q5">完成 3 題小檢核即可通關（0 / 3）</span>
+        </div>
+
+        <div class="quiz-deck">
+          <div class="quiz-item">
+            <p class="inquiry-question">1. 下列關於《浮生六記》現存狀況的敘述，何者正確？</p>
+            <div class="choice-row">
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(1, 'A', this)">六記全部完整保存</button>
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(1, 'B', this)">僅存四記，後兩記已亡佚</button>
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(1, 'C', this)">僅存兩記，其餘已亡佚</button>
+            </div>
+            <div class="feedback-panel" id="feedback-f1"></div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="inquiry-question">2. 課本「閱讀測驗」指出，《浮生六記》在中國古典文學中十分珍貴，主要是因為什麼？</p>
+            <div class="choice-row">
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(2, 'A', this)">以較長篇幅如實記敘家庭生活與夫妻情感</button>
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(2, 'B', this)">專門講述朝廷戰爭與政治大道理</button>
+            </div>
+            <div class="feedback-panel" id="feedback-f2"></div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="inquiry-question">3. 在「篇章導讀」中，讀課文時除了注意作者獲得樂趣的原因與寫作技巧外，還應注意什麼？</p>
+            <div class="choice-row">
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(3, 'A', this)">作者把實際觀察到的景象想像成的畫面</button>
+              <button type="button" class="mini-choice-btn" onclick="answerFinal(3, 'B', this)">作者童年考取功名的詳細日期</button>
+            </div>
+            <div class="feedback-panel" id="feedback-f3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student reflection / oral prep note box -->
+      <div class="note-box">
+        <label class="note-label" for="student-note">我的水墨札記（課本「口說」與「素養」暖身）</label>
+        <p class="prose-muted">
+          沈復能把蚊子想像成白鶴，把小草當成森林。輪到你囉：小時候你曾把什麼平凡的小事物（例如天上的雲、地上的水窪、樹影或小蟲），想像成什麼好玩的東西？寫下來準備與同學分享吧！
+        </p>
+        <textarea id="student-note" class="note-textarea" placeholder="例：我小時候常把下雨後操場上的小水窪，想像成一片神秘的海洋，落葉則是載著螞蟻探險的小船……"></textarea>
+        <div class="note-footer">
+          <div class="progress-actions">
+            <button type="button" class="btn btn-primary" onclick="saveNote()">儲存水墨札記</button>
+            <button type="button" class="btn btn-secondary" onclick="exportLearningRecord()">匯出本單元學習紀錄 (.txt)</button>
+          </div>
+          <span class="status-msg" id="note-status" aria-live="polite">尚未儲存札記</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <div><strong>資料來源：</strong>國中一年級上學期國文課本第七課《兒時記趣》（篇章導讀、作者介紹、鑑賞分析、閱讀測驗）。</div>
+      <div>系列課程：第 2 單元（篇章導讀與作者介紹）｜下一單元將進入〈第一段～第二段〉課文水墨細讀。</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const pillarsData = [
+      {
+        title: `重點一：找「原因」—— 獲得物外之趣的起點`,
+        desc: `閱讀第一段時，留意沈復為什麼能體會到「物外之趣」。課文會先說明他小時候擁有極佳的眼力（張目對日，明察秋毫），再加上喜歡對極細小的物品「細察其紋理」，這份敏銳的觀察力就是一切樂趣的源頭。`,
+        tip: `閱讀提示：抓住第一段作為全文「總說」的角色，留意「故時有物外之趣」的「故（所以）」。`
+      },
+      {
+        title: `重點二：看「畫面」—— 實際景象 vs. 想像畫面`,
+        desc: `閱讀第二、三、四段時，拿筆在腦中畫出對照表！例如：實際看到的是「夏天的蚊子」與「蚊帳裡的煙」，作者卻將它們想像成「群鶴舞空」與「鶴唳雲端」；看到「叢草、蟲蟻、土礫」，想像成「樹林、野獸、丘壑」。`,
+        tip: `閱讀提示：試著跟著作者「蹲其身，使與臺齊」，用小孩子的視角去重新看世界！`
+      },
+      {
+        title: `重點三：學「技法」—— 誇飾與譬喻的魔法`,
+        desc: `為了讓讀者彷彿親眼看見、親耳聽見這些奇幻畫面，沈復運用了「誇飾」（如夏蚊成雷、龐然大物拔山倒樹而來）和「譬喻」（如私擬作群鶴舞空、作青雲白鶴觀），讓平凡的蚊蟲與癩蝦蟆瞬間充滿戲劇張力。`,
+        tip: `閱讀提示：讀到聲音或氣勢特別驚人的句子時，想一想作者是不是刻意放大誇張了！`
+      }
+    ];
+
+    const lifeStagesData = [
+      {
+        age: `二十多歲起`,
+        title: `在各地方政府擔任幕僚工作`,
+        body: `沈復大約從二十多歲開始離家謀生，在各地官府擔任幕僚（類似協助處理文書、政務的幕後參謀人員）。這段經歷讓他走訪了許多不同地方，也開闊了對各地風土與園林的見聞。`
+      },
+      {
+        age: `人生歷練`,
+        title: `曾以經商、賣畫為生`,
+        body: `沈復個性直爽，不喜歡官場的束縛與應酬，因此除了當幕僚，他也曾靠著經商以及販賣自己的畫作維持生計。他擅長繪畫與創作詩文，藝術感非常敏銳，這也反映在他描寫《兒時記趣》的畫面感上。`
+      },
+      {
+        age: `家庭歲月`,
+        title: `與妻子陳芸恬淡自得、伉儷情深`,
+        body: `沈復與妻子陳芸感情極為深厚，兩人志趣相投，即使生活並不富裕、穿著粗布衣、吃著簡陋蔬食（布衣蔬食），依然一起賞花、評詩、談論生活美學，過著恬淡而自得其樂的日子。`
+      },
+      {
+        age: `四十六歲時`,
+        title: `隨使節團出使琉球，寫成《浮生六記》`,
+        body: `四十六歲那年，沈復隨同清廷使節團出使琉球（當時稱為中山國）。在公務之餘的空閒時間，他動筆撰寫自傳體散文《浮生六記》，用樸實的文字與真摯的情感，記錄下自己半生的快樂、趣事與哀愁。`
+      }
+    ];
+
+    const volumesData = [
+      {
+        num: `卷一`,
+        name: `〈閨房記樂〉`,
+        status: `現存`,
+        desc: `寫沈復與妻子陳芸之間的情愛生活與新婚情趣。兩人常在月下談詩論畫、同遊太湖，展現古典文學中難得一見的夫妻日常浪漫。`
+      },
+      {
+        num: `卷二`,
+        name: `〈閒情記趣〉`,
+        status: `現存`,
+        desc: `寫生活中的閒情逸致，包含童年趣事（本課《兒時記趣》即取材於此）、插花盆景的巧妙擺設，以及陳芸如何巧手修補舊衣、節儉又整潔地過生活。`
+      },
+      {
+        num: `卷三`,
+        name: `〈坎坷記愁〉`,
+        status: `現存`,
+        desc: `如實記錄家庭遇到的變故與磨難，包含與家族長輩的誤會、生計困難與痛失至親的悲傷，文字依然坦率而感人。`
+      },
+      {
+        num: `卷四`,
+        name: `〈浪遊記快〉`,
+        status: `現存`,
+        desc: `記敘沈復在各地擔任幕僚或旅行時，漫遊山水名勝與園林的快樂（例如課本閱讀測驗中提到的揚州平山堂園林景色）。`
+      },
+      {
+        num: `卷五`,
+        name: `〈中山記歷〉`,
+        status: `已亡佚（散失）`,
+        desc: `原本記敘沈復四十六歲時隨使節團遊歷琉球（古稱中山國）的所見所聞，可惜流傳過程中已經散失，後人已無法讀到原文。`
+      },
+      {
+        num: `卷六`,
+        name: `〈養生記道〉`,
+        status: `已亡佚（散失）`,
+        desc: `原本用來談論日常生活中的養生之道與身心修養，同樣在流傳過程中散失。目前《浮生六記》僅存前四記。`
+      }
+    ];
+
+    let appState = {
+      q1Done: false,
+      q1Choice: ``,
+      r1Done: false,
+      r2Done: false,
+      q3Done: false,
+      q3Choice: ``,
+      q4Done: false,
+      q4Choice: ``,
+      f1Done: false,
+      f2Done: false,
+      f3Done: false,
+      activePillar: 0,
+      activeLife: 0,
+      activeVol: 0,
+      note: ``
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function updateProgressUI() {
+      let completed = 0;
+      if (appState.q1Done) completed += 1;
+      if (appState.r1Done && appState.r2Done) completed += 1;
+      if (appState.q3Done) completed += 1;
+      if (appState.q4Done) completed += 1;
+      if (appState.f1Done && appState.f2Done && appState.f3Done) completed += 1;
+
+      const counterEl = document.getElementById(`progress-counter`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (counterEl) {
+        counterEl.textContent = `${completed} / 5 項任務完成`;
+      }
+      if (fillEl) {
+        const pct = Math.round((completed / 5) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function selectPillar(index) {
+      appState.activePillar = index;
+      const detailEl = document.getElementById(`pillar-detail`);
+      const item = pillarsData[index];
+      if (!item || !detailEl) return;
+
+      for (let i = 0; i < 3; i += 1) {
+        const btn = document.getElementById(`pillar-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+        }
+      }
+
+      detailEl.innerHTML = `
+        <div class="stat-label">重點詳解 ${index + 1} / 3</div>
+        <h3 class="stat-value">${item.title}</h3>
+        <p class="prose">${item.desc}</p>
+        <p class="stat-note">${item.tip}</p>
+      `;
+      persistState();
+    }
+
+    function selectLifeStage(index) {
+      appState.activeLife = index;
+      const textEl = document.getElementById(`life-stage-text`);
+      const item = lifeStagesData[index];
+      if (!item || !textEl) return;
+
+      for (let i = 0; i < 4; i += 1) {
+        const btn = document.getElementById(`life-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+        }
+        const motif = document.getElementById(`motif-${i}`);
+        if (motif) {
+          motif.setAttribute(`opacity`, i === index ? `1` : `0.18`);
+        }
+      }
+
+      textEl.innerHTML = `
+        <div class="stat-label">${item.age}</div>
+        <h3 class="stat-value">${item.title}</h3>
+        <p class="prose">${item.body}</p>
+      `;
+      persistState();
+    }
+
+    function selectVolume(index) {
+      appState.activeVol = index;
+      const detailEl = document.getElementById(`volume-detail`);
+      const item = volumesData[index];
+      if (!item || !detailEl) return;
+
+      for (let i = 0; i < 6; i += 1) {
+        const btn = document.getElementById(`vol-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+        }
+      }
+
+      detailEl.innerHTML = `
+        <div class="stat-label">${item.num} ・ 保存狀況：${item.status}</div>
+        <h3 class="stat-value">${item.name}</h3>
+        <p class="prose">${item.desc}</p>
+      `;
+      persistState();
+    }
+
+    function clearOptionStates(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const btns = box.querySelectorAll(`.option-btn`);
+      btns.forEach(function(b) {
+        b.classList.remove(`selected-correct`, `selected-wrong`);
+      });
+    }
+
+    function answerQ1(btn, choice) {
+      clearOptionStates(`inquiry-1`);
+      const fb = document.getElementById(`feedback-q1`);
+      const status = document.getElementById(`status-q1`);
+      if (!fb || !status) return;
+
+      appState.q1Choice = choice;
+      if (choice === `B`) {
+        if (btn) btn.classList.add(`selected-correct`);
+        fb.className = `feedback-panel visible`;
+        fb.textContent = `答對了！課本「篇章導讀」明確指出，沈復就是憑著「敏銳的觀察力」和「豐富的想像力」，把尋常事物變成新奇景象，創造出源源不絕的「物外之趣」。`;
+        appState.q1Done = true;
+        status.textContent = `已完成引導思考 1`;
+        status.classList.add(`done`);
+      } else {
+        if (btn) btn.classList.add(`selected-wrong`);
+        fb.className = `feedback-panel visible is-error`;
+        fb.textContent = `再想一想喔！在童年的沈復眼中，不需要昂貴工具或死背書本，最關鍵的是「怎麼看（觀察）」和「怎麼想（想像）」。請再試試另一個選項！`;
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function answerRhetoric(num, choice, btn) {
+      const fb = document.getElementById(`feedback-r${num}`);
+      const status = document.getElementById(`status-q2`);
+      if (!fb) return;
+
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`.mini-choice-btn`);
+        siblings.forEach(function(s) { s.classList.remove(`is-correct`, `is-wrong`); });
+      }
+
+      const expected = num === 1 ? `誇飾` : `譬喻`;
+      if (choice === expected) {
+        if (btn) btn.classList.add(`is-correct`);
+        fb.className = `feedback-panel visible`;
+        if (num === 1) {
+          fb.textContent = `完全正確！「夏蚊成雷」刻意誇大了蚊子嗡嗡叫的音量，彷彿打雷一般，屬於「誇飾修辭」。`;
+          appState.r1Done = true;
+        } else {
+          fb.textContent = `完全正確！「私擬作群鶴舞空」把蚊子比喻成飛舞的白鶴，屬於「譬喻修辭」。`;
+          appState.r2Done = true;
+        }
+      } else {
+        if (btn) btn.classList.add(`is-wrong`);
+        fb.className = `feedback-panel visible is-error`;
+        fb.textContent = num === 1
+          ? `提示：這裡是在「放大強調」蚊聲很大，並不是說蚊子長得像雷電喔，再選選看！`
+          : `提示：關鍵字在「擬作（比擬成）」，把甲事物（蚊子）比成乙事物（白鶴），再試一次！`;
+      }
+
+      const count = (appState.r1Done ? 1 : 0) + (appState.r2Done ? 1 : 0);
+      if (status) {
+        if (count === 2) {
+          status.textContent = `已完成引導思考 2（2 / 2）`;
+          status.classList.add(`done`);
+        } else {
+          status.textContent = `完成兩題辨識即可過關（${count} / 2）`;
+          status.classList.remove(`done`);
+        }
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function answerQ3(btn, choice) {
+      clearOptionStates(`inquiry-3`);
+      const fb = document.getElementById(`feedback-q3`);
+      const status = document.getElementById(`status-q3`);
+      if (!fb || !status) return;
+
+      appState.q3Choice = choice;
+      if (choice === `B`) {
+        if (btn) btn.classList.add(`selected-correct`);
+        fb.className = `feedback-panel visible`;
+        fb.textContent = `精準破案！沈復是清代蘇州人，字三白、號梅逸，性格直爽。他二十多歲起任幕僚，也曾兼營經商與賣畫，四十六歲隨使節團出使琉球時寫成《浮生六記》。`;
+        appState.q3Done = true;
+        status.textContent = `已完成引導思考 3`;
+        status.classList.add(`done`);
+      } else {
+        if (btn) btn.classList.add(`selected-wrong`);
+        fb.className = `feedback-panel visible is-error`;
+        fb.textContent = choice === `A`
+          ? `不對喔，沈復性格「直爽」，並非嚴肅做大官，他曾任地方幕僚與賣畫維生。`
+          : `時代不對喔！沈復出生於「清」高宗乾隆二十八年（西元1763年），而且二十多歲曾擔任地方幕僚。`;
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function answerQ4(btn, choice) {
+      clearOptionStates(`inquiry-4`);
+      const fb = document.getElementById(`feedback-q4`);
+      const status = document.getElementById(`status-q4`);
+      if (!fb || !status) return;
+
+      appState.q4Choice = choice;
+      if (choice === `C`) {
+        if (btn) btn.classList.add(`selected-correct`);
+        fb.className = `feedback-panel visible`;
+        fb.textContent = `完全答對！〈浪遊記快〉專門記敘沈復漫遊各地山水與園亭名勝的樂趣，「平山堂」正是他四處浪遊時讚嘆的園林名勝！`;
+        appState.q4Done = true;
+        status.textContent = `已完成引導思考 4`;
+        status.classList.add(`done`);
+      } else {
+        if (btn) btn.classList.add(`selected-wrong`);
+        fb.className = `feedback-panel visible is-error`;
+        fb.textContent = `再對照上面的六卷書匣提示看看：描寫出外遊歷山水園林之樂，應該歸在「浪遊」那一卷喔！`;
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function answerFinal(qNum, choice, btn) {
+      const fb = document.getElementById(`feedback-f${qNum}`);
+      const status = document.getElementById(`status-q5`);
+      if (!fb) return;
+
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`.mini-choice-btn`);
+        siblings.forEach(function(s) { s.classList.remove(`is-correct`, `is-wrong`); });
+      }
+
+      const keyMap = { 1: `B`, 2: `A`, 3: `A` };
+      const rightExplain = {
+        1: `答對了！原本六記，現今僅存前四記，卷五〈中山記歷〉與卷六〈養生記道〉已經亡佚。`,
+        2: `答對了！古典文學極少長篇描述家庭生活，沈復對妻子的深情與生活美學格外珍貴。`,
+        3: `答對了！對照「實際景象」與「想像畫面」，正是讀懂《兒時記趣》趣味所在的重要線索。`
+      };
+
+      if (choice === keyMap[qNum]) {
+        if (btn) btn.classList.add(`is-correct`);
+        fb.className = `feedback-panel visible`;
+        fb.textContent = rightExplain[qNum];
+        appState[`f${qNum}Done`] = true;
+      } else {
+        if (btn) btn.classList.add(`is-wrong`);
+        fb.className = `feedback-panel visible is-error`;
+        fb.textContent = `再檢查一下上面整理的表格或書匣內容，換個答案試試看！`;
+      }
+
+      const count = (appState.f1Done ? 1 : 0) + (appState.f2Done ? 1 : 0) + (appState.f3Done ? 1 : 0);
+      if (status) {
+        if (count === 3) {
+          status.textContent = `恭喜完成全部綜合檢核（3 / 3）`;
+          status.classList.add(`done`);
+        } else {
+          status.textContent = `完成 3 題小檢核即可通關（${count} / 3）`;
+          status.classList.remove(`done`);
+        }
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function saveNote() {
+      const textarea = document.getElementById(`student-note`);
+      const status = document.getElementById(`note-status`);
+      if (!textarea || !status) return;
+      const text = textarea.value.trim();
+      if (!text) {
+        status.textContent = `請先寫下至少一句你的兒時想像筆記再儲存。`;
+        return;
+      }
+      appState.note = text;
+      status.textContent = `已儲存水墨札記（共 ${text.length} 字）`;
+      persistState();
+    }
+
+    function exportLearningRecord() {
+      const textarea = document.getElementById(`student-note`);
+      const noteText = textarea && textarea.value.trim() ? textarea.value.trim() : `（尚未填寫個人札記）`;
+      let completed = 0;
+      if (appState.q1Done) completed += 1;
+      if (appState.r1Done && appState.r2Done) completed += 1;
+      if (appState.q3Done) completed += 1;
+      if (appState.q4Done) completed += 1;
+      if (appState.f1Done && appState.f2Done && appState.f3Done) completed += 1;
+
+      const content = [
+        `《兒時記趣》六堂課系列 — 第 2 單元：篇章導讀與作者介紹`,
+        `====================================================`,
+        `完成進度：${completed} / 5 項引導任務`,
+        ``,
+        `【重點整理】`,
+        `1. 出處與體裁：節選自清代沈復自傳體散文《浮生六記》（現存四記，後兩記亡佚）。`,
+        `2. 物外之趣起點：敏銳的觀察力 ＋ 豐富的想像力。`,
+        `3. 閱讀三重點：獲得物外之趣的原因、實際與想像畫面對照、誇飾與譬喻技法。`,
+        `4. 作者沈復：字三白、號梅逸，清蘇州人（生於1763年），性格直爽，好遊園林、善畫好詩文，曾任幕僚、經商賣畫，46歲出使琉球撰寫《浮生六記》。`,
+        ``,
+        `【我的水墨札記】`,
+        noteText
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `兒時記趣_第2單元學習紀錄.txt`
+        });
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設學習紀錄`;
+
+      appState = {
+        q1Done: false,
+        q1Choice: ``,
+        r1Done: false,
+        r2Done: false,
+        q3Done: false,
+        q3Choice: ``,
+        q4Done: false,
+        q4Choice: ``,
+        f1Done: false,
+        f2Done: false,
+        f3Done: false,
+        activePillar: 0,
+        activeLife: 0,
+        activeVol: 0,
+        note: ``
+      };
+
+      clearOptionStates(`inquiry-1`);
+      clearOptionStates(`inquiry-3`);
+      clearOptionStates(`inquiry-4`);
+      document.querySelectorAll(`.mini-choice-btn`).forEach(function(b) {
+        b.classList.remove(`is-correct`, `is-wrong`);
+      });
+      document.querySelectorAll(`.feedback-panel`).forEach(function(fp) {
+        fp.className = `feedback-panel`;
+        fp.textContent = ``;
+      });
+      const s1 = document.getElementById(`status-q1`);
+      const s2 = document.getElementById(`status-q2`);
+      const s3 = document.getElementById(`status-q3`);
+      const s4 = document.getElementById(`status-q4`);
+      const s5 = document.getElementById(`status-q5`);
+      if (s1) { s1.textContent = `尚未作答`; s1.classList.remove(`done`); }
+      if (s2) { s2.textContent = `完成兩題辨識即可過關（0 / 2）`; s2.classList.remove(`done`); }
+      if (s3) { s3.textContent = `尚未作答`; s3.classList.remove(`done`); }
+      if (s4) { s4.textContent = `尚未作答`; s4.classList.remove(`done`); }
+      if (s5) { s5.textContent = `完成 3 題小檢核即可通關（0 / 3）`; s5.classList.remove(`done`); }
+
+      const textarea = document.getElementById(`student-note`);
+      const noteStatus = document.getElementById(`note-status`);
+      if (textarea) textarea.value = ``;
+      if (noteStatus) noteStatus.textContent = `尚未儲存札記`;
+
+      selectPillar(0);
+      selectLifeStage(0);
+      selectVolume(0);
+      updateProgressUI();
+      persistState();
+    }
+
+    function restoreUIState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState = Object.assign(appState, saved);
+
+      if (appState.q1Done) {
+        const box1 = document.getElementById(`inquiry-1`);
+        const fb1 = document.getElementById(`feedback-q1`);
+        const s1 = document.getElementById(`status-q1`);
+        if (box1) {
+          const btns = box1.querySelectorAll(`.option-btn`);
+          if (btns[1]) btns[1].classList.add(`selected-correct`);
+        }
+        if (fb1) {
+          fb1.className = `feedback-panel visible`;
+          fb1.textContent = `答對了！課本「篇章導讀」明確指出，沈復就是憑著「敏銳的觀察力」和「豐富的想像力」，把尋常事物變成新奇景象，創造出源源不絕的「物外之趣」。`;
+        }
+        if (s1) { s1.textContent = `已完成引導思考 1`; s1.classList.add(`done`); }
+      }
+
+      if (appState.r1Done) {
+        const fbR1 = document.getElementById(`feedback-r1`);
+        if (fbR1) {
+          fbR1.className = `feedback-panel visible`;
+          fbR1.textContent = `完全正確！「夏蚊成雷」刻意誇大了蚊子嗡嗡叫的音量，彷彿打雷一般，屬於「誇飾修辭」。`;
+          if (fbR1.parentElement) {
+            const btns = fbR1.parentElement.querySelectorAll(`.mini-choice-btn`);
+            if (btns[0]) btns[0].classList.add(`is-correct`);
+          }
+        }
+      }
+      if (appState.r2Done) {
+        const fbR2 = document.getElementById(`feedback-r2`);
+        if (fbR2) {
+          fbR2.className = `feedback-panel visible`;
+          fbR2.textContent = `完全正確！「私擬作群鶴舞空」把蚊子比喻成飛舞的白鶴，屬於「譬喻修辭」。`;
+          if (fbR2.parentElement) {
+            const btns = fbR2.parentElement.querySelectorAll(`.mini-choice-btn`);
+            if (btns[1]) btns[1].classList.add(`is-correct`);
+          }
+        }
+      }
+      const rCount = (appState.r1Done ? 1 : 0) + (appState.r2Done ? 1 : 0);
+      const s2 = document.getElementById(`status-q2`);
+      if (s2 && rCount > 0) {
+        s2.textContent = rCount === 2 ? `已完成引導思考 2（2 / 2）` : `完成兩題辨識即可過關（${rCount} / 2）`;
+        if (rCount === 2) s2.classList.add(`done`);
+      }
+
+      if (appState.q3Done) {
+        const box3 = document.getElementById(`inquiry-3`);
+        const fb3 = document.getElementById(`feedback-q3`);
+        const s3 = document.getElementById(`status-q3`);
+        if (box3) {
+          const btns = box3.querySelectorAll(`.option-btn`);
+          if (btns[1]) btns[1].classList.add(`selected-correct`);
+        }
+        if (fb3) {
+          fb3.className = `feedback-panel visible`;
+          fb3.textContent = `精準破案！沈復是清代蘇州人，字三白、號梅逸，性格直爽。他二十多歲起任幕僚，也曾兼營經商與賣畫，四十六歲隨使節團出使琉球時寫成《浮生六記》。`;
+        }
+        if (s3) { s3.textContent = `已完成引導思考 3`; s3.classList.add(`done`); }
+      }
+
+      if (appState.q4Done) {
+        const box4 = document.getElementById(`inquiry-4`);
+        const fb4 = document.getElementById(`feedback-q4`);
+        const s4 = document.getElementById(`status-q4`);
+        if (box4) {
+          const btns = box4.querySelectorAll(`.option-btn`);
+          if (btns[2]) btns[2].classList.add(`selected-correct`);
+        }
+        if (fb4) {
+          fb4.className = `feedback-panel visible`;
+          fb4.textContent = `完全答對！〈浪遊記快〉專門記敘沈復漫遊各地山水與園亭名勝的樂趣，「平山堂」正是他四處浪遊時讚嘆的園林名勝！`;
+        }
+        if (s4) { s4.textContent = `已完成引導思考 4`; s4.classList.add(`done`); }
+      }
+
+      const fTexts = {
+        1: `答對了！原本六記，現今僅存前四記，卷五〈中山記歷〉與卷六〈養生記道〉已經亡佚。`,
+        2: `答對了！古典文學極少長篇描述家庭生活，沈復對妻子的深情與生活美學格外珍貴。`,
+        3: `答對了！對照「實際景象」與「想像畫面」，正是讀懂《兒時記趣》趣味所在的重要線索。`
+      };
+      const fBtnIdx = { 1: 1, 2: 0, 3: 0 };
+      [1, 2, 3].forEach(function(n) {
+        if (appState[`f${n}Done`]) {
+          const fEl = document.getElementById(`feedback-f${n}`);
+          if (fEl) {
+            fEl.className = `feedback-panel visible`;
+            fEl.textContent = fTexts[n];
+            if (fEl.parentElement) {
+              const btns = fEl.parentElement.querySelectorAll(`.mini-choice-btn`);
+              if (btns[fBtnIdx[n]]) btns[fBtnIdx[n]].classList.add(`is-correct`);
+            }
+          }
+        }
+      });
+      const fCount = (appState.f1Done ? 1 : 0) + (appState.f2Done ? 1 : 0) + (appState.f3Done ? 1 : 0);
+      const s5 = document.getElementById(`status-q5`);
+      if (s5 && fCount > 0) {
+        s5.textContent = fCount === 3 ? `恭喜完成全部綜合檢核（3 / 3）` : `完成 3 題小檢核即可通關（${fCount} / 3）`;
+        if (fCount === 3) s5.classList.add(`done`);
+      }
+
+      if (appState.note) {
+        const textarea = document.getElementById(`student-note`);
+        const noteStatus = document.getElementById(`note-status`);
+        if (textarea) textarea.value = appState.note;
+        if (noteStatus) noteStatus.textContent = `已載入水墨札記（共 ${appState.note.length} 字）`;
+      }
+    }
+
+    async function initApp() {
+      let savedState = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        savedState = await window.notebookAppApi.getAppState();
+      }
+      if (savedState) {
+        restoreUIState(savedState);
+      }
+      selectPillar(typeof appState.activePillar === `number` ? appState.activePillar : 0);
+      selectLifeStage(typeof appState.activeLife === `number` ? appState.activeLife : 0);
+      selectVolume(typeof appState.activeVol === `number` ? appState.activeVol : 0);
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

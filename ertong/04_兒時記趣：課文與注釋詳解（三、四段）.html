@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>《兒時記趣》第 4 單元：課文與注釋詳解（下）— 第三段與第四段</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper-glow: #faf7f0;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+      --ink-wash-faint: rgba(28, 27, 24, 0.08);
+      --ink-wash-soft: rgba(28, 27, 24, 0.16);
+      --ink-wash-mid: rgba(28, 27, 24, 0.34);
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --secondary-soft: rgba(74, 93, 70, 0.12);
+      --tertiary: #9e3b2b;
+      --tertiary-soft: rgba(158, 59, 43, 0.11);
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #3d5a3b;
+      --positive-bg: #e4ebe2;
+      --warning: #7d5318;
+      --warning-bg: #efe6d5;
+      --error-bg: #f3e3e1;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: radial-gradient(circle at 50% 0%, var(--surface-paper-glow) 0%, var(--background) 68%);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      font-style: normal;
+    }
+    p { margin: 0; }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Hero Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-title {
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin-top: var(--space-sm);
+    }
+    .masthead-subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 58ch;
+    }
+    .masthead-lede {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Vertical cinnabar seal stamp (Hanko) */
+    .seal-stamp {
+      border: 1.5px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      padding: var(--space-sm) 0.45rem;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      background: var(--surface-paper-glow);
+      user-select: none;
+      border-radius: var(--rounded);
+      align-self: start;
+    }
+
+    /* Learning Progress Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .progress-step-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .progress-step-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .progress-step-link.is-complete {
+      border-left: 3px solid var(--secondary);
+      background: var(--positive-bg);
+    }
+    .progress-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-step-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .progress-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .progress-summary-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Architecture */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--rule-linen);
+    }
+    .lesson-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.28;
+    }
+    .section-subtitle {
+      font-family: var(--font-headline);
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Washi Cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card-moss {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card-cinnabar {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    /* Two-column Reading + Gloss layout (Spatial Contiguity) */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Classical Text Sheet */
+    .classical-sheet {
+      background: var(--surface-paper-glow);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--rounded);
+      position: relative;
+    }
+    .classical-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .classical-prose {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 2.15;
+      color: var(--on-surface);
+      letter-spacing: 0.03em;
+    }
+    .gloss-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Annotated Token Buttons */
+    .gloss-token {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-bottom: 2px dashed var(--secondary);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      padding: 0.1rem 0.25rem;
+      margin: 0 0.05rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .gloss-token:hover {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .gloss-token.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom-color: var(--primary);
+    }
+    .gloss-token-cinnabar {
+      border-bottom-color: var(--tertiary);
+    }
+    .gloss-token-cinnabar:hover {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .gloss-token-cinnabar.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Gloss Detail Panel */
+    .gloss-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .gloss-word-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .gloss-word-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .gloss-zhuyin {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      background: var(--surface-paper-glow);
+      border: 1px solid var(--outline-variant);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .gloss-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .gloss-meaning {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+    .gloss-deep {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+    }
+    .gloss-quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+    .gloss-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .gloss-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .gloss-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-subtle {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-subtle:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Ink-Wash Scroll Canvas Container */
+    .ink-stage {
+      background: var(--surface-paper-glow);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ink-stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .ink-svg-wrap {
+      width: 100%;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .ink-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .ink-layer {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .ink-layer-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ink-caption-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ink-caption-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .ink-caption-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Transformation Matching Matrix */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .match-card {
+      background: var(--surface-paper-glow);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card-real {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .match-card-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .match-feedback {
+      font-size: 0.875rem;
+      font-weight: 500;
+      min-height: 1.4em;
+    }
+    .match-feedback.is-ok { color: var(--positive); }
+    .match-feedback.is-err { color: var(--error); }
+
+    /* Wei Polysemy Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .wei-card {
+      background: var(--surface-paper-glow);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .wei-quote {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .wei-highlight {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .wei-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .wei-opt-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .wei-opt-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .wei-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .wei-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Paragraph 4 Storyboard & Emotion Curve */
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .beat-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .beat-btn {
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .beat-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .beat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .beat-btn-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+    .beat-btn-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .emotion-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .emotion-quote {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper-glow);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    /* Guided Questions */
+    .quiz-block {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background: var(--surface-paper-glow);
+      border: var(--rule-linen);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-positive {
+      background: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-warning {
+      background: var(--warning-bg);
+      border-left: 3px solid var(--warning);
+      color: var(--on-surface);
+    }
+
+    /* Reflection Guided Reveal (Open-ended guided step) */
+    .reflection-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .reflection-label {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .reflection-input {
+      width: 100%;
+      min-height: 84px;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .model-answer-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .model-answer-box.is-visible {
+      display: block;
+    }
+
+    /* Summary Table */
+    .kiln-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-paper-glow);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .kiln-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .lesson-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .reading-layout,
+      .storyboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .progress-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .beat-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .progress-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .classical-sheet,
+      .washi-card,
+      .washi-card-moss,
+      .washi-card-cinnabar,
+      .quiz-block,
+      .quiz-item,
+      .ink-stage {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- 卷首標題區 -->
+    <header class="masthead">
+      <div>
+        <span class="kicker">《兒時記趣》六堂課系列 · 第四單元 · 國中七年級國文</span>
+        <h1 class="masthead-title">課文與注釋詳解（下）：從微觀山水到驚奇遇襲</h1>
+        <p class="masthead-subhead">研讀第三、四段——蹲身神遊草木丘壑，直擊「龐然大物」破局的情緒轉折</p>
+        <p class="masthead-lede">
+          在上一單元看見蚊帳裡的「青雲白鶴」後，清代作家沈復要把視線移到花臺與牆角。跟隨以下四站引導，先點讀古文注釋、切換水墨雙重視角，再逐步追蹤四個情節與作者心情的劇烈起伏，完成課本第三、四段的精熟學習。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="單元印記：課文詳解下">課文詳解下</div>
+    </header>
+
+    <!-- 學習進度導覽條 -->
+    <section aria-label="單元學習步驟導覽">
+      <div class="progress-strip">
+        <a href="#step-1" class="progress-step-link" id="nav-step-1">
+          <span class="progress-step-num"><span>STEP 01</span><span id="status-step-1">進行中</span></span>
+          <span class="progress-step-label">第三段：微距山水與神遊</span>
+        </a>
+        <a href="#step-2" class="progress-step-link" id="nav-step-2">
+          <span class="progress-step-num"><span>STEP 02</span><span id="status-step-2">待完成</span></span>
+          <span class="progress-step-label">第四段：注釋與「為」字辨析</span>
+        </a>
+        <a href="#step-3" class="progress-step-link" id="nav-step-3">
+          <span class="progress-step-num"><span>STEP 03</span><span id="status-step-3">待完成</span></span>
+          <span class="progress-step-label">情節連環與情緒轉折</span>
+        </a>
+        <a href="#step-4" class="progress-step-link" id="nav-step-4">
+          <span class="progress-step-num"><span>STEP 04</span><span id="status-step-4">待完成</span></span>
+          <span class="progress-step-label">課文語譯驗收與筆記</span>
+        </a>
+      </div>
+      <div class="progress-meta-row">
+        <span class="progress-summary-text" id="overall-progress-text">已完成 0 / 4 站學習任務</span>
+        <div class="btn-row">
+          <button type="button" class="btn-subtle" onclick="exportStudyNotes()">匯出學習筆記 (.txt)</button>
+          <button type="button" class="btn-subtle" id="reset-btn" onclick="handleResetClick(this)">重設作答進度</button>
+          <span class="inline-status" id="header-status-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一站：第三段精讀與水墨雙重視角 -->
+    <section id="step-1" class="lesson-section" aria-labelledby="step-1-heading">
+      <div class="section-header">
+        <span class="kicker">STEP 01 · 第三段課文與微觀想像</span>
+        <h2 class="section-title" id="step-1-heading">蹲下身子與花臺齊高：小草土礫化作山水林獸</h2>
+        <p class="section-subtitle">先點擊課文中畫底線的字詞查看注音與課本注釋，再切換水墨畫卷觀察視角變化</p>
+      </div>
+
+      <!-- 課文點讀 + 右側即時注釋卡 -->
+      <div class="reading-layout">
+        <div class="classical-sheet">
+          <div class="classical-sheet-header">
+            <span class="kicker">第三段原文 · 點擊底線詞語解讀</span>
+            <span class="gloss-badge" id="p3-explored-count">已探索 1 / 5 個詞語</span>
+          </div>
+          <p class="classical-prose">
+            又常於土牆凹凸處、花臺小草叢雜處，
+            <button type="button" class="gloss-token is-active" data-p3="dun" onclick="selectP3Gloss('dun', this)">蹲其身，使與臺齊</button>
+            。定神細視，
+            <button type="button" class="gloss-token" data-p3="yiwei" onclick="selectP3Gloss('yiwei', this)">以叢草為林，蟲蟻為獸</button>
+            ；以土礫凸者為丘，凹者為
+            <button type="button" class="gloss-token" data-p3="he" onclick="selectP3Gloss('he', this)">壑</button>
+            。
+            <button type="button" class="gloss-token" data-p3="shenyou" onclick="selectP3Gloss('shenyou', this)">神遊</button>
+            其中，
+            <button type="button" class="gloss-token" data-p3="yiran" onclick="selectP3Gloss('yiran', this)">怡然自得</button>
+            。
+          </p>
+          <p class="gloss-hint">學習提示：本段的核心在於「視角高度」的改變，將極小的自然景物放大成壯闊山水。</p>
+        </div>
+
+        <aside class="gloss-panel" aria-live="polite">
+          <span class="kicker">詞語與注釋詳解卡</span>
+          <div class="gloss-word-row">
+            <span class="gloss-word-title" id="p3-gloss-word">蹲其身，使與臺齊</span>
+            <span class="gloss-zhuyin" id="p3-gloss-zhuyin">ㄉㄨㄣ ㄑㄧˊ ㄕㄣ，ㄕˇ ㄩˇ ㄊㄞˊ ㄑㄧˊ</span>
+            <span class="gloss-badge" id="p3-gloss-tag">關鍵動作</span>
+          </div>
+          <p class="gloss-meaning" id="p3-gloss-meaning">蹲下自己的身子，使（眼睛的高度）與花臺一樣高。</p>
+          <div class="gloss-deep" id="p3-gloss-deep">
+            為什麼要「與臺齊」？站著俯看時，小草和土塊都顯得微不足道；一旦蹲下來「平視」，小草立刻變得跟人一樣高大，土礫的凹凸也化作山峰與深谷。這就是得到「物外之趣」的祕訣。
+          </div>
+          <div class="gloss-quick-list" aria-label="快速切換第三段詞語">
+            <button type="button" class="gloss-chip is-active" data-p3-chip="dun" onclick="selectP3Gloss('dun')">蹲其身，使與臺齊</button>
+            <button type="button" class="gloss-chip" data-p3-chip="yiwei" onclick="selectP3Gloss('yiwei')">以……為……</button>
+            <button type="button" class="gloss-chip" data-p3-chip="he" onclick="selectP3Gloss('he')">壑</button>
+            <button type="button" class="gloss-chip" data-p3-chip="shenyou" onclick="selectP3Gloss('shenyou')">神遊</button>
+            <button type="button" class="gloss-chip" data-p3-chip="yiran" onclick="selectP3Gloss('yiran')">怡然自得</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 互動水墨畫卷：實景 vs 想像 -->
+      <div class="ink-stage">
+        <div class="ink-stage-toolbar">
+          <div>
+            <span class="kicker">水墨雙重視角體驗</span>
+            <h3 style="font-size: 1.25rem; margin-top: 2px;">花臺微觀實景 ⇄ 童心水墨山水</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換水墨視角">
+            <button type="button" class="btn btn-secondary is-selected" id="btn-view-real" onclick="setP3View('real')">
+              站立實景：花臺一隅
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-view-imagination" onclick="setP3View('imagination')">
+              蹲身想像：神遊丘壑
+            </button>
+          </div>
+        </div>
+
+        <div class="ink-svg-wrap">
+          <svg viewBox="0 0 760 310" role="img" aria-labelledby="svg-p3-title">
+            <title id="svg-p3-title">第三段水墨畫卷：從花臺小草實景轉化為山水林獸想像</title>
+            <defs>
+              <filter id="ink-wash-blur" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="3.2" />
+              </filter>
+              <linearGradient id="mist-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--background)" stop-opacity="0" />
+                <stop offset="100%" stop-color="var(--surface-container-high)" stop-opacity="0.7" />
+              </linearGradient>
+            </defs>
+
+            <!-- 宣紙底紋與淡墨遠景 -->
+            <rect x="0" y="0" width="760" height="310" fill="var(--surface-paper-glow)" />
+            <rect x="0" y="210" width="760" height="100" fill="url(#mist-grad)" />
+
+            <!-- 圖層一：站立實景 (花臺、小草、螞蟻、土塊) -->
+            <g id="layer-p3-real" class="ink-layer">
+              <!-- 花臺石砌邊框 -->
+              <path d="M 40 245 L 720 245 L 720 278 L 40 278 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="180" y1="245" x2="180" y2="278" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="360" y1="245" x2="360" y2="278" stroke="var(--outline-variant)" stroke-width="1.2" />
+              <line x1="540" y1="245" x2="540" y2="278" stroke="var(--outline-variant)" stroke-width="1.2" />
+
+              <!-- 泥土凹凸與小石礫 -->
+              <path d="M 70 245 Q 150 220 230 245 Q 290 258 340 245 Q 430 212 520 245 Q 585 260 660 245" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="145" cy="238" r="6" fill="var(--on-surface-variant)" opacity="0.6" />
+              <circle cx="445" cy="230" r="8" fill="var(--on-surface-variant)" opacity="0.5" />
+              <circle cx="470" cy="236" r="5" fill="var(--on-surface-variant)" opacity="0.65" />
+
+              <!-- 矮小雜草叢 -->
+              <path d="M 110 245 Q 102 212 95 198 M 115 245 Q 118 205 128 192 M 122 245 Q 134 218 142 208" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 310 245 Q 302 205 292 188 M 316 245 Q 320 200 330 185 M 322 245 Q 338 214 345 202" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 595 245 Q 586 210 578 196 M 602 245 Q 608 204 618 190 M 610 245 Q 624 216 632 206" fill="none" stroke="var(--secondary)" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- 小螞蟻與細蟲 -->
+              <g fill="var(--on-surface)">
+                <circle cx="242" cy="242" r="2.5" /><circle cx="247" cy="242" r="2" /><circle cx="252" cy="242" r="3" />
+                <circle cx="536" cy="242" r="2.5" /><circle cx="541" cy="242" r="2" /><circle cx="546" cy="242" r="3" />
+              </g>
+
+              <!-- 蹲身觀察的孩童剪影 -->
+              <g transform="translate(650, 128)">
+                <circle cx="28" cy="22" r="14" fill="var(--on-surface)" opacity="0.88" />
+                <path d="M 24 36 C 8 44 4 76 14 102 L 42 102 C 48 80 42 46 24 36 Z" fill="var(--on-surface)" opacity="0.82" />
+                <line x1="12" y1="54" x2="-12" y2="54" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <text x="-66" y="48" font-family="var(--font-body)" font-size="13" fill="var(--tertiary)" font-weight="600">蹲身平視線</text>
+              </g>
+
+              <!-- 實景標註 -->
+              <text x="86" y="182" font-family="var(--font-body)" font-size="13" fill="var(--secondary)">小草叢雜處</text>
+              <text x="220" y="226" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">蟲蟻</text>
+              <text x="415" y="206" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">土礫凸凹處</text>
+            </g>
+
+            <!-- 圖層二：蹲身想像 (水墨大山、幽深山谷、高林竹影、猛獸奔馳、雲霧神遊) -->
+            <g id="layer-p3-imagination" class="ink-layer ink-layer-hidden">
+              <!-- 遠山淡墨暈染 -->
+              <path d="M 20 265 Q 130 60 245 215 Q 320 250 385 170 Q 485 35 610 210 Q 675 110 750 265 Z" fill="var(--ink-wash-soft)" filter="url(#ink-wash-blur)" />
+              <path d="M 320 270 Q 455 58 595 235 L 740 270 Z" fill="var(--ink-wash-mid)" opacity="0.45" />
+              <!-- 山丘與山谷線條 -->
+              <path d="M 60 262 Q 160 110 265 255 Q 325 292 380 245 Q 475 88 585 252 Q 655 150 735 262" fill="none" stroke="var(--outline)" stroke-width="2.2" />
+
+              <!-- 雲霧繚繞 -->
+              <path d="M 180 140 Q 250 128 310 142" fill="none" stroke="var(--surface-paper-glow)" stroke-width="10" stroke-linecap="round" opacity="0.85" />
+              <path d="M 480 120 Q 550 108 625 124" fill="none" stroke="var(--surface-paper-glow)" stroke-width="12" stroke-linecap="round" opacity="0.85" />
+
+              <!-- 參天林木 (由叢草幻化) -->
+              <g stroke="var(--secondary)" fill="none" stroke-linecap="round">
+                <path d="M 105 265 L 105 92 M 105 150 L 80 128 M 105 130 L 128 110" stroke-width="3.5" />
+                <ellipse cx="105" cy="96" rx="44" ry="28" fill="var(--secondary)" opacity="0.24" stroke="none" />
+                <path d="M 642 265 L 642 78 M 642 140 L 615 114 M 642 120 L 668 96" stroke-width="3.5" />
+                <ellipse cx="642" cy="84" rx="48" ry="30" fill="var(--secondary)" opacity="0.24" stroke="none" />
+              </g>
+
+              <!-- 奔騰墨獸 (由蟲蟻幻化) -->
+              <g transform="translate(268, 206)" fill="var(--on-surface)">
+                <path d="M 0 28 Q 16 8 42 14 Q 62 18 74 6 Q 68 24 52 28 L 58 44 L 48 44 L 40 30 L 18 32 L 10 44 L 2 44 L 8 28 Q -6 32 -12 22 Z" />
+                <text x="6" y="-6" font-family="var(--font-headline)" font-size="14" fill="var(--tertiary)" font-weight="700">蟲蟻 → 猛獸</text>
+              </g>
+
+              <!-- 想像標註 (朱印框風) -->
+              <g font-family="var(--font-headline)" font-weight="600" font-size="15" fill="var(--on-surface)">
+                <text x="72" y="54">叢草 → 茂林</text>
+                <text x="454" y="66">土礫凸者 → 山丘</text>
+                <text x="304" y="290" fill="var(--tertiary)">凹者 → 幽壑（山谷）</text>
+              </g>
+
+              <!-- 水墨落款「神遊其中」 -->
+              <rect x="26" y="24" width="28" height="86" fill="none" stroke="var(--tertiary)" stroke-width="1.2" />
+              <text x="40" y="44" text-anchor="middle" font-family="var(--font-headline)" font-size="14" fill="var(--tertiary)" font-weight="600" style="writing-mode: vertical-rl;">神遊其中</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="ink-caption-box" id="p3-view-caption" aria-live="polite">
+          <span class="ink-caption-title">目前視角：站立實景（花臺一隅）</span>
+          <p class="ink-caption-desc">在大人眼裡，牆角與花臺只有幾株雜草、幾粒土塊與爬行的螞蟻。試著按下「蹲身想像：神遊丘壑」，看看蹲下與花臺齊高後會發生什麼變化！</p>
+        </div>
+      </div>
+
+      <!-- 物象轉化配對練習 -->
+      <div class="washi-card">
+        <span class="kicker">引導練習 1A · 物象對照配對</span>
+        <h3 style="font-size: 1.2rem; margin: var(--space-xs) 0 var(--space-sm);">請為四個真實景物，選出作者腦海中的想像畫面</h3>
+        <div class="match-grid">
+          <div class="match-card">
+            <label for="match-grass" class="match-card-real">實際景物：叢草</label>
+            <select id="match-grass" class="match-card-select" onchange="checkP3Match('grass', this.value)">
+              <option value="">請選擇想像畫面…</option>
+              <option value="forest">茂密的樹林（林）</option>
+              <option value="beast">奔馳的野獸（獸）</option>
+              <option value="hill">隆起的山丘（丘）</option>
+              <option value="valley">深邃的山谷（壑）</option>
+            </select>
+            <span class="match-feedback" id="fb-match-grass" aria-live="polite"></span>
+          </div>
+
+          <div class="match-card">
+            <label for="match-bugs" class="match-card-real">實際景物：蟲蟻</label>
+            <select id="match-bugs" class="match-card-select" onchange="checkP3Match('bugs', this.value)">
+              <option value="">請選擇想像畫面…</option>
+              <option value="forest">茂密的樹林（林）</option>
+              <option value="beast">奔馳的野獸（獸）</option>
+              <option value="hill">隆起的山丘（丘）</option>
+              <option value="valley">深邃的山谷（壑）</option>
+            </select>
+            <span class="match-feedback" id="fb-match-bugs" aria-live="polite"></span>
+          </div>
+
+          <div class="match-card">
+            <label for="match-convex" class="match-card-real">實際景物：土礫凸者</label>
+            <select id="match-convex" class="match-card-select" onchange="checkP3Match('convex', this.value)">
+              <option value="">請選擇想像畫面…</option>
+              <option value="forest">茂密的樹林（林）</option>
+              <option value="beast">奔馳的野獸（獸）</option>
+              <option value="hill">隆起的山丘（丘）</option>
+              <option value="valley">深邃的山谷（壑）</option>
+            </select>
+            <span class="match-feedback" id="fb-match-convex" aria-live="polite"></span>
+          </div>
+
+          <div class="match-card">
+            <label for="match-concave" class="match-card-real">實際景物：土礫凹者</label>
+            <select id="match-concave" class="match-card-select" onchange="checkP3Match('concave', this.value)">
+              <option value="">請選擇想像畫面…</option>
+              <option value="forest">茂密的樹林（林）</option>
+              <option value="beast">奔馳的野獸（獸）</option>
+              <option value="hill">隆起的山丘（丘）</option>
+              <option value="valley">深邃的山谷（壑）</option>
+            </select>
+            <span class="match-feedback" id="fb-match-concave" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三段引導問答（課本應用練習精選） -->
+      <div class="quiz-block">
+        <span class="kicker">引導問答 1B · 課本應用練習思考</span>
+        <div class="quiz-item">
+          <p class="quiz-question">「以叢草為林，蟲蟻為獸；以土礫凸者為丘，凹者為壑。神遊其中，怡然自得。」根據這段文字，下列何者「最不可能」出現在作者的想像世界中？</p>
+          <div class="quiz-options" role="group" aria-label="第三段文意選擇題">
+            <button type="button" class="quiz-opt" data-q="q1" data-opt="A" onclick="answerQuiz('q1', 'A', this)">
+              <span class="quiz-opt-key">(A)</span>
+              <span>雲遊的仙人</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q1" data-opt="B" onclick="answerQuiz('q1', 'B', this)">
+              <span class="quiz-opt-key">(B)</span>
+              <span>茂密的森林</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q1" data-opt="C" onclick="answerQuiz('q1', 'C', this)">
+              <span class="quiz-opt-key">(C)</span>
+              <span>凶猛的獅虎</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q1" data-opt="D" onclick="answerQuiz('q1', 'D', this)">
+              <span class="quiz-opt-key">(D)</span>
+              <span>起伏的山谷</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-q1" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二站：第四段課文點讀與「為」字一字多義 -->
+    <section id="step-2" class="lesson-section" aria-labelledby="step-2-heading">
+      <div class="section-header">
+        <span class="kicker">STEP 02 · 第四段課文與關鍵字詞</span>
+        <h2 class="section-title" id="step-2-heading">二蟲相鬥與「龐然大物」：掌握核心注釋與「為」字用法</h2>
+        <p class="section-subtitle">點擊第四段畫底線的字詞，逐一讀通課本注釋，再完成七年級必考的「為」字辨義</p>
+      </div>
+
+      <div class="reading-layout">
+        <div class="classical-sheet">
+          <div class="classical-sheet-header">
+            <span class="kicker">第四段原文 · 點擊底線詞語解讀</span>
+            <span class="gloss-badge" id="p4-explored-count">已探索 1 / 7 個詞語</span>
+          </div>
+          <p class="classical-prose">
+            一日，見二蟲鬥草間，觀之，興正濃，忽有
+            <button type="button" class="gloss-token gloss-token-cinnabar is-active" data-p4="pangran" onclick="selectP4Gloss('pangran', this)">龐然</button>
+            大物，
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="bashan" onclick="selectP4Gloss('bashan', this)">拔山倒樹而來</button>
+            ，
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="gai" onclick="selectP4Gloss('gai', this)">蓋</button>
+            一癩蝦蟆也。舌一吐而二蟲
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="jinwei" onclick="selectP4Gloss('jinwei', this)">盡為所吞</button>
+            。余年幼，
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="chushen" onclick="selectP4Gloss('chushen', this)">方出神</button>
+            ，不覺
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="yaran" onclick="selectP4Gloss('yaran', this)">呀然</button>
+            驚恐。神定，捉蝦蟆，
+            <button type="button" class="gloss-token gloss-token-cinnabar" data-p4="bian" onclick="selectP4Gloss('bian', this)">鞭數十，驅之別院</button>
+            。
+          </p>
+          <p class="gloss-hint">注音提醒：「癩蝦蟆」的「蝦」讀作 ㄏㄚˊ，「蟆」讀作 ˙ㄇㄚ（輕聲），與「呀然」的「呀」讀作 ㄒㄧㄚ 不同喔！</p>
+        </div>
+
+        <aside class="gloss-panel" style="border-left-color: var(--tertiary);" aria-live="polite">
+          <span class="kicker" style="color: var(--tertiary);">課本注釋詳解卡</span>
+          <div class="gloss-word-row">
+            <span class="gloss-word-title" id="p4-gloss-word">龐然</span>
+            <span class="gloss-zhuyin" id="p4-gloss-zhuyin">ㄆㄤˊ ㄖㄢˊ</span>
+            <span class="gloss-badge" id="p4-gloss-tag">課本注釋⑰</span>
+          </div>
+          <p class="gloss-meaning" id="p4-gloss-meaning">巨大的樣子。龐，音ㄆㄤˊ。</p>
+          <div class="gloss-deep" id="p4-gloss-deep">
+            一隻癩蝦蟆其實不過手掌大小，為什麼作者稱牠「龐然大物」？因為作者先前一直維持著「蹲身平視」的微觀視角，把草叢當森林、小蟲當野獸，在這樣的比例尺下，突然出現的蛤蟆自然顯得如怪獸般巨大！
+          </div>
+          <div class="gloss-quick-list" aria-label="快速切換第四段詞語">
+            <button type="button" class="gloss-chip is-active" data-p4-chip="pangran" onclick="selectP4Gloss('pangran')">龐然</button>
+            <button type="button" class="gloss-chip" data-p4-chip="bashan" onclick="selectP4Gloss('bashan')">拔山倒樹</button>
+            <button type="button" class="gloss-chip" data-p4-chip="gai" onclick="selectP4Gloss('gai')">蓋</button>
+            <button type="button" class="gloss-chip" data-p4-chip="jinwei" onclick="selectP4Gloss('jinwei')">盡為所吞</button>
+            <button type="button" class="gloss-chip" data-p4-chip="chushen" onclick="selectP4Gloss('chushen')">方出神</button>
+            <button type="button" class="gloss-chip" data-p4-chip="yaran" onclick="selectP4Gloss('yaran')">呀然</button>
+            <button type="button" class="gloss-chip" data-p4-chip="bian" onclick="selectP4Gloss('bian')">鞭數十，驅之別院</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 一字多義辨析：「為」字小教室 -->
+      <div class="washi-card-moss">
+        <span class="kicker">七年級文言文必考 · 一字多義辨析</span>
+        <h3 style="font-size: 1.25rem; margin: var(--space-xs) 0 var(--space-xs);">《兒時記趣》裡的三個「為」字，意思一樣嗎？</h3>
+        <p style="color: var(--on-surface-variant); margin-bottom: var(--space-md);">請分別選出下面三個句子中「為」字的正確讀音與意思，看看你是否能一次區分清楚！</p>
+        <div class="card-grid">
+          <div class="wei-card">
+            <span class="kicker">第二段回顧</span>
+            <p class="wei-quote">項<span class="wei-highlight">為</span>之強</p>
+            <div class="wei-options">
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w1', 'because', this)">ㄨㄟˋ，因為</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w1', 'as', this)">ㄨㄟˊ，當作</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w1', 'passive', this)">ㄨㄟˊ，被</button>
+            </div>
+            <span class="match-feedback" id="fb-w1" aria-live="polite"></span>
+          </div>
+
+          <div class="wei-card">
+            <span class="kicker">第三段新學</span>
+            <p class="wei-quote">以叢草<span class="wei-highlight">為</span>林</p>
+            <div class="wei-options">
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w2', 'because', this)">ㄨㄟˋ，因為</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w2', 'as', this)">ㄨㄟˊ，當作</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w2', 'passive', this)">ㄨㄟˊ，被</button>
+            </div>
+            <span class="match-feedback" id="fb-w2" aria-live="polite"></span>
+          </div>
+
+          <div class="wei-card">
+            <span class="kicker">第四段新學</span>
+            <p class="wei-quote">盡<span class="wei-highlight">為</span>所吞</p>
+            <div class="wei-options">
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w3', 'because', this)">ㄨㄟˋ，因為</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w3', 'as', this)">ㄨㄟˊ，當作</button>
+              <button type="button" class="wei-opt-btn" onclick="checkWei('w3', 'passive', this)">ㄨㄟˊ，被</button>
+            </div>
+            <span class="match-feedback" id="fb-w3" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三站：情緒轉折與誇飾修辭連環圖 -->
+    <section id="step-3" class="lesson-section" aria-labelledby="step-3-heading">
+      <div class="section-header">
+        <span class="kicker">STEP 03 · 情節演進與情緒轉折分析</span>
+        <h2 class="section-title" id="step-3-heading">從「興正濃」到「鞭數十，驅之別院」的四幕心情曲線</h2>
+        <p class="section-subtitle">依序點選四幕情節，觀察水墨畫面、作者心理變化與「誇飾」修辭的運用</p>
+      </div>
+
+      <div class="ink-stage">
+        <div class="beat-tabs" role="tablist" aria-label="第四段四幕情節">
+          <button type="button" class="beat-btn is-active" data-beat="0" onclick="selectBeat(0)">
+            <span class="beat-btn-num">第一幕 · 投入</span>
+            <span class="beat-btn-label">二蟲鬥草，興正濃</span>
+          </button>
+          <button type="button" class="beat-btn" data-beat="1" onclick="selectBeat(1)">
+            <span class="beat-btn-num">第二幕 · 震撼</span>
+            <span class="beat-btn-label">龐然大物，拔山倒樹</span>
+          </button>
+          <button type="button" class="beat-btn" data-beat="2" onclick="selectBeat(2)">
+            <span class="beat-btn-num">第三幕 · 驚恐</span>
+            <span class="beat-btn-label">盡為所吞，呀然驚恐</span>
+          </button>
+          <button type="button" class="beat-btn" data-beat="3" onclick="selectBeat(3)">
+            <span class="beat-btn-num">第四幕 · 驅趕</span>
+            <span class="beat-btn-label">神定捉之，驅之別院</span>
+          </button>
+        </div>
+
+        <div class="storyboard-grid">
+          <!-- 左側：四幕水墨動態插畫 -->
+          <div class="ink-svg-wrap">
+            <svg viewBox="0 0 540 290" role="img" aria-labelledby="svg-p4-title">
+              <title id="svg-p4-title">第四段水墨連環畫：二蟲相鬥至驅趕癩蝦蟆的情節演進</title>
+              <rect x="0" y="0" width="540" height="290" fill="var(--surface-paper-glow)" />
+              <!-- 地面水墨草線 -->
+              <path d="M 20 248 Q 160 240 280 248 Q 400 256 520 246" fill="none" stroke="var(--outline)" stroke-width="1.5" />
+
+              <!-- 幕一：二蟲鬥草間 -->
+              <g id="beat-scene-0" class="ink-layer">
+                <!-- 高草 -->
+                <path d="M 85 246 Q 66 150 48 92 M 102 246 Q 94 140 108 72 M 435 246 Q 445 148 468 88 M 418 246 Q 410 155 392 98" fill="none" stroke="var(--secondary)" stroke-width="3.2" stroke-linecap="round" />
+                <!-- 左蟲與右蟲對峙 -->
+                <g transform="translate(190, 210)" fill="var(--on-surface)">
+                  <ellipse cx="0" cy="14" rx="22" ry="12" />
+                  <circle cx="24" cy="10" r="8" />
+                  <path d="M 28 4 Q 44 -14 54 -12 M 26 2 Q 38 -20 48 -22" fill="none" stroke="var(--on-surface)" stroke-width="1.8" />
+                  <path d="M -10 24 L -18 36 M 0 26 L 0 38 M 12 24 L 18 36" stroke="var(--on-surface)" stroke-width="2" />
+                </g>
+                <g transform="translate(345, 210) scale(-1, 1)" fill="var(--on-surface)">
+                  <ellipse cx="0" cy="14" rx="22" ry="12" />
+                  <circle cx="24" cy="10" r="8" />
+                  <path d="M 28 4 Q 44 -14 54 -12 M 26 2 Q 38 -20 48 -22" fill="none" stroke="var(--on-surface)" stroke-width="1.8" />
+                  <path d="M -10 24 L -18 36 M 0 26 L 0 38 M 12 24 L 18 36" stroke="var(--on-surface)" stroke-width="2" />
+                </g>
+                <!-- 衝突火花線 -->
+                <path d="M 262 192 L 268 180 M 272 196 L 284 186 M 256 202 L 245 190" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round" />
+                <text x="270" y="54" text-anchor="middle" font-family="var(--font-headline)" font-size="18" fill="var(--secondary)" font-weight="600">二蟲鬥草間，觀之興正濃</text>
+              </g>
+
+              <!-- 幕二：龐然大物拔山倒樹 -->
+              <g id="beat-scene-1" class="ink-layer ink-layer-hidden">
+                <!-- 傾斜折斷的草樹與飛揚土塊（誇飾） -->
+                <path d="M 90 246 Q 50 180 22 140 M 115 246 Q 82 190 52 170" fill="none" stroke="var(--secondary)" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 420 246 Q 465 182 505 148" fill="none" stroke="var(--secondary)" stroke-width="3.5" stroke-linecap="round" />
+                <!-- 飛濺水墨圓點 -->
+                <circle cx="155" cy="148" r="7" fill="var(--ink-wash-mid)" />
+                <circle cx="132" cy="122" r="4" fill="var(--ink-wash-mid)" />
+                <circle cx="408" cy="136" r="8" fill="var(--ink-wash-mid)" />
+                <!-- 龐然大物濃墨剪影 -->
+                <path d="M 168 246 C 165 152 225 96 292 98 C 356 100 398 158 394 246 Z" fill="var(--ink-wash-soft)" filter="url(#ink-wash-blur)" />
+                <path d="M 192 244 C 194 176 238 134 290 134 C 344 134 378 178 378 244 Q 285 256 192 244 Z" fill="var(--on-surface)" opacity="0.86" />
+                <!-- 蛤蟆雙眼 -->
+                <circle cx="256" cy="142" r="11" fill="var(--surface-paper-glow)" stroke="var(--on-surface)" stroke-width="2.5" />
+                <circle cx="256" cy="142" r="4.5" fill="var(--tertiary)" />
+                <circle cx="318" cy="142" r="11" fill="var(--surface-paper-glow)" stroke="var(--on-surface)" stroke-width="2.5" />
+                <circle cx="318" cy="142" r="4.5" fill="var(--tertiary)" />
+                <text x="270" y="54" text-anchor="middle" font-family="var(--font-headline)" font-size="18" fill="var(--tertiary)" font-weight="700">忽有龐然大物，拔山倒樹而來</text>
+              </g>
+
+              <!-- 幕三：舌一吐而盡為所吞，呀然驚恐 -->
+              <g id="beat-scene-2" class="ink-layer ink-layer-hidden">
+                <!-- 側身蛤蟆 -->
+                <path d="M 310 244 C 312 168 355 128 410 128 C 455 128 488 174 486 244 Z" fill="var(--on-surface)" opacity="0.88" />
+                <circle cx="362" cy="138" r="10" fill="var(--surface-paper-glow)" stroke="var(--on-surface)" stroke-width="2" />
+                <circle cx="360" cy="138" r="4" fill="var(--on-surface)" />
+                <!-- 長舌朱砂筆觸吞下二蟲 -->
+                <path d="M 332 186 Q 240 202 156 218" fill="none" stroke="var(--tertiary)" stroke-width="9" stroke-linecap="round" />
+                <circle cx="152" cy="218" r="11" fill="var(--tertiary)" />
+                <circle cx="176" cy="214" r="6" fill="var(--on-surface)" />
+                <circle cx="198" cy="210" r="6" fill="var(--on-surface)" />
+                <!-- 驚恐震動線 -->
+                <path d="M 96 146 L 76 124 M 114 134 L 106 106 M 78 170 L 52 164" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+                <text x="270" y="54" text-anchor="middle" font-family="var(--font-headline)" font-size="18" fill="var(--tertiary)" font-weight="700">舌一吐而二蟲盡為所吞 · 呀然驚恐</text>
+              </g>
+
+              <!-- 幕四：神定，捉蝦蟆，鞭數十，驅之別院 -->
+              <g id="beat-scene-3" class="ink-layer ink-layer-hidden">
+                <!-- 月洞門 / 院牆 -->
+                <path d="M 340 246 L 340 82 L 505 82 L 505 246" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="422" cy="166" r="56" fill="var(--surface-paper-glow)" stroke="var(--outline)" stroke-width="1.8" />
+                <!-- 跳向別院的蛤蟆背影 -->
+                <path d="M 392 214 Q 422 162 454 214 Z" fill="var(--on-surface)" opacity="0.72" />
+                <path d="M 306 196 Q 350 176 382 188" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+                <!-- 少年沈復手持細草鞭驅趕 -->
+                <g transform="translate(152, 118)">
+                  <circle cx="24" cy="22" r="14" fill="var(--on-surface)" />
+                  <path d="M 10 38 L 38 38 L 46 126 L 4 126 Z" fill="var(--on-surface)" opacity="0.86" />
+                  <line x1="38" y1="62" x2="112" y2="38" stroke="var(--data-4)" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+                <text x="200" y="54" text-anchor="middle" font-family="var(--font-headline)" font-size="18" fill="var(--secondary)" font-weight="600">神定，鞭數十，驅之別院</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 右側：情緒轉折曲線與解析 -->
+          <div class="emotion-panel">
+            <div>
+              <span class="kicker" id="beat-kicker">第一幕 · 情緒座標</span>
+              <h3 id="beat-title" style="font-size: 1.3rem; margin-top: 4px;">投入歡喜（興正濃、方出神）</h3>
+            </div>
+
+            <div class="emotion-quote" id="beat-quote">「見二蟲鬥草間，觀之，興正濃」</div>
+
+            <p id="beat-analysis" style="color: var(--on-surface-variant); font-size: 0.96875rem; line-height: 1.7;">
+              作者延續前段的微距專注，看到兩隻小蟲在草叢間搏鬥，看得津津有味、完全沉浸在想像的「微觀戰場」中。此時的情緒是高度專注且愉悅的。
+            </p>
+
+            <!-- 情緒曲線 SVG -->
+            <div style="background: var(--surface-paper-glow); border: var(--rule-linen); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md);">
+              <span class="kicker" style="margin-bottom: 4px;">情緒起伏曲線圖</span>
+              <svg viewBox="0 0 360 118" role="img" aria-label="第四段情緒起伏折線圖" style="width: 100%; height: auto; display: block;">
+                <!-- 水平基準線（平靜） -->
+                <line x1="30" y1="58" x2="336" y2="58" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="6" y="62" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">平靜</text>
+                <text x="6" y="24" font-family="var(--font-body)" font-size="10" fill="var(--secondary)">喜悅</text>
+                <text x="6" y="102" font-family="var(--font-body)" font-size="10" fill="var(--tertiary)">驚恐</text>
+
+                <!-- 折線路徑 -->
+                <polyline points="52,22 142,46 232,96 320,52" fill="none" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- 節點 -->
+                <circle id="emo-dot-0" cx="52" cy="22" r="7" fill="var(--tertiary)" stroke="var(--surface-paper-glow)" stroke-width="2" />
+                <circle id="emo-dot-1" cx="142" cy="46" r="5" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle id="emo-dot-2" cx="232" cy="96" r="5" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.5" />
+                <circle id="emo-dot-3" cx="320" cy="52" r="5" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.5" />
+
+                <!-- 節點標籤 -->
+                <text x="52" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">①興濃</text>
+                <text x="142" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">②來襲</text>
+                <text x="232" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">③驚恐</text>
+                <text x="320" y="114" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">④神定驅趕</text>
+              </svg>
+            </div>
+
+            <div class="btn-row" style="justify-content: space-between;">
+              <button type="button" class="btn-subtle" onclick="stepBeat(-1)">← 上一幕</button>
+              <button type="button" class="btn-subtle" onclick="stepBeat(1)">下一幕 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第四段引導思考與修辭問答 -->
+      <div class="quiz-block">
+        <span class="kicker">引導問答 3A · 課本寫作手法與情緒探究</span>
+
+        <div class="quiz-item">
+          <p class="quiz-question">1. 「一日，見二蟲鬥草間，觀之，興正濃，忽有龐然大物，拔山倒樹而來，蓋一癩蝦蟆也。舌一吐而二蟲盡為所吞。」下列關於這段文字的敘述，何者正確？</p>
+          <div class="quiz-options" role="group" aria-label="第四段寫作手法選擇題">
+            <button type="button" class="quiz-opt" data-q="q2" data-opt="A" onclick="answerQuiz('q2', 'A', this)">
+              <span class="quiz-opt-key">(A)</span>
+              <span>二蟲的爭鬥因作者突然出現而中止</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q2" data-opt="B" onclick="answerQuiz('q2', 'B', this)">
+              <span class="quiz-opt-key">(B)</span>
+              <span>作者將自己比作拔山倒樹而來的龐然大物</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q2" data-opt="C" onclick="answerQuiz('q2', 'C', this)">
+              <span class="quiz-opt-key">(C)</span>
+              <span>作者誇張描寫癩蝦蟆，使其出場的氣勢驚人</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q2" data-opt="D" onclick="answerQuiz('q2', 'D', this)">
+              <span class="quiz-opt-key">(D)</span>
+              <span>作者想阻止二蟲相鬥，於是找來癩蝦蟆，卻釀成悲劇</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-q2" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">2. 思考挑戰：為什麼作者回過神來後，只「鞭數十，驅之別院」，而沒有殺害癩蝦蟆？請試著寫下你的想法，再點選參考解析對照！</p>
+          <div class="reflection-box">
+            <label for="reflection-input" class="reflection-label">我的觀察與想法（選填，寫下想法有助於加深印象）：</label>
+            <textarea id="reflection-input" class="reflection-input" placeholder="例如：作者一開始被嚇到、玩興被破壞有點生氣，但還是保有童心……" oninput="saveReflectionNote(this.value)"></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="toggleModelAnswer()">查看課本賞析提示</button>
+            </div>
+            <div class="model-answer-box" id="model-answer-box">
+              <strong>參考解析：</strong><br>
+              作者先是「呀然驚恐」，接著「神定」後意識到是一隻癩蝦蟆破壞了「見二蟲鬥草間」的樂趣，內心難免生氣想懲罰牠；但「鞭數十，驅之別院」只是用小草或細枝輕輕鞭打並把牠趕到別的院子去，並未傷害牠的性命，這正展現了沈復童年時既愛恨分明又善良純真的「赤子之心」。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四站：課文語譯驗收與單元總結 -->
+    <section id="step-4" class="lesson-section" aria-labelledby="step-4-heading">
+      <div class="section-header">
+        <span class="kicker">STEP 04 · 字義驗收與學習統整</span>
+        <h2 class="section-title" id="step-4-heading">文言文注釋即時挑戰與單元核心筆記</h2>
+        <p class="section-subtitle">檢驗你是否能把「壑、蓋、盡為所吞、呀然」精準翻譯成流暢的白話文</p>
+      </div>
+
+      <div class="quiz-block">
+        <span class="kicker">注釋語譯實戰 · 二題快速檢測</span>
+
+        <div class="quiz-item">
+          <p class="quiz-question">題一：「以土礫凸者為丘，凹者為壑。」句中的「壑」讀音與意思分別為何？</p>
+          <div class="quiz-options" role="group" aria-label="壑的字音與字義測驗">
+            <button type="button" class="quiz-opt" data-q="q3" data-opt="A" onclick="answerQuiz('q3', 'A', this)">
+              <span class="quiz-opt-key">(A)</span>
+              <span>讀音 ㄌㄧˋ（立），鳥類高聲鳴叫</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q3" data-opt="B" onclick="answerQuiz('q3', 'B', this)">
+              <span class="quiz-opt-key">(B)</span>
+              <span>讀音 ㄏㄨㄛˋ（或），山谷</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q3" data-opt="C" onclick="answerQuiz('q3', 'C', this)">
+              <span class="quiz-opt-key">(C)</span>
+              <span>讀音 ㄏㄠˊ（豪），細微的土洞</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-q3" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-question">題二：「蓋一癩蝦蟆也。舌一吐而二蟲盡為所吞。」下列白話翻譯哪一項最準確？</p>
+          <div class="quiz-options" role="group" aria-label="蓋與盡為所吞翻譯測驗">
+            <button type="button" class="quiz-opt" data-q="q4" data-opt="A" onclick="answerQuiz('q4', 'A', this)">
+              <span class="quiz-opt-key">(A)</span>
+              <span>蓋住了一隻癩蝦蟆。牠舌頭一吐，兩隻小蟲就為了牠把東西吞下去。</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q4" data-opt="B" onclick="answerQuiz('q4', 'B', this)">
+              <span class="quiz-opt-key">(B)</span>
+              <span>大概是一隻癩蝦蟆吧。牠舌頭一吐，兩隻小蟲就合力把牠包圍了。</span>
+            </button>
+            <button type="button" class="quiz-opt" data-q="q4" data-opt="C" onclick="answerQuiz('q4', 'C', this)">
+              <span class="quiz-opt-key">(C)</span>
+              <span>原來是一隻癩蝦蟆啊。牠舌頭一吐，兩隻小蟲全都被牠吞食掉了。</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="fb-q4" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 課文結構對照總表 -->
+      <div class="kiln-table-wrap">
+        <span class="kicker" style="margin-bottom: var(--space-sm);">第三、四段學習重點總整理</span>
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>段落</th>
+              <th>觀察的實際事物</th>
+              <th>想像畫面與核心寫法</th>
+              <th>作者的心境與情緒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第三段</strong></td>
+              <td>土牆凹凸處、花臺小草叢雜處（叢草、蟲蟻、土礫凹凸）</td>
+              <td><strong>譬喻想像</strong>：叢草→林、蟲蟻→獸、土礫凸者→丘、凹者→壑（蹲身使與臺齊）</td>
+              <td>神遊其中，<strong>怡然自得</strong>（平和沉醉的快樂）</td>
+            </tr>
+            <tr>
+              <td><strong>第四段</strong></td>
+              <td>二蟲鬥草間、突然跳出的癩蝦蟆</td>
+              <td><strong>誇飾修辭</strong>：「龐然大物，拔山倒樹而來」誇大蛤蟆出場的驚人氣勢</td>
+              <td>觀鬥<strong>興正濃</strong>（出神）→ 見蟲被吞<strong>呀然驚恐</strong> → <strong>神定</strong>後鞭數十、驅之別院</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="lesson-footer">
+      <span>資料來源：國中一年級上冊國文課本第七課〈兒時記趣〉（節選自清代沈復《浮生六記》）</span>
+      <span>《兒時記趣》六堂課系列 · 第 4 單元</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const P3_GLOSS_DATA = {
+      dun: {
+        word: `蹲其身，使與臺齊`,
+        zhuyin: `ㄉㄨㄣ ㄑㄧˊ ㄕㄣ，ㄕˇ ㄩˇ ㄊㄞˊ ㄑㄧˊ`,
+        tag: `關鍵視角動作`,
+        meaning: `蹲下自己的身子，使（視線高度）與花臺一樣高。`,
+        deep: `為什麼要「與臺齊」？站著俯看時，小草和土塊都顯得微不足道；一旦蹲下來「平視」，小草立刻變得跟人一樣高大，土礫的凹凸也化作山峰與深谷。這就是得到「物外之趣」的祕訣。`
+      },
+      yiwei: {
+        word: `以……為……`,
+        zhuyin: `ㄧˇ …… ㄨㄟˊ ……`,
+        tag: `文言句型`,
+        meaning: `把……當作……。「為」在此讀作 ㄨㄟˊ（當作、作為）。`,
+        deep: `「以叢草為林，蟲蟻為獸；以土礫凸者為丘，凹者為壑。」作者運用兩個對稱的「以……為……」句型，有條理地把眼前平凡的花臺雜草，逐一轉化成想像中的壯闊自然景觀。`
+      },
+      he: {
+        word: `壑`,
+        zhuyin: `ㄏㄨㄛˋ（音或）`,
+        tag: `課本注釋⑮`,
+        meaning: `山谷。這裡指作者將土礫凹陷的地方想像成深邃的山谷。`,
+        deep: `「丘」是小山、「壑」是山谷，合稱「丘壑」。字形左上方看似凹陷地形，下方為「土」，記住這個字音讀「ㄏㄨㄛˋ」，不要誤讀成「谷」或「卻」喔！`
+      },
+      shenyou: {
+        word: `神遊`,
+        zhuyin: `ㄕㄣˊ ㄧㄡˊ`,
+        tag: `課本注釋⑯`,
+        meaning: `在想像中遊歷某地。`,
+        deep: `身體其實一直蹲在花臺邊沒有移動，但心靈與想像力已經走進了茂密樹林與深山幽谷裡漫遊。這就是「神遊其中」的童心境界。`
+      },
+      yiran: {
+        word: `怡然自得`,
+        zhuyin: `ㄧˊ ㄖㄢˊ ㄗˋ ㄉㄜˊ`,
+        tag: `心境成語`,
+        meaning: `形容非常愉快、自得其樂的樣子。`,
+        deep: `對比第二段的「怡然稱快」（看蚊群像鶴唳雲端時高興叫好），第三段「怡然自得」更偏向安靜、專注且滿足的內心喜悅。`
+      }
+    };
+
+    const P4_GLOSS_DATA = {
+      pangran: {
+        word: `龐然`,
+        zhuyin: `ㄆㄤˊ ㄖㄢˊ`,
+        tag: `課本注釋⑰`,
+        meaning: `巨大的樣子。龐，音ㄆㄤˊ（旁）。`,
+        deep: `一隻癩蝦蟆其實不過手掌大小，為什麼作者稱牠「龐然大物」？因為作者先前一直維持著「蹲身平視」的微觀視角，把草叢當森林、小蟲當野獸，在這樣的比例尺下，突然出現的蛤蟆自然顯得如怪獸般巨大！`
+      },
+      bashan: {
+        word: `拔山倒樹而來`,
+        zhuyin: `ㄅㄚˊ ㄕㄢ ㄉㄠˇ ㄕㄨˋ ㄦˊ ㄌㄞˊ`,
+        tag: `誇飾修辭`,
+        meaning: `像拔起高山、推倒大樹一般氣勢驚人地衝過來。`,
+        deep: `這裡運用了「誇飾」修辭。癩蝦蟆經過時踩倒小草（樹）、踢動土塊（山），在專注看小蟲的作者眼中，就像天崩地裂般震撼，極生動地寫出突然被嚇一跳的緊張感。`
+      },
+      gai: {
+        word: `蓋`,
+        zhuyin: `ㄍㄞˋ`,
+        tag: `課本注釋⑱`,
+        meaning: `此指「原來是」。`,
+        deep: `注意！「蓋」在現代常當「蓋子」或「遮蓋」，但在這裡是文言文常見的解釋推論詞，表示「原來是（一隻癩蝦蟆）」，用來揭曉神秘龐然大物的真面目。`
+      },
+      jinwei: {
+        word: `盡為所吞`,
+        zhuyin: `ㄐㄧㄣˋ ㄨㄟˊ ㄙㄨㄛˇ ㄊㄨㄣ`,
+        tag: `課本注釋⑲`,
+        meaning: `全部被（癩蝦蟆）吞食了。盡，全部；為，音ㄨㄟˊ（維），被。`,
+        deep: `「為……所……」是文言文非常經典的「被動句型」。這裡省略了動作發出者「之（牠）」，完整語意就是「盡為（之）所吞」＝全部被牠吞掉。`
+      },
+      chushen: {
+        word: `方出神`,
+        zhuyin: `ㄈㄤ ㄔㄨ ㄕㄣˊ`,
+        tag: `關鍵狀態`,
+        meaning: `正看得專注入迷。方，正當、正在。`,
+        deep: `正因為「方出神」，精神完全鎖定在兩隻小蟲身上，沒有防備周遭環境，才會對突然跳出的癩蝦蟆感到毫無預警的巨大驚嚇。`
+      },
+      yaran: {
+        word: `呀然`,
+        zhuyin: `ㄒㄧㄚ ㄖㄢˊ`,
+        tag: `課本注釋⑳`,
+        meaning: `吃驚的樣子。呀，音ㄒㄧㄚ（蝦）。`,
+        deep: `「呀」在這裡不是「ㄚ」，要讀作「ㄒㄧㄚ」，形容張大嘴巴吃驚呼喊的模樣。可以對比前面的「怡然」（愉快安適），聽出截然不同的語氣轉折！`
+      },
+      bian: {
+        word: `鞭數十，驅之別院`,
+        zhuyin: `ㄅㄧㄢ ㄕㄨˋ ㄕˊ，ㄑㄩ ㄓ ㄅㄧㄝˊ ㄩㄢˋ`,
+        tag: `情緒收束`,
+        meaning: `用草或細竹枝鞭打了幾十下，把牠趕到別的院子去。之，代詞，指癩蝦蟆。`,
+        deep: `從「呀然驚恐」到「神定」，作者恢復冷靜後，對於觀蟲樂趣被破壞感到生氣，卻沒有把蝦蟆打死，而是輕懲後趕到別院，充分表現純真善良的童心。`
+      }
+    };
+
+    const BEATS_DATA = [
+      {
+        kicker: `第一幕 · 情緒座標（高昂投入）`,
+        title: `投入歡喜（興正濃、方出神）`,
+        quote: `「見二蟲鬥草間，觀之，興正濃」`,
+        analysis: `作者延續第三段的微距專注，看見兩隻小蟲在草叢間搏鬥，看得津津有味、完全沉浸在「微觀戰場」中。此時的心情既專注又充滿樂趣。`
+      },
+      {
+        kicker: `第二幕 · 情緒座標（突然驚動）`,
+        title: `震撼錯愕（龐然大物、拔山倒樹）`,
+        quote: `「忽有龐然大物，拔山倒樹而來，蓋一癩蝦蟆也。」`,
+        analysis: `正當看得出神時，一隻癩蝦蟆突然跳進視野。在微距視角下，踩倒草叢與土石的牠顯得氣勢驚人；作者用「誇飾」寫出這份毫無預警的衝擊。`
+      },
+      {
+        kicker: `第三幕 · 情緒座標（最低點：恐懼）`,
+        title: `吃驚害怕（盡為所吞、呀然驚恐）`,
+        quote: `「舌一吐而二蟲盡為所吞。余年幼，方出神，不覺呀然驚恐。」`,
+        analysis: `電光石火間，長舌一吐，兩隻小蟲全被吞下肚！年幼的沈復被突如其來的捕食畫面嚇一大跳，忍不住「呀然驚恐」，心情瞬間從天堂掉到谷底。`
+      },
+      {
+        kicker: `第四幕 · 情緒座標（回穩與教訓）`,
+        title: `鎮定懲戒（神定、鞭數十、驅之別院）`,
+        quote: `「神定，捉蝦蟆，鞭數十，驅之別院。」`,
+        analysis: `定下神後，驚恐轉化為對「破壞遊戲者」的小小憤怒。他捉起蛤蟆鞭打幾十下並趕到別院——既出了氣，又不忍殺生，展現了細膩可愛的童心。`
+      }
+    ];
+
+    const QUIZ_FEEDBACK = {
+      q1: {
+        correct: `A`,
+        rightMsg: `答對了！(A)「雲遊的仙人」並沒有出現在第三段的想像對應中。作者把叢草想成「森林」、蟲蟻想成「猛獸（獅虎）」、土礫凸凹想成「丘與山谷」，並沒有提到神仙喔！`,
+        wrongMsg: `再對照一次課文：「以叢草為林，蟲蟻為獸；以土礫凸者為丘，凹者為壑。」茂密森林、凶猛獅虎、起伏山谷都能從草、蟲、土礫變出來，唯獨沒有出現「雲遊的仙人」喔！`
+      },
+      q2: {
+        correct: `C`,
+        rightMsg: `完全正確！(C) 作者運用「誇飾」手法，把小小的癩蝦蟆寫成「龐然大物，拔山倒樹而來」，讓牠登場的氣勢顯得無比驚人！`,
+        wrongMsg: `再仔細讀讀課文：(A)二蟲是被癩蝦蟆吃掉而非被作者打斷；(B)龐然大物指的是癩蝦蟆，不是作者自己；(D)癩蝦蟆是突然出現的，不是作者找來的。正確答案是 (C)！`
+      },
+      q3: {
+        correct: `B`,
+        rightMsg: `太棒了！「壑」讀作 ㄏㄨㄛˋ（或），意思是「山谷」。注意不要和第二段的「唳」（音立，高聲鳴叫）搞混喔！`,
+        wrongMsg: `差一點點！讀音 ㄌㄧˋ 是「唳」（鶴唳雲端）的意思。課本注釋⑮明確寫著：「壑，音或（ㄏㄨㄛˋ），山谷。」`
+      },
+      q4: {
+        correct: `C`,
+        rightMsg: `精準無誤！「蓋」在此處指「原來是」；「盡為所吞」的「為」音 ㄨㄟˊ，表「被」，全句即「全部被牠吞食掉了」。`,
+        wrongMsg: `再檢查「蓋」和「為」這兩個字的意思喔：「蓋」在這裡不是蓋子也不是大概，而是「原來是」；「盡為所吞」的「為」是「被」，所以選 (C) 才準確。`
+      }
+    };
+
+    const MATCH_ANSWERS = {
+      grass: `forest`,
+      bugs: `beast`,
+      convex: `hill`,
+      concave: `valley`
+    };
+
+    const WEI_ANSWERS = {
+      w1: { ans: `because`, msg: `答對！「項為之強」＝脖子「因為」抬頭看蚊子這件事而僵硬。` },
+      w2: { ans: `as`, msg: `答對！「以叢草為林」＝把叢草「當作」樹林。` },
+      w3: { ans: `passive`, msg: `答對！「盡為所吞」＝全部「被」（癩蝦蟆）吞食。` }
+    };
+
+    let appState = {
+      p3Explored: [`dun`],
+      p4Explored: [`pangran`],
+      p3View: `real`,
+      p3Matches: { grass: ``, bugs: ``, convex: ``, concave: `` },
+      weiSolved: { w1: false, w2: false, w3: false },
+      currentBeat: 0,
+      beatsVisited: [0],
+      quizAnswers: { q1: ``, q2: ``, q3: ``, q4: `` },
+      reflectionText: ``,
+      modelAnswerOpen: false
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
+      }
+    }
+
+    function selectP3Gloss(key, triggerEl) {
+      const data = P3_GLOSS_DATA[key];
+      if (!data) return;
+
+      const wordEl = document.getElementById(`p3-gloss-word`);
+      const zhuyinEl = document.getElementById(`p3-gloss-zhuyin`);
+      const tagEl = document.getElementById(`p3-gloss-tag`);
+      const meaningEl = document.getElementById(`p3-gloss-meaning`);
+      const deepEl = document.getElementById(`p3-gloss-deep`);
+
+      if (wordEl) wordEl.textContent = data.word;
+      if (zhuyinEl) zhuyinEl.textContent = data.zhuyin;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (meaningEl) meaningEl.textContent = data.meaning;
+      if (deepEl) deepEl.textContent = data.deep;
+
+      document.querySelectorAll(`[data-p3]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.p3 === key);
+      });
+      document.querySelectorAll(`[data-p3-chip]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.p3Chip === key);
+      });
+
+      if (!appState.p3Explored.includes(key)) {
+        appState.p3Explored.push(key);
+        persistState();
+      }
+      const badge = document.getElementById(`p3-explored-count`);
+      if (badge) badge.textContent = `已探索 ${appState.p3Explored.length} / 5 個詞語`;
+      updateProgressDisplay();
+    }
+
+    function selectP4Gloss(key, triggerEl) {
+      const data = P4_GLOSS_DATA[key];
+      if (!data) return;
+
+      const wordEl = document.getElementById(`p4-gloss-word`);
+      const zhuyinEl = document.getElementById(`p4-gloss-zhuyin`);
+      const tagEl = document.getElementById(`p4-gloss-tag`);
+      const meaningEl = document.getElementById(`p4-gloss-meaning`);
+      const deepEl = document.getElementById(`p4-gloss-deep`);
+
+      if (wordEl) wordEl.textContent = data.word;
+      if (zhuyinEl) zhuyinEl.textContent = data.zhuyin;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (meaningEl) meaningEl.textContent = data.meaning;
+      if (deepEl) deepEl.textContent = data.deep;
+
+      document.querySelectorAll(`[data-p4]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.p4 === key);
+      });
+      document.querySelectorAll(`[data-p4-chip]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.p4Chip === key);
+      });
+
+      if (!appState.p4Explored.includes(key)) {
+        appState.p4Explored.push(key);
+        persistState();
+      }
+      const badge = document.getElementById(`p4-explored-count`);
+      if (badge) badge.textContent = `已探索 ${appState.p4Explored.length} / 7 個詞語`;
+      updateProgressDisplay();
+    }
+
+    function setP3View(mode) {
+      appState.p3View = mode;
+      const realLayer = document.getElementById(`layer-p3-real`);
+      const imagLayer = document.getElementById(`layer-p3-imagination`);
+      const btnReal = document.getElementById(`btn-view-real`);
+      const btnImag = document.getElementById(`btn-view-imagination`);
+      const caption = document.getElementById(`p3-view-caption`);
+
+      if (realLayer && imagLayer) {
+        if (mode === `imagination`) {
+          realLayer.classList.add(`ink-layer-hidden`);
+          imagLayer.classList.remove(`ink-layer-hidden`);
+        } else {
+          imagLayer.classList.add(`ink-layer-hidden`);
+          realLayer.classList.remove(`ink-layer-hidden`);
+        }
+      }
+      if (btnReal) btnReal.classList.toggle(`is-selected`, mode === `real`);
+      if (btnImag) btnImag.classList.toggle(`is-selected`, mode === `imagination`);
+
+      if (caption) {
+        if (mode === `imagination`) {
+          caption.innerHTML = `<span class="ink-caption-title">目前視角：蹲身想像（神遊水墨丘壑）</span><p class="ink-caption-desc">視線降低到與花臺齊高後，小草化作參天樹林、螞蟻變身奔騰野獸，凹凸的土礫變成連綿山丘與深谷，令人神遊其中、怡然自得！</p>`;
+        } else {
+          caption.innerHTML = `<span class="ink-caption-title">目前視角：站立實景（花臺一隅）</span><p class="ink-caption-desc">在大人眼裡，牆角與花臺只有幾株雜草、幾粒土塊與爬行的螞蟻。試著按下「蹲身想像：神遊丘壑」，看看蹲下與花臺齊高後會發生什麼變化！</p>`;
+        }
+      }
+      persistState();
+    }
+
+    function checkP3Match(itemKey, selectedVal) {
+      appState.p3Matches[itemKey] = selectedVal;
+      const fb = document.getElementById(`fb-match-${itemKey}`);
+      if (fb) {
+        if (!selectedVal) {
+          fb.textContent = ``;
+          fb.className = `match-feedback`;
+        } else if (selectedVal === MATCH_ANSWERS[itemKey]) {
+          fb.textContent = `配對正確！`;
+          fb.className = `match-feedback is-ok`;
+        } else {
+          fb.textContent = `再想一想形狀或特徵喔！`;
+          fb.className = `match-feedback is-err`;
+        }
+      }
+      persistState();
+      updateProgressDisplay();
+    }
+
+    function checkWei(cardId, chosen, btnEl) {
+      const target = WEI_ANSWERS[cardId];
+      if (!target) return;
+      const card = btnEl ? btnEl.closest(`.wei-card`) : null;
+      const fb = document.getElementById(`fb-${cardId}`);
+
+      if (card) {
+        card.querySelectorAll(`.wei-opt-btn`).forEach(function(b) {
+          b.classList.remove(`is-correct`, `is-wrong`);
+        });
+      }
+
+      if (chosen === target.ans) {
+        if (btnEl) btnEl.classList.add(`is-correct`);
+        if (fb) {
+          fb.textContent = target.msg;
+          fb.className = `match-feedback is-ok`;
+        }
+        appState.weiSolved[cardId] = true;
+      } else {
+        if (btnEl) btnEl.classList.add(`is-wrong`);
+        if (fb) {
+          fb.textContent = `這個意思不太合適，再讀一次句子前後文試試！`;
+          fb.className = `match-feedback is-err`;
+        }
+        appState.weiSolved[cardId] = false;
+      }
+      persistState();
+      updateProgressDisplay();
+    }
+
+    function selectBeat(index) {
+      if (index < 0 || index >= BEATS_DATA.length) return;
+      appState.currentBeat = index;
+      if (!appState.beatsVisited.includes(index)) {
+        appState.beatsVisited.push(index);
+      }
+
+      const data = BEATS_DATA[index];
+      const kickerEl = document.getElementById(`beat-kicker`);
+      const titleEl = document.getElementById(`beat-title`);
+      const quoteEl = document.getElementById(`beat-quote`);
+      const analysisEl = document.getElementById(`beat-analysis`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (quoteEl) quoteEl.textContent = data.quote;
+      if (analysisEl) analysisEl.textContent = data.analysis;
+
+      document.querySelectorAll(`[data-beat]`).forEach(function(btn) {
+        btn.classList.toggle(`is-active`, Number(btn.dataset.beat) === index);
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const scene = document.getElementById(`beat-scene-${i}`);
+        if (scene) {
+          scene.classList.toggle(`ink-layer-hidden`, i !== index);
+        }
+        const dot = document.getElementById(`emo-dot-${i}`);
+        if (dot) {
+          if (i === index) {
+            dot.setAttribute(`r`, `7`);
+            dot.setAttribute(`fill`, `var(--tertiary)`);
+            dot.setAttribute(`stroke`, `var(--surface-paper-glow)`);
+            dot.setAttribute(`stroke-width`, `2`);
+          } else {
+            dot.setAttribute(`r`, `5`);
+            dot.setAttribute(`fill`, `var(--data-context)`);
+            dot.setAttribute(`stroke`, `var(--outline)`);
+            dot.setAttribute(`stroke-width`, `1.5`);
+          }
+        }
+      }
+
+      persistState();
+      updateProgressDisplay();
+    }
+
+    function stepBeat(delta) {
+      const next = (appState.currentBeat + delta + BEATS_DATA.length) % BEATS_DATA.length;
+      selectBeat(next);
+    }
+
+    function answerQuiz(qId, optKey, btnEl) {
+      const qData = QUIZ_FEEDBACK[qId];
+      if (!qData) return;
+
+      appState.quizAnswers[qId] = optKey;
+      const isRight = (optKey === qData.correct);
+
+      document.querySelectorAll(`[data-q="${qId}"]`).forEach(function(btn) {
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (btn.dataset.opt === optKey) {
+          btn.classList.add(isRight ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      const fb = document.getElementById(`fb-${qId}`);
+      if (fb) {
+        fb.textContent = isRight ? qData.rightMsg : qData.wrongMsg;
+        fb.className = `quiz-feedback is-visible ${isRight ? `is-positive` : `is-warning`}`;
+      }
+
+      persistState();
+      updateProgressDisplay();
+    }
+
+    function saveReflectionNote(val) {
+      appState.reflectionText = val;
+      persistState();
+    }
+
+    function toggleModelAnswer() {
+      appState.modelAnswerOpen = !appState.modelAnswerOpen;
+      const box = document.getElementById(`model-answer-box`);
+      if (box) box.classList.toggle(`is-visible`, appState.modelAnswerOpen);
+      persistState();
+    }
+
+    function updateProgressDisplay() {
+      const s1Done = (
+        appState.p3Matches.grass === MATCH_ANSWERS.grass &&
+        appState.p3Matches.bugs === MATCH_ANSWERS.bugs &&
+        appState.p3Matches.convex === MATCH_ANSWERS.convex &&
+        appState.p3Matches.concave === MATCH_ANSWERS.concave &&
+        appState.quizAnswers.q1 === QUIZ_FEEDBACK.q1.correct
+      );
+      const s2Done = (
+        appState.weiSolved.w1 &&
+        appState.weiSolved.w2 &&
+        appState.weiSolved.w3
+      );
+      const s3Done = (
+        appState.beatsVisited.length >= 3 &&
+        appState.quizAnswers.q2 === QUIZ_FEEDBACK.q2.correct
+      );
+      const s4Done = (
+        appState.quizAnswers.q3 === QUIZ_FEEDBACK.q3.correct &&
+        appState.quizAnswers.q4 === QUIZ_FEEDBACK.q4.correct
+      );
+
+      const states = [s1Done, s2Done, s3Done, s4Done];
+      let doneCount = 0;
+      states.forEach(function(done, idx) {
+        if (done) doneCount++;
+        const nav = document.getElementById(`nav-step-${idx + 1}`);
+        const label = document.getElementById(`status-step-${idx + 1}`);
+        if (nav) nav.classList.toggle(`is-complete`, done);
+        if (label) label.textContent = done ? `已完成` : (idx === 0 ? `進行中` : `待完成`);
+      });
+
+      const summary = document.getElementById(`overall-progress-text`);
+      if (summary) summary.textContent = `已完成 ${doneCount} / 4 站學習任務`;
+    }
+
+    function exportStudyNotes() {
+      const reflection = appState.reflectionText ? appState.reflectionText.trim() : `（尚未填寫個人思考筆記）`;
+      const content = [
+        `《兒時記趣》第 4 單元：課文與注釋詳解（下）學習筆記`,
+        `==================================================`,
+        `【第三段核心：微觀山水】`,
+        `- 關鍵動作：蹲其身，使與臺齊（降低視角產生微距放大效果）`,
+        `- 物象轉化：叢草→林、蟲蟻→獸、土礫凸者→丘、凹者→壑`,
+        `- 課本注釋：壑（ㄏㄨㄛˋ，山谷）、神遊（在想像中遊歷某地）`,
+        ``,
+        `【第四段核心：驚奇遇襲與情緒轉折】`,
+        `- 課本注釋：龐然（巨大的樣子）、蓋（原來是）、盡為所吞（全部被吞食）、呀然（吃驚的樣子）`,
+        `- 修辭技巧：「拔山倒樹而來」運用誇飾修辭，凸顯癩蝦蟆氣勢驚人`,
+        `- 情緒曲線：觀鬥興濃（出神）→ 呀然驚恐 → 神定（鞭數十、驅之別院）`,
+        ``,
+        `【我的課堂思考記錄】`,
+        reflection,
+        ``,
+        `【各題作答紀錄】`,
+        `- 第三段想像世界判別：${appState.quizAnswers.q1 || `未作答`}`,
+        `- 第四段誇飾修辭理解：${appState.quizAnswers.q2 || `未作答`}`,
+        `- 「壑」字音義測驗：${appState.quizAnswers.q3 || `未作答`}`,
+        `- 「蓋／盡為所吞」語譯：${appState.quizAnswers.q4 || `未作答`}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `兒時記趣_第4單元學習筆記.txt`
+        });
+      }
+      const msg = document.getElementById(`header-status-msg`);
+      if (msg) msg.textContent = `已為你準備好第 4 單元學習筆記檔案！`;
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `確定重設？請再點一次`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設作答進度`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設作答進度`;
+
+      appState = {
+        p3Explored: [`dun`],
+        p4Explored: [`pangran`],
+        p3View: `real`,
+        p3Matches: { grass: ``, bugs: ``, convex: ``, concave: `` },
+        weiSolved: { w1: false, w2: false, w3: false },
+        currentBeat: 0,
+        beatsVisited: [0],
+        quizAnswers: { q1: ``, q2: ``, q3: ``, q4: `` },
+        reflectionText: ``,
+        modelAnswerOpen: false
+      };
+
+      // Reset UI
+      selectP3Gloss(`dun`);
+      selectP4Gloss(`pangran`);
+      setP3View(`real`);
+      selectBeat(0);
+
+      [`grass`, `bugs`, `convex`, `concave`].forEach(function(k) {
+        const sel = document.getElementById(`match-${k}`);
+        const fb = document.getElementById(`fb-match-${k}`);
+        if (sel) sel.value = ``;
+        if (fb) { fb.textContent = ``; fb.className = `match-feedback`; }
+      });
+
+      document.querySelectorAll(`.wei-opt-btn`).forEach(function(b) {
+        b.classList.remove(`is-correct`, `is-wrong`);
+      });
+      [`w1`, `w2`, `w3`].forEach(function(w) {
+        const fb = document.getElementById(`fb-${w}`);
+        if (fb) { fb.textContent = ``; fb.className = `match-feedback`; }
+      });
+
+      [`q1`, `q2`, `q3`, `q4`].forEach(function(q) {
+        document.querySelectorAll(`[data-q="${q}"]`).forEach(function(b) {
+          b.classList.remove(`is-correct`, `is-wrong`);
+        });
+        const fb = document.getElementById(`fb-${q}`);
+        if (fb) { fb.textContent = ``; fb.className = `quiz-feedback`; }
+      });
+
+      const refl = document.getElementById(`reflection-input`);
+      if (refl) refl.value = ``;
+      const modelBox = document.getElementById(`model-answer-box`);
+      if (modelBox) modelBox.classList.remove(`is-visible`);
+
+      const msg = document.getElementById(`header-status-msg`);
+      if (msg) msg.textContent = `已重設本單元所有作答紀錄。`;
+
+      persistState();
+      updateProgressDisplay();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState = Object.assign({}, appState, saved);
+
+      if (appState.p3Explored && appState.p3Explored.length) {
+        selectP3Gloss(appState.p3Explored[appState.p3Explored.length - 1]);
+      }
+      if (appState.p4Explored && appState.p4Explored.length) {
+        selectP4Gloss(appState.p4Explored[appState.p4Explored.length - 1]);
+      }
+      setP3View(appState.p3View || `real`);
+      selectBeat(typeof appState.currentBeat === `number` ? appState.currentBeat : 0);
+
+      if (appState.p3Matches) {
+        Object.keys(appState.p3Matches).forEach(function(k) {
+          const val = appState.p3Matches[k];
+          const sel = document.getElementById(`match-${k}`);
+          if (sel && val) {
+            sel.value = val;
+            checkP3Match(k, val);
+          }
+        });
+      }
+
+      if (appState.weiSolved) {
+        Object.keys(appState.weiSolved).forEach(function(w) {
+          if (appState.weiSolved[w]) {
+            const targetAns = WEI_ANSWERS[w].ans;
+            const fb = document.getElementById(`fb-${w}`);
+            if (fb) {
+              fb.textContent = WEI_ANSWERS[w].msg;
+              fb.className = `match-feedback is-ok`;
+            }
+            const card = fb ? fb.closest(`.wei-card`) : null;
+            if (card) {
+              card.querySelectorAll(`.wei-opt-btn`).forEach(function(b) {
+                if (b.getAttribute(`onclick`) && b.getAttribute(`onclick`).includes(`'${targetAns}'`)) {
+                  b.classList.add(`is-correct`);
+                }
+              });
+            }
+          }
+        });
+      }
+
+      if (appState.quizAnswers) {
+        Object.keys(appState.quizAnswers).forEach(function(q) {
+          const ans = appState.quizAnswers[q];
+          if (ans) {
+            const btn = document.querySelector(`[data-q="${q}"][data-opt="${ans}"]`);
+            answerQuiz(q, ans, btn);
+          }
+        });
+      }
+
+      const refl = document.getElementById(`reflection-input`);
+      if (refl && appState.reflectionText) refl.value = appState.reflectionText;
+
+      const modelBox = document.getElementById(`model-answer-box`);
+      if (modelBox) modelBox.classList.toggle(`is-visible`, Boolean(appState.modelAnswerOpen));
+
+      updateProgressDisplay();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        }
+      } catch (err) {
+        console.warn(`Could not load saved state:`, err);
+      }
+
+      updateProgressDisplay();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

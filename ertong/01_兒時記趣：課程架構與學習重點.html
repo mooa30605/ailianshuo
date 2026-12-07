@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>兒時記趣｜第一單元：課程整體架構與學習重點</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data & Ink-wash tonal tokens */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+      --ink-wash-faint: rgba(28, 27, 24, 0.05);
+      --ink-wash-light: rgba(28, 27, 24, 0.10);
+      --ink-wash-mid: rgba(28, 27, 24, 0.22);
+      --moss-wash: rgba(74, 93, 70, 0.12);
+      --cinnabar-wash: rgba(158, 59, 43, 0.10);
+      --positive-wash: rgba(59, 89, 63, 0.12);
+      --error-wash: rgba(158, 42, 34, 0.10);
+
+      /* Fonts (Non-Latin serif & sans first, monospace fallback for labels) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #3b593f;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Kiln typography & structure */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    .text-muted { color: var(--on-surface-variant); }
+
+    /* Title block with single vertical cinnabar hanko mark */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+      background-color: var(--cinnabar-wash);
+      border-radius: var(--rounded);
+    }
+
+    /* Progress bar ribbon at top of narrative */
+    .study-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .status-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .status-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    /* Section divider */
+    .section-block {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-block.no-top-rule {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Washi spine card */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Buttons (Kiln: 2px radius, clean sumi/linen contrast, >=44px target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Hero Water-Ink Canvas Card */
+    .ink-stage {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ink-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .ink-svg-frame {
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    .ink-svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .ink-layer {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .ink-layer.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Section 1: 6-Lesson Roadmap + Text Structure */
+    .roadmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lesson-steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .lesson-step-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      min-height: 56px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .lesson-step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .lesson-step-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      border-left: var(--rule-sumi-left);
+    }
+    .lesson-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+    .lesson-step-btn.is-current .lesson-num {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--cinnabar-wash);
+    }
+    .lesson-title-text {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .lesson-sub-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .tag-chip.is-active {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--cinnabar-wash);
+    }
+
+    .roadmap-detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .structure-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .structure-part {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .structure-part-head {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 2: Interactive Dynasty Timeline */
+    .timeline-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: var(--space-sm);
+    }
+    .dynasty-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 64px;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .dynasty-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .dynasty-btn.is-selected {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+      border-left: var(--rule-sumi-left);
+    }
+    .dynasty-btn.is-target {
+      border-bottom: 2px solid var(--tertiary);
+    }
+    .dynasty-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .dynasty-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .author-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .fact-cell {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .fact-label {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 3: 5 Core Learning Pillars */
+    .pillars-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pillar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .pillar-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pillar-btn.is-active .pillar-cat,
+    .pillar-btn.is-active .pillar-hint {
+      color: var(--surface-container);
+    }
+    .pillar-cat {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .pillar-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+    .pillar-check-mark {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-top: auto;
+    }
+    .pillar-btn.is-active .pillar-check-mark {
+      color: var(--surface-container-low);
+    }
+
+    .pillar-lab {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    #pillar-lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .compare-box.is-highlight {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .compare-box.is-moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    /* Form field with visible label above input */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .text-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Section 4: Step-by-Step Guided Quiz */
+    .quiz-progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-step-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: left;
+    }
+    .quiz-step-pill.is-current {
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+      font-weight: 600;
+    }
+    .quiz-step-pill.is-done {
+      border-left: 3px solid var(--positive);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn.is-correct {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-option-btn.is-wrong {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 500;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+    }
+    .feedback-box.is-correct {
+      background-color: var(--positive-wash);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+    }
+    .hint-box {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--moss-wash);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .completion-banner {
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .roadmap-layout {
+        grid-template-columns: 1fr;
+      }
+      .pillars-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-progress-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .pillars-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <div class="kicker">
+          <span class="mono-code">UNIT 01 / 06</span>
+          <span>國文七年級上學期・第七課課前領航</span>
+        </div>
+        <h1 class="display">兒時記趣：課程整體架構與學習重點</h1>
+        <p class="subhead-moss">用一雙好奇的眼睛，在平凡生活裡看見「物外之趣」</p>
+      </div>
+      <div class="seal-stamp" aria-label="第七課第一單元印記">第七課・第一單元</div>
+    </header>
+
+    <!-- Live Study Progress Strip -->
+    <section class="study-status-bar" aria-label="學習進度摘要">
+      <div class="status-metrics">
+        <div class="status-item">
+          <span class="status-label">本單元探索重點</span>
+          <span class="status-value" id="status-pillars">已探索 1 / 5 項</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">過關互動問答</span>
+          <span class="status-value" id="status-quiz">已完成 0 / 4 題</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">課前準備狀態</span>
+          <span class="status-value" id="status-badge">探索起步中</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetProgress(this)"><i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>重置學習紀錄</span></button>
+      </div>
+    </section>
+
+    <!-- Hero Ink-Wash Interactive Scene -->
+    <section class="ink-stage" aria-labelledby="hero-scene-title">
+      <div class="ink-stage-header">
+        <div>
+          <h2 class="section-title" id="hero-scene-title">一念之間，小水墨變成大奇觀</h2>
+          <p class="text-muted">點按下方按鈕，切換「平常眼神」與「沈復的童心想像」，感受本課最重要的關鍵字——<strong>趣</strong>。</p>
+        </div>
+        <div class="btn-row" role="group" aria-label="切換水墨畫視角">
+          <button type="button" class="btn btn-secondary" id="btn-mode-real" aria-pressed="false" onclick="setInkSceneMode('real')"><i data-lucide="eye" width="16" height="16" aria-hidden="true"></i><span>凡眼所見（夏蚊與草叢）</span></button>
+          <button type="button" class="btn btn-primary" id="btn-mode-imagination" aria-pressed="true" onclick="setInkSceneMode('imagination')"><i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i><span>童心想像（白鶴與山林）</span></button>
+        </div>
+      </div>
+
+      <div class="ink-svg-frame">
+        <svg viewBox="0 0 800 300" role="img" aria-label="水墨畫風童趣示意圖：呈現蚊蟲草叢轉化為雲端白鶴與林壑的對比">
+          <defs>
+            <filter id="ink-wash-blur" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+            <filter id="ink-soft" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="1.4" />
+            </filter>
+          </defs>
+
+          <!-- Xuan paper wash background -->
+          <rect x="0" y="0" width="800" height="300" fill="var(--background)" />
+          <ellipse cx="180" cy="80" rx="160" ry="60" fill="var(--ink-wash-faint)" filter="url(#ink-wash-blur)" />
+          <ellipse cx="610" cy="110" rx="190" ry="70" fill="var(--moss-wash)" filter="url(#ink-wash-blur)" />
+
+          <!-- Distant ink hills (Imagination layer) -->
+          <g id="svg-layer-imagination" class="ink-layer">
+            <!-- Soft ink mountains -->
+            <path d="M 40 245 Q 140 130 250 220 Q 340 155 450 235 L 450 265 L 40 265 Z" fill="var(--ink-wash-light)" filter="url(#ink-soft)" />
+            <path d="M 380 250 Q 510 105 640 215 Q 720 150 790 240 L 790 265 L 380 265 Z" fill="var(--ink-wash-mid)" filter="url(#ink-soft)" />
+            <!-- Flowing ink clouds -->
+            <path d="M 110 110 Q 170 85 230 105 Q 280 90 330 112" fill="none" stroke="var(--on-surface-variant)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+            <path d="M 460 85 Q 525 60 595 82 Q 655 68 710 92" fill="none" stroke="var(--on-surface-variant)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+
+            <!-- Graceful ink cranes soaring in the clouds -->
+            <g transform="translate(220, 68)" stroke="var(--on-surface)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 0 18 Q 18 2 38 14 Q 54 6 68 18" />
+              <path d="M 28 11 Q 36 22 22 30" />
+              <line x1="68" y1="18" x2="80" y2="15" />
+              <circle cx="66" cy="17" r="2.2" fill="var(--tertiary)" stroke="none" />
+            </g>
+            <g transform="translate(360, 42) scale(0.85)" stroke="var(--on-surface)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 0 18 Q 18 2 38 14 Q 54 6 68 18" />
+              <path d="M 28 11 Q 36 22 22 30" />
+              <line x1="68" y1="18" x2="80" y2="15" />
+              <circle cx="66" cy="17" r="2.2" fill="var(--tertiary)" stroke="none" />
+            </g>
+            <g transform="translate(520, 74) scale(0.92)" stroke="var(--on-surface)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 0 18 Q 18 2 38 14 Q 54 6 68 18" />
+              <path d="M 28 11 Q 36 22 22 30" />
+              <line x1="68" y1="18" x2="80" y2="15" />
+              <circle cx="66" cy="17" r="2.2" fill="var(--tertiary)" stroke="none" />
+            </g>
+
+            <!-- Tall pine/forest ink strokes on right -->
+            <g stroke="var(--secondary)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M 650 258 Q 645 200 658 148" />
+              <path d="M 642 170 Q 658 158 676 168" />
+              <path d="M 636 190 Q 656 178 682 188" />
+              <path d="M 692 258 Q 696 212 688 170" />
+              <path d="M 674 192 Q 692 182 710 192" />
+            </g>
+          </g>
+
+          <!-- Real-world layer (tiny mosquitoes & grass blades) -->
+          <g id="svg-layer-real" class="ink-layer is-hidden">
+            <!-- White mosquito net / room frame lines -->
+            <line x1="60" y1="35" x2="740" y2="35" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 6" />
+            <line x1="60" y1="35" x2="60" y2="260" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <line x1="740" y1="35" x2="740" y2="260" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+            <!-- Tiny mosquitoes buzzing -->
+            <g transform="translate(260, 95)" stroke="var(--on-surface)" fill="none" stroke-width="1.6">
+              <ellipse cx="0" cy="0" rx="5" ry="2" fill="var(--on-surface)" />
+              <path d="M -2 -2 Q -7 -10 1 -9" />
+              <path d="M 2 -2 Q 8 -10 0 -9" />
+            </g>
+            <g transform="translate(340, 75)" stroke="var(--on-surface)" fill="none" stroke-width="1.6">
+              <ellipse cx="0" cy="0" rx="5" ry="2" fill="var(--on-surface)" />
+              <path d="M -2 -2 Q -7 -10 1 -9" />
+              <path d="M 2 -2 Q 8 -10 0 -9" />
+            </g>
+            <g transform="translate(450, 108)" stroke="var(--on-surface)" fill="none" stroke-width="1.6">
+              <ellipse cx="0" cy="0" rx="5" ry="2" fill="var(--on-surface)" />
+              <path d="M -2 -2 Q -7 -10 1 -9" />
+              <path d="M 2 -2 Q 8 -10 0 -9" />
+            </g>
+
+            <!-- Small clods of earth & grass tufts -->
+            <path d="M 520 258 Q 526 232 518 214" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 530 258 Q 536 226 544 212" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 538 258 Q 550 236 558 225" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 580 258 Q 595 244 615 258" fill="var(--ink-wash-mid)" />
+          </g>
+
+          <!-- Curious child silhouette observing (always visible) -->
+          <g transform="translate(95, 196)">
+            <!-- Ground ink stroke -->
+            <path d="M -60 62 Q 160 56 670 62" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <!-- Child crouching/looking up -->
+            <circle cx="24" cy="14" r="11" fill="var(--on-surface)" />
+            <circle cx="15" cy="8" r="4" fill="var(--on-surface)" />
+            <path d="M 12 27 Q 26 24 34 44 L 38 60 L 10 60 Z" fill="var(--on-surface)" />
+            <path d="M 30 34 Q 44 26 50 18" fill="none" stroke="var(--on-surface)" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Cinnabar artist seal inside painting -->
+          <g transform="translate(744, 218)">
+            <rect x="0" y="0" width="28" height="28" rx="2" fill="var(--cinnabar-wash)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="14" y="20" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="16" font-weight="700">趣</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="washi-card moss-spine" id="hero-scene-caption">
+        <strong>童心想像視角：</strong>小小的夏蚊變成了「群鶴舞空」，花臺旁的雜草化作「森林」，土塊凹陷處就是「山丘與山谷」。只要細心觀察加上想像，平凡事物就能帶來「物外之趣」。
+      </div>
+    </section>
+
+    <!-- Section 1: Course Roadmap & Lesson Structure -->
+    <section class="section-block" aria-labelledby="sec1-title">
+      <div>
+        <div class="kicker">
+          <span class="mono-code">PART 01</span>
+          <span>課程整體架構</span>
+        </div>
+        <h2 class="section-title" id="sec1-title">六堂課帶你讀懂《兒時記趣》</h2>
+        <p>剛升上國一，讀文言文不用急著背翻譯。這六堂課會像走進一幅長卷水墨畫一樣，先抓大架構、認識背景，再一段一段看畫面，最後動手練習與延伸。</p>
+      </div>
+
+      <div class="roadmap-layout">
+        <div class="lesson-steps" role="list" aria-label="六堂課學習脈絡">
+          <button type="button" class="lesson-step-btn is-current is-selected" data-lesson="1" onclick="selectLessonStep(1)">
+            <span class="lesson-num">第 1 堂</span>
+            <div>
+              <div class="lesson-title-text">課程整體架構與學習重點</div>
+              <div class="lesson-sub-text">掌握清代座標、課文架構與五大目標</div>
+            </div>
+            <span class="tag-chip is-active">本單元</span>
+          </button>
+          <button type="button" class="lesson-step-btn" data-lesson="2" onclick="selectLessonStep(2)">
+            <span class="lesson-num">第 2 堂</span>
+            <div>
+              <div class="lesson-title-text">作者沈復與第一段「總說」</div>
+              <div class="lesson-sub-text">認識《浮生六記》、「明察秋毫」與「物外之趣」</div>
+            </div>
+            <span class="tag-chip">預告</span>
+          </button>
+          <button type="button" class="lesson-step-btn" data-lesson="3" onclick="selectLessonStep(3)">
+            <span class="lesson-num">第 3 堂</span>
+            <div>
+              <div class="lesson-title-text">第二段：夏蚊成雷・鶴唳雲端</div>
+              <div class="lesson-sub-text">想像蚊帳裡的青雲白鶴，體會「怡然稱快」</div>
+            </div>
+            <span class="tag-chip">預告</span>
+          </button>
+          <button type="button" class="lesson-step-btn" data-lesson="4" onclick="selectLessonStep(4)">
+            <span class="lesson-num">第 4 堂</span>
+            <div>
+              <div class="lesson-title-text">第三段：蹲身花臺・神遊丘壑</div>
+              <div class="lesson-sub-text">把叢草、蟲蟻、土礫變成山水森林</div>
+            </div>
+            <span class="tag-chip">預告</span>
+          </button>
+          <button type="button" class="lesson-step-btn" data-lesson="5" onclick="selectLessonStep(5)">
+            <span class="lesson-num">第 5 堂</span>
+            <div>
+              <div class="lesson-title-text">第四段：龐然蝦蟆・呀然驚恐</div>
+              <div class="lesson-sub-text">感受戲劇性的情緒轉折與童真舉動</div>
+            </div>
+            <span class="tag-chip">預告</span>
+          </button>
+          <button type="button" class="lesson-step-btn" data-lesson="6" onclick="selectLessonStep(6)">
+            <span class="lesson-num">第 6 堂</span>
+            <div>
+              <div class="lesson-title-text">鑑賞統整與《阿公的紅龜店》延伸</div>
+              <div class="lesson-sub-text">修辭實戰、閱讀測驗與生活想像分享</div>
+            </div>
+            <span class="tag-chip">預告</span>
+          </button>
+        </div>
+
+        <aside class="roadmap-detail-panel" aria-live="polite">
+          <div class="washi-card" id="lesson-detail-box">
+            <div class="kicker"><span class="mono-code">STEP PREVIEW</span><span id="lesson-detail-badge">第 1 堂・學習起點</span></div>
+            <h3 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline);" id="lesson-detail-title">先看懂地圖，再走進文字</h3>
+            <p id="lesson-detail-desc">在正式翻開文言文課文前，我們先搞懂兩件事：第一，這篇文章是誰在什麼朝代寫的？第二，課本告訴我們要抓哪五個重點？只要先拿好這把鑰匙，後面讀文言文就會輕鬆很多。</p>
+          </div>
+
+          <div class="washi-card moss-spine">
+            <div class="kicker"><span class="mono-code">TEXT MAP</span><span>課文「總說—分述」雙層架構</span></div>
+            <p class="text-muted" style="font-size: 0.9375rem;">全文共四段，就像先畫外框再填色：</p>
+            <div class="structure-diagram">
+              <div class="structure-part">
+                <div class="structure-part-head">第一部分｜總說（第一段）</div>
+                <div style="font-size: 0.9375rem;">總述小時候眼力好、喜歡細心觀察微小事物，因此時常獲得「物外之趣」。</div>
+              </div>
+              <div class="structure-part">
+                <div class="structure-part-head">第二部分｜分述（第二至四段）</div>
+                <div style="font-size: 0.9375rem;">舉出三件童年趣事：蚊群化白鶴、草叢成山林、二蟲相鬥遇癩蝦蟆。</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Qing Dynasty Historical Background -->
+    <section class="section-block" aria-labelledby="sec2-title">
+      <div>
+        <div class="kicker">
+          <span class="mono-code">PART 02</span>
+          <span>朝代背景提示</span>
+        </div>
+        <h2 class="section-title" id="sec2-title">把時間撥回「清代」：沈復生活在什麼時代？</h2>
+        <p>課本開頭有一條從春秋到民國的中國朝代時間軸。點點看下方各朝代按鈕，找到《兒時記趣》作者沈復所屬的時代座標。</p>
+      </div>
+
+      <div class="timeline-scroll" role="group" aria-label="中國朝代時間軸互動按鈕">
+        <button type="button" class="dynasty-btn" data-era="chunqiu" onclick="selectDynasty('chunqiu')">
+          <span class="dynasty-year">前 770 年</span>
+          <span class="dynasty-name">春秋・戰國</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="qinhan" onclick="selectDynasty('qinhan')">
+          <span class="dynasty-year">前 221 年</span>
+          <span class="dynasty-name">秦・漢</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="weijin" onclick="selectDynasty('weijin')">
+          <span class="dynasty-year">220 年</span>
+          <span class="dynasty-name">魏晉南北朝</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="suitang" onclick="selectDynasty('suitang')">
+          <span class="dynasty-year">581–907</span>
+          <span class="dynasty-name">隋・唐</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="songyuan" onclick="selectDynasty('songyuan')">
+          <span class="dynasty-year">960–1368</span>
+          <span class="dynasty-name">宋・元</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="ming" onclick="selectDynasty('ming')">
+          <span class="dynasty-year">1368 年</span>
+          <span class="dynasty-name">明代</span>
+        </button>
+        <button type="button" class="dynasty-btn is-target is-selected" data-era="qing" onclick="selectDynasty('qing')">
+          <span class="dynasty-year">1644–1912</span>
+          <span class="dynasty-name">清代（本課）</span>
+        </button>
+        <button type="button" class="dynasty-btn" data-era="roc" onclick="selectDynasty('roc')">
+          <span class="dynasty-year">1912 年</span>
+          <span class="dynasty-name">民國</span>
+        </button>
+      </div>
+
+      <div class="washi-card cinnabar-spine" id="dynasty-detail-card" aria-live="polite">
+        <div class="kicker"><span class="mono-code" id="dynasty-code">1644–1912</span><span id="dynasty-sub">清代・康乾盛世之後的江南文人生活</span></div>
+        <h3 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline);" id="dynasty-heading">清代蘇州文人——沈復（西元 1763 年生）</h3>
+        <p id="dynasty-body">沈復生於清高宗乾隆二十八年（西元 1763 年），是清代蘇州（今江蘇省蘇州市）人。蘇州園林眾多、書畫風氣興盛，影響了他對生活細節與自然美感的敏銳度。他在四十六歲隨使節團出使琉球（古稱中山國）的公餘之暇，寫下了這部文字樸實、情感真摯的自傳體散文《浮生六記》。</p>
+
+        <div class="author-profile-grid" id="author-facts-grid">
+          <div class="fact-cell">
+            <div class="fact-label">字號與籍貫</div>
+            <div>字三白，號梅逸，清代蘇州人</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-label">性格與專長</div>
+            <div>性格直爽，愛遊覽園林，擅長繪畫與詩文</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-label">代表作品</div>
+            <div>《浮生六記》（《兒時記趣》節選自此書）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Five Core Learning Focuses -->
+    <section class="section-block" aria-labelledby="sec3-title">
+      <div>
+        <div class="kicker">
+          <span class="mono-code">PART 03</span>
+          <span>課本五大學習重點</span>
+        </div>
+        <h2 class="section-title" id="sec3-title">寫作、閱讀、素養、口說、聆聽：五把鑰匙逐一開箱</h2>
+        <p>課本第 110 頁列出了本課的五大「學習重點」。請依序點選下方五個項目，透過每個小實驗了解自己接下來要學會什麼能力。</p>
+      </div>
+
+      <div class="pillars-nav" role="tablist" aria-label="五大學習重點選擇">
+        <button type="button" role="tab" aria-selected="true" class="pillar-btn is-active" data-pillar="writing" onclick="selectPillar('writing')">
+          <span class="pillar-cat">寫作</span>
+          <span class="pillar-hint">運用「誇飾」技巧</span>
+          <span class="pillar-check-mark" id="mark-writing">已開啟</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="pillar-btn" data-pillar="reading" onclick="selectPillar('reading')">
+          <span class="pillar-cat">閱讀</span>
+          <span class="pillar-hint">掌握關鍵字「趣」</span>
+          <span class="pillar-check-mark" id="mark-reading">待探索</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="pillar-btn" data-pillar="literacy" onclick="selectPillar('literacy')">
+          <span class="pillar-cat">素養</span>
+          <span class="pillar-hint">領略生活閒情逸趣</span>
+          <span class="pillar-check-mark" id="mark-literacy">待探索</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="pillar-btn" data-pillar="speaking" onclick="selectPillar('speaking')">
+          <span class="pillar-cat">口說</span>
+          <span class="pillar-hint">分享個人兒時趣事</span>
+          <span class="pillar-check-mark" id="mark-speaking">待探索</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="pillar-btn" data-pillar="listening" onclick="selectPillar('listening')">
+          <span class="pillar-cat">聆聽</span>
+          <span class="pillar-hint">聽出怡然與呀然語氣</span>
+          <span class="pillar-check-mark" id="mark-listening">待探索</span>
+        </button>
+      </div>
+
+      <!-- Pillar Interactive Lab Panel -->
+      <div class="pillar-lab" aria-live="polite">
+        <div id="pillar-lab-container"></div>
+        <div class="hint-box" id="imagination-preview-text" hidden></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Step-by-Step Guided Q&A -->
+    <section class="section-block" aria-labelledby="sec4-title">
+      <div>
+        <div class="kicker">
+          <span class="mono-code">PART 04</span>
+          <span>按部就班・課前小檢核</span>
+        </div>
+        <h2 class="section-title" id="sec4-title">四道過關問答：確認你準備好讀課文了！</h2>
+        <p>這四題對應剛才學到的「課程架構」、「清代背景」、「寫作與閱讀」以及「語氣聆聽」。答錯沒關係，點一下提示再試試看！</p>
+      </div>
+
+      <div class="quiz-progress-strip" role="group" aria-label="題目切換">
+        <button type="button" class="quiz-step-pill is-current" id="pill-q0" onclick="goToQuizStep(0)">
+          <span>第 1 關・架構</span>
+          <span class="mono-code" id="pill-status-0">待答</span>
+        </button>
+        <button type="button" class="quiz-step-pill" id="pill-q1" onclick="goToQuizStep(1)">
+          <span>第 2 關・朝代</span>
+          <span class="mono-code" id="pill-status-1">待答</span>
+        </button>
+        <button type="button" class="quiz-step-pill" id="pill-q2" onclick="goToQuizStep(2)">
+          <span>第 3 關・寫作</span>
+          <span class="mono-code" id="pill-status-2">待答</span>
+        </button>
+        <button type="button" class="quiz-step-pill" id="pill-q3" onclick="goToQuizStep(3)">
+          <span>第 4 關・語氣</span>
+          <span class="mono-code" id="pill-status-3">待答</span>
+        </button>
+      </div>
+
+      <div class="quiz-card" id="quiz-stage" aria-live="polite">
+        <!-- Populated by renderQuizStep() -->
+      </div>
+
+      <div class="completion-banner" id="completion-banner" hidden>
+        <div>
+          <div class="kicker"><span class="mono-code">UNIT 01 COMPLETE</span><span>過關印記</span></div>
+          <h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">恭喜完成第一單元課前領航！</h3>
+          <p style="margin: 0;">你已經掌握《兒時記趣》的清代背景、總說分述架構與五大「學習重點」，可以自信迎接第二堂課的文言文精讀了。</p>
+        </div>
+        <div class="seal-stamp" style="writing-mode: horizontal-tb; padding: var(--space-xs) var(--space-md);">準備就緒</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>資料來源：國中國文七年級上學期第七課《兒時記趣》（沈復）課本導讀、作者介紹與學習重點。</span>
+      <span class="mono-code">SERIES 01 / 06</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- State Schema ---
+    const DEFAULT_STATE = {
+      sceneMode: 'imagination',
+      selectedLesson: 1,
+      selectedDynasty: 'qing',
+      activePillar: 'writing',
+      exploredPillars: ['writing'],
+      hyperboleRevealed: false,
+      imaginationInput: '',
+      imaginationPreset: '水窪裡的雲影',
+      toneActive: 'yiran',
+      quizStep: 0,
+      quizAnswers: [null, null, null, null],
+      quizHintsOpen: [false, false, false, false]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let audioCtx = null;
+
+    // --- Grounded Data (Backtick literals only) ---
+    const LESSON_ROADMAP = {
+      1: {
+        badge: `第 1 堂・本單元`,
+        title: `先看懂地圖，再走進文字`,
+        desc: `在正式翻開文言文課文前，我們先搞懂兩件事：第一，這篇文章是誰在什麼朝代寫的？第二，課本告訴我們要抓哪五個重點？先拿好這把鑰匙，後面讀文言文就會輕鬆很多。`
+      },
+      2: {
+        badge: `第 2 堂・預告`,
+        title: `認識沈復與第一段「總說」`,
+        desc: `走進清代蘇州文人沈復與妻子陳芸恬淡自得的生活，讀懂課文第一段「余憶童稚時，能張目對日，明察秋毫」，揭開「物外之趣」的由來。`
+      },
+      3: {
+        badge: `第 3 堂・預告`,
+        title: `第二段：夏蚊變身白鶴`,
+        desc: `看作者如何把夏夜嗡嗡叫的蚊子「私擬作群鶴舞空」，還留蚊於素帳中慢慢噴煙，創造「鶴唳雲端」的奇景而「怡然稱快」。`
+      },
+      4: {
+        badge: `第 4 堂・預告`,
+        title: `第三段：草叢裡的迷你山林`,
+        desc: `跟著作者蹲下身子與花臺齊平，把叢草當成森林、蟲蟻當成野獸、土礫凸凹處當作丘壑，「神遊其中，怡然自得」。`
+      },
+      5: {
+        badge: `第 5 堂・預告`,
+        title: `第四段：龐然大物打破美夢`,
+        desc: `正專心看兩隻小蟲在草間相鬥時，一隻癩蝦蟆「拔山倒樹而來」一口吞掉二蟲！作者從「呀然驚恐」到定神「驅之別院」，展現十足童心。`
+      },
+      6: {
+        badge: `第 6 堂・預告`,
+        title: `鑑賞實戰與《阿公的紅龜店》延伸`,
+        desc: `統整全文「總說—分述」結構與誇飾、譬喻修辭，再搭配現代散文《阿公的紅龜店》（蒸籠水氣裡的飛行想像），完成應用練習！`
+      }
+    };
+
+    const DYNASTY_INFO = {
+      chunqiu: {
+        code: `前 770–前 221`,
+        sub: `先秦時期・諸子百家爭鳴`,
+        heading: `春秋戰國時期（還早於沈復兩千多年喔）`,
+        body: `這是孔子、孟子、莊子等思想家活躍的時代。課本時間軸從春秋（前 770 年）出發，幫我們一路定位到清代。再往右邊找找看「清代」！`,
+        showProfile: false
+      },
+      qinhan: {
+        code: `前 221–220`,
+        sub: `大一統帝國時期`,
+        heading: `秦代與漢代`,
+        body: `秦始皇在西元前 221 年統一六國，接著是強盛的漢代（前 202 年建立）。《浮生六記》還沒誕生在這個時候，繼續往後看！`,
+        showProfile: false
+      },
+      weijin: {
+        code: `220–581`,
+        sub: `魏晉南北朝`,
+        heading: `魏晉南北朝時期`,
+        body: `這是一個政局動盪卻充滿文學與藝術才情的時代（如陶淵明）。沈復則是更晚近的清代作家，請再往右點選。`,
+        showProfile: false
+      },
+      suitang: {
+        code: `581–907`,
+        sub: `詩歌黃金時代`,
+        heading: `隋代與唐代`,
+        body: `唐詩盛世（如李白、杜甫）就在西元 618 年建立的唐代。沈復也喜歡創作詩文，但他是清代人，距離唐代還隔了一千年左右喔！`,
+        showProfile: false
+      },
+      songyuan: {
+        code: `960–1368`,
+        sub: `宋代與元代`,
+        heading: `宋代與元代`,
+        body: `課本補充提到宋代李清照〈金石錄後序〉也是少見記敘家庭生活的古典文學；而沈復的《浮生六記》則是繼李清照與明代歸有光之後的珍貴作品。`,
+        showProfile: false
+      },
+      ming: {
+        code: `1368–1644`,
+        sub: `明代`,
+        heading: `明代（緊鄰清代之前）`,
+        body: `距離沈復只差一步了！明代（1368 年起）之後，西元 1644 年進入清代，沈復就出生在清代乾隆年間。`,
+        showProfile: false
+      },
+      qing: {
+        code: `1644–1912`,
+        sub: `清代・康乾盛世之後的江南文人生活`,
+        heading: `清代蘇州文人——沈復（西元 1763 年生）`,
+        body: `你找對了！沈復生於清高宗乾隆二十八年（西元 1763 年），是清代蘇州（今江蘇省蘇州市）人。蘇州園林眾多、書畫風氣興盛，養成了他對自然與細節的敏銳度。他在四十六歲隨使節團出使琉球（古稱中山國）的公餘之暇，寫下了文字樸實、情感真摯的自傳體散文《浮生六記》。`,
+        showProfile: true
+      },
+      roc: {
+        code: `1912 年起`,
+        sub: `民國時期`,
+        heading: `民國時期（現代白話文興起）`,
+        body: `西元 1912 年清朝結束進入民國，也就是我們現在延續的現代時期。延伸選文〈奇妙的飛行〉（鄭宗弦《阿公的紅龜店》）就是現代作家寫的有趣散文，和清代沈復正好古今對照！`,
+        showProfile: false
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 0,
+        tag: `第 1 關・課程與課文架構`,
+        question: `根據課本的「閱讀重點」與結構分析，《兒時記趣》這篇文章主要用哪一個字來貫串全文的樂趣？`,
+        hint: `提示：看看題目《兒時記趣》的四個字，以及「物外之趣」的核心字詞！`,
+        options: [
+          { key: `A`, text: `「兒」——強調小時候的年紀` },
+          { key: `B`, text: `「趣」——從細心觀察與想像獲得的「物外之趣」` },
+          { key: `C`, text: `「記」——嚴肅記錄清代歷史大事` },
+          { key: `D`, text: `「時」——說明夏天與秋天的季節變化` }
+        ],
+        correctIndex: 1,
+        explanation: `答對了！課本的閱讀重點就是「掌握題目關鍵字『趣』與內容的對應」。第一段先總說如何獲得「物外之趣」，二到四段分別寫出三件有趣的童年經歷。`
+      },
+      {
+        id: 1,
+        tag: `第 2 關・朝代背景`,
+        question: `作者沈復出生於乾隆二十八年（西元 1763 年），他是哪一個朝代的蘇州人？代表作為何？`,
+        hint: `提示：時間軸上 1644 年至 1912 年之間的朝代，他寫的是六個主題的自傳體散文。`,
+        options: [
+          { key: `A`, text: `唐代／《唐詩三百首》` },
+          { key: `B`, text: `宋代／《金石錄後序》` },
+          { key: `C`, text: `清代／《浮生六記》` },
+          { key: `D`, text: `明代／《項脊軒志》` }
+        ],
+        correctIndex: 2,
+        explanation: `完全正確！沈復（字三白，號梅逸）是清代蘇州人，《兒時記趣》節選自他的自傳體散文《浮生六記》。`
+      },
+      {
+        id: 2,
+        tag: `第 3 關・寫作技巧`,
+        question: `課本「寫作重點」提醒我們留意誇張鋪飾的寫法。下列哪一個例子最能代表沈復運用的「誇飾」技巧？`,
+        hint: `提示：「夏蚊成雷」把蚊子嗡嗡聲說得像打雷一樣，「拔山倒樹」形容小蝦蟆像巨人一樣！`,
+        options: [
+          { key: `A`, text: `見藐小微物，必細察其紋理（平實描述）` },
+          { key: `B`, text: `夏蚊成雷／忽有龐然大物，拔山倒樹而來` },
+          { key: `C`, text: `余憶童稚時（開頭交代回憶）` },
+          { key: `D`, text: `驅之別院（把蝦蟆趕到別的院子）` }
+        ],
+        correctIndex: 1,
+        explanation: `抓到重點了！把蚊群嗡嗡聲比作雷鳴（「夏蚊成雷」），以及把小小癩蝦蟆寫得像「拔山倒樹」而來的巨獸，都是刻意放大的「誇飾」修辭，讓童年視角既生動又好笑！`
+      },
+      {
+        id: 3,
+        tag: `第 4 關・聆聽語氣`,
+        question: `課本的「聆聽重點」要我們分辨「怡然」和「呀然」的不同語氣。朗讀「不覺呀然驚恐」時，應該表現出什麼樣的聲音與情緒？`,
+        hint: `提示：「怡然」是愉快滿足；「呀」在這裡讀音同「蝦」，想想小蟲被突然吃掉時的感覺。`,
+        options: [
+          { key: `A`, text: `慢慢地、微笑著，感覺安適滿足` },
+          { key: `B`, text: `忽然吃驚、倒抽一口氣的驚訝語氣` },
+          { key: `C`, text: `像背書一樣平平淡淡沒有高低` },
+          { key: `D`, text: `大聲歡呼拍手叫好` }
+        ],
+        correctIndex: 1,
+        explanation: `太棒了！「呀然」（呀，音蝦）是吃驚的樣子，朗讀時語氣要短促而驚訝；相反地，「怡然稱快」、「怡然自得」的「怡然」則要讀出愉快舒暢的感覺！`
+      }
+    ];
+
+    // --- Persistence helpers ---
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent fallback in preview
+        }
+      }
+    }
+
+    function updateStatusSummary() {
+      const pillarEl = document.getElementById('status-pillars');
+      const quizEl = document.getElementById('status-quiz');
+      const badgeEl = document.getElementById('status-badge');
+
+      const exploredCount = Array.isArray(appState.exploredPillars) ? appState.exploredPillars.length : 1;
+      const correctCount = Array.isArray(appState.quizAnswers)
+        ? appState.quizAnswers.filter((ans, idx) => ans === QUIZ_QUESTIONS[idx].correctIndex).length
+        : 0;
+
+      if (pillarEl) pillarEl.textContent = `已探索 ${exploredCount} / 5 項`;
+      if (quizEl) quizEl.textContent = `已完成 ${correctCount} / 4 題`;
+
+      if (badgeEl) {
+        if (correctCount === 4 && exploredCount === 5) {
+          badgeEl.textContent = `全數達標・準備就緒`;
+          badgeEl.style.color = 'var(--positive)';
+        } else if (correctCount === 4) {
+          badgeEl.textContent = `問答過關（可多看重點）`;
+          badgeEl.style.color = 'var(--secondary)';
+        } else if (correctCount > 0 || exploredCount > 1) {
+          badgeEl.textContent = `穩步學習中`;
+          badgeEl.style.color = 'var(--on-surface)';
+        } else {
+          badgeEl.textContent = `探索起步中`;
+          badgeEl.style.color = 'var(--on-surface)';
+        }
+      }
+
+      const completionBanner = document.getElementById('completion-banner');
+      if (completionBanner) {
+        completionBanner.hidden = correctCount < 4;
+      }
+    }
+
+    // --- Hero Scene Mode ---
+    function setInkSceneMode(mode) {
+      appState.sceneMode = mode;
+      const layerImag = document.getElementById('svg-layer-imagination');
+      const layerReal = document.getElementById('svg-layer-real');
+      const btnImag = document.getElementById('btn-mode-imagination');
+      const btnReal = document.getElementById('btn-mode-real');
+      const caption = document.getElementById('hero-scene-caption');
+
+      if (mode === 'imagination') {
+        if (layerImag) layerImag.classList.remove('is-hidden');
+        if (layerReal) layerReal.classList.add('is-hidden');
+        if (btnImag) {
+          btnImag.className = 'btn btn-primary';
+          btnImag.setAttribute('aria-pressed', 'true');
+        }
+        if (btnReal) {
+          btnReal.className = 'btn btn-secondary';
+          btnReal.setAttribute('aria-pressed', 'false');
+        }
+        if (caption) {
+          caption.innerHTML = `<strong>童心想像視角：</strong>小小的夏蚊變成了「群鶴舞空」，花臺旁的雜草化作「森林」，土塊凹陷處就是「山丘與山谷」。只要細心觀察加上想像，平凡事物就能帶來「物外之趣」。`;
+        }
+      } else {
+        if (layerImag) layerImag.classList.add('is-hidden');
+        if (layerReal) layerReal.classList.remove('is-hidden');
+        if (btnReal) {
+          btnReal.className = 'btn btn-primary';
+          btnReal.setAttribute('aria-pressed', 'true');
+        }
+        if (btnImag) {
+          btnImag.className = 'btn btn-secondary';
+          btnImag.setAttribute('aria-pressed', 'false');
+        }
+        if (caption) {
+          caption.innerHTML = `<strong>凡眼所見（現實景象）：</strong>其實只是夏季白色蚊帳裡幾隻嗡嗡飛的蚊子，加上牆角花臺旁幾叢雜草與凹凸泥土。換個角度看，平凡就能變得不平凡！`;
+        }
+      }
+      saveState();
+    }
+
+    // --- Section 1: Roadmap Step Selector ---
+    function selectLessonStep(num) {
+      appState.selectedLesson = num;
+      const buttons = document.querySelectorAll('.lesson-step-btn');
+      buttons.forEach((btn) => {
+        const isSel = Number(btn.dataset.lesson) === num;
+        btn.classList.toggle('is-selected', isSel);
+      });
+
+      const info = LESSON_ROADMAP[num] || LESSON_ROADMAP[1];
+      const badgeEl = document.getElementById('lesson-detail-badge');
+      const titleEl = document.getElementById('lesson-detail-title');
+      const descEl = document.getElementById('lesson-detail-desc');
+
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      saveState();
+    }
+
+    // --- Section 2: Dynasty Timeline Selector ---
+    function selectDynasty(eraKey) {
+      appState.selectedDynasty = eraKey;
+      const btns = document.querySelectorAll('.dynasty-btn');
+      btns.forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.era === eraKey);
+      });
+
+      const info = DYNASTY_INFO[eraKey] || DYNASTY_INFO.qing;
+      const codeEl = document.getElementById('dynasty-code');
+      const subEl = document.getElementById('dynasty-sub');
+      const headEl = document.getElementById('dynasty-heading');
+      const bodyEl = document.getElementById('dynasty-body');
+      const gridEl = document.getElementById('author-facts-grid');
+
+      if (codeEl) codeEl.textContent = info.code;
+      if (subEl) subEl.textContent = info.sub;
+      if (headEl) headEl.textContent = info.heading;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (gridEl) gridEl.hidden = !info.showProfile;
+
+      saveState();
+    }
+
+    // --- Section 3: 5 Core Learning Pillars ---
+    function selectPillar(pillarKey) {
+      appState.activePillar = pillarKey;
+      if (!Array.isArray(appState.exploredPillars)) {
+        appState.exploredPillars = [];
+      }
+      if (!appState.exploredPillars.includes(pillarKey)) {
+        appState.exploredPillars.push(pillarKey);
+      }
+
+      const btns = document.querySelectorAll('.pillar-btn');
+      btns.forEach((btn) => {
+        const key = btn.dataset.pillar;
+        const isAct = key === pillarKey;
+        btn.classList.toggle('is-active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        const markEl = document.getElementById(`mark-${key}`);
+        if (markEl) {
+          markEl.textContent = appState.exploredPillars.includes(key) ? `已探索` : `待探索`;
+        }
+      });
+
+      renderPillarLab();
+      updateStatusSummary();
+      saveState();
+    }
+
+    function toggleHyperbole() {
+      appState.hyperboleRevealed = !appState.hyperboleRevealed;
+      renderPillarLab();
+      saveState();
+    }
+
+    function setImaginationPreset(preset) {
+      appState.imaginationPreset = preset;
+      renderPillarLab();
+      saveState();
+    }
+
+    function handleImaginationInput(val) {
+      appState.imaginationInput = val;
+      const preview = document.getElementById('imagination-preview-text');
+      if (preview) {
+        preview.textContent = val.trim()
+          ? `你的物外之趣：「看見 ${appState.imaginationPreset}，我把它想像成 ${val.trim()}！」`
+          : `試著在上方輸入你的想像畫面，送出給自己一個童心鼓勵。`;
+      }
+      saveState();
+    }
+
+    function playToneCue(type) {
+      appState.toneActive = type;
+      renderPillarLab();
+      saveState();
+
+      // Gentle Web Audio API synthesis for auditory contrast (no external audio URLs)
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === 'yiran') {
+          // Calm, flowing pentatonic chime (怡然)
+          const freqs = [392.0, 440.0, 523.25];
+          freqs.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.22 + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.22);
+            osc.stop(now + idx * 0.22 + 0.6);
+          });
+        } else {
+          // Sudden startled accent (呀然)
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {
+        // Ignore audio blocks quietly
+      }
+    }
+
+    function renderPillarLab() {
+      const container = document.getElementById('pillar-lab-container');
+      const previewEl = document.getElementById('imagination-preview-text');
+      if (!container) return;
+      if (previewEl) {
+        previewEl.hidden = appState.activePillar !== 'literacy';
+      }
+
+      const key = appState.activePillar;
+      if (key === 'writing') {
+        const revealed = !!appState.hyperboleRevealed;
+        container.innerHTML = `
+          <div class="kicker"><span class="mono-code">FOCUS 01・寫作</span><span>學習運用「誇飾」的寫作技巧</span></div>
+          <h3 style="margin: 0; font-family: var(--font-headline);">什麼是「誇飾」？為什麼童年世界特別需要它？</h3>
+          <p>課本「修辭小看板」說：<strong>故意用誇張鋪飾的手法來描述，稱為「誇飾」</strong>。小時候看東西比例跟大人不一樣，把聲音和畫面刻意放大，文章就會立刻有立體感！</p>
+          <div class="compare-grid">
+            <div class="compare-box">
+              <div class="fact-label">平鋪直敘的寫法</div>
+              <p style="margin: 0;">1. 夏天的蚊子很多，聲音很大。<br>2. 草叢裡突然跳出一隻大蛤蟆。</p>
+            </div>
+            <div class="compare-box is-highlight">
+              <div class="fact-label" style="color: var(--tertiary);">沈復的誇飾魔法</div>
+              <p style="margin: 0;">1. <strong>夏蚊成雷</strong>（把蚊子嗡嗡聲放大成打雷）<br>2. <strong>忽有龐然大物，拔山倒樹而來</strong>（把小蝦蟆寫得像巨獸）</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleHyperbole()">${revealed ? `收起小口訣` : `點我看：國一寫作誇飾小口訣`}</button>
+          </div>
+          ${revealed ? `<div class="hint-box"><strong>小口訣：</strong>寫作時遇到「很大、很響、很快、很多」，別只寫「很」，試著找一個更巨大或更驚人的畫面來取代（例如：聲音像雷鳴、走過來像山倒了一樣）！</div>` : ``}
+        `;
+      } else if (key === 'reading') {
+        container.innerHTML = `
+          <div class="kicker"><span class="mono-code">FOCUS 02・閱讀</span><span>掌握題目關鍵字「趣」與內容的對應</span></div>
+          <h3 style="margin: 0; font-family: var(--font-headline);">讀課文時，如何緊緊抓住一個「趣」字？</h3>
+          <p>標題《兒時記趣》的靈魂就是<strong>「趣」</strong>——特別是第一段提到的<strong>「物外之趣」</strong>（事物本身以外的樂趣）。後面三段每一件回憶，都在回答「趣從哪裡來？」：</p>
+          <div class="compare-grid">
+            <div class="compare-box is-moss">
+              <div class="fact-label">第一趣・蚊與鶴（第二段）</div>
+              <p style="margin: 0;">夏蚊嗡嗡＋蚊帳噴煙 → 想像成<strong>「鶴唳雲端」</strong> → 心裡<strong>怡然稱快</strong>。</p>
+            </div>
+            <div class="compare-box is-moss">
+              <div class="fact-label">第二趣・草與林（第三段）</div>
+              <p style="margin: 0;">叢草、蟲蟻、土礫 → 想像成<strong>「樹林、野獸、丘壑」</strong> → <strong>神遊其中，怡然自得</strong>。</p>
+            </div>
+            <div class="compare-box is-highlight">
+              <div class="fact-label" style="color: var(--tertiary);">第三趣・蟲與蝦蟆（第四段）</div>
+              <p style="margin: 0;">看二蟲打架正入迷 → 蝦蟆吞蟲讓人<strong>「呀然驚恐」</strong> → 童真懲罰<strong>驅之別院</strong>。</p>
+            </div>
+          </div>
+        `;
+      } else if (key === 'literacy') {
+        const presets = [`水窪裡的雲影`, `牆角排隊的螞蟻`, `陽光下的灰塵`, `電鍋冒出的白煙`];
+        const presetButtons = presets.map((item) => {
+          const isAct = appState.imaginationPreset === item;
+          return `<button type="button" class="btn ${isAct ? 'btn-primary' : 'btn-secondary'}" onclick="setImaginationPreset('${item}')">${item}</button>`;
+        }).join('');
+        const safeVal = (appState.imaginationInput || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+        container.innerHTML = `
+          <div class="kicker"><span class="mono-code">FOCUS 03・素養</span><span>領略生活中的閒情逸趣</span></div>
+          <h3 style="margin: 0; font-family: var(--font-headline);">童心觀察鏡：你的生活裡有哪些隱藏奇景？</h3>
+          <p>沈復不需要昂貴的玩具，一頂蚊帳、一塊土牆就能玩上一整天。這告訴我們：<strong>只要保有一顆細心觀察、樂於想像的童心，快樂就在日常生活裡。</strong></p>
+          <div>
+            <div class="fact-label" style="margin-bottom: var(--space-xs);">先選一個你常看見的小物：</div>
+            <div class="btn-row">${presetButtons}</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="imagination-note-input">把「${appState.imaginationPreset}」想像成什麼奇妙景象？（自由寫一句話試試看）</label>
+            <div class="input-row">
+              <input id="imagination-note-input" type="text" class="text-input" value="${safeVal}" placeholder="例如：把水窪當成通往天空的任意門" oninput="handleImaginationInput(this.value)">
+            </div>
+          </div>
+        `;
+        if (previewEl) {
+          previewEl.hidden = false;
+          previewEl.textContent = appState.imaginationInput.trim()
+            ? `你的物外之趣：「看見 ${appState.imaginationPreset}，我把它想像成 ${appState.imaginationInput.trim()}！」`
+            : `試著在上方輸入你的想像畫面，送出給自己一個童心鼓勵。`;
+        }
+      } else if (key === 'speaking') {
+        container.innerHTML = `
+          <div class="kicker"><span class="mono-code">FOCUS 04・口說</span><span>分享個人兒時趣事</span></div>
+          <h3 style="margin: 0; font-family: var(--font-headline);">三十秒口說小公式：講出你的童年冒險</h3>
+          <p>在課堂口說活動裡，如果要跟同學分享一件自己小時候做過的「傻事」或「想像遊戲」，可以照著這三個步驟講，保證生動不冷場：</p>
+          <div class="compare-grid">
+            <div class="compare-box is-moss">
+              <div class="fact-label">第一步：當時看到什麼？</div>
+              <p style="margin: 0;">交代時間、地點和眼前普通的小東西（例如：「小時候下雨天，我看著地板磁磚的格子…」）。</p>
+            </div>
+            <div class="compare-box is-moss">
+              <div class="fact-label">第二步：我把它想像成什麼？</div>
+              <p style="margin: 0;">用誇飾或譬喻說出腦中的幻想（例如：「我把黑色磁磚當作深不見底的岩漿，只能踩白色格子！」）。</p>
+            </div>
+            <div class="compare-box is-highlight">
+              <div class="fact-label" style="color: var(--tertiary);">第三步：結果與心情如何？</div>
+              <p style="margin: 0;">說出當時的興奮、緊張或被大人發現的趣事，像沈復「神遊其中」一樣有畫面！</p>
+            </div>
+          </div>
+        `;
+      } else if (key === 'listening') {
+        const isYiran = appState.toneActive === 'yiran';
+        container.innerHTML = `
+          <div class="kicker"><span class="mono-code">FOCUS 05・聆聽</span><span>聽出「怡然」與「呀然」的不同語氣</span></div>
+          <h3 style="margin: 0; font-family: var(--font-headline);">語氣對比小劇場：微笑滿足 vs. 突然嚇一跳</h3>
+          <p>課本特別提醒要聽出這兩個詞語的語氣差別。點按下方按鈕聽聽看節奏提示，並試著念出這兩句課文！</p>
+          <div class="btn-row">
+            <button type="button" class="btn ${isYiran ? 'btn-primary' : 'btn-secondary'}" onclick="playToneCue('yiran')"><i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i><span>聆聽示範：怡然（愉快滿足）</span></button>
+            <button type="button" class="btn ${!isYiran ? 'btn-primary' : 'btn-secondary'}" onclick="playToneCue('yaran')"><i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i><span>聆聽示範：呀然（吃驚驚恐）</span></button>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-box ${isYiran ? 'is-moss' : ''}">
+              <div class="fact-label">「怡然」（音 ㄧˊ ㄖㄢˊ）</div>
+              <p style="margin: 0 0 var(--space-xs);"><strong>例句：</strong>「為之怡然稱快」、「神遊其中，怡然自得」</p>
+              <p class="text-muted" style="margin: 0; font-size: 0.9375rem;"><strong>語氣特徵：</strong>節奏舒緩、尾音上揚微笑，表現安適自得、開懷叫好的心情。</p>
+            </div>
+            <div class="compare-box ${!isYiran ? 'is-highlight' : ''}">
+              <div class="fact-label" style="color: var(--tertiary);">「呀然」（呀，音 ㄒㄧㄚ 蝦）</div>
+              <p style="margin: 0 0 var(--space-xs);"><strong>例句：</strong>「方出神，不覺呀然驚恐」</p>
+              <p class="text-muted" style="margin: 0; font-size: 0.9375rem;"><strong>語氣特徵：</strong>節奏突然加快、聲音短促帶點驚呼，像看到龐然大物時嚇了一跳！</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // --- Section 4: Guided Step-by-Step Quiz ---
+    function goToQuizStep(stepIdx) {
+      appState.quizStep = stepIdx;
+      renderQuizStep();
+      saveState();
+    }
+
+    function toggleQuizHint(stepIdx) {
+      if (!Array.isArray(appState.quizHintsOpen)) {
+        appState.quizHintsOpen = [false, false, false, false];
+      }
+      appState.quizHintsOpen[stepIdx] = !appState.quizHintsOpen[stepIdx];
+      renderQuizStep();
+      saveState();
+    }
+
+    function answerQuizOption(stepIdx, optIdx) {
+      if (!Array.isArray(appState.quizAnswers)) {
+        appState.quizAnswers = [null, null, null, null];
+      }
+      appState.quizAnswers[stepIdx] = optIdx;
+      renderQuizStep();
+      updateStatusSummary();
+      saveState();
+    }
+
+    function renderQuizStep() {
+      const idx = appState.quizStep || 0;
+      const q = QUIZ_QUESTIONS[idx];
+      const chosen = Array.isArray(appState.quizAnswers) ? appState.quizAnswers[idx] : null;
+      const hintOpen = Array.isArray(appState.quizHintsOpen) ? appState.quizHintsOpen[idx] : false;
+
+      // Update pill buttons
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        const pill = document.getElementById(`pill-q${i}`);
+        const statusEl = document.getElementById(`pill-status-${i}`);
+        const ans = appState.quizAnswers[i];
+        const isCorrect = ans === item.correctIndex;
+        if (pill) {
+          pill.classList.toggle('is-current', i === idx);
+          pill.classList.toggle('is-done', isCorrect);
+        }
+        if (statusEl) {
+          if (isCorrect) {
+            statusEl.textContent = `過關`;
+            statusEl.style.color = 'var(--positive)';
+          } else if (ans !== null) {
+            statusEl.textContent = `再試`;
+            statusEl.style.color = 'var(--error)';
+          } else {
+            statusEl.textContent = `待答`;
+            statusEl.style.color = 'var(--on-surface-variant)';
+          }
+        }
+      });
+
+      const stage = document.getElementById('quiz-stage');
+      if (!stage || !q) return;
+
+      const optionsHtml = q.options.map((opt, oIdx) => {
+        let stateClass = '';
+        if (chosen !== null) {
+          if (oIdx === q.correctIndex && chosen === oIdx) {
+            stateClass = 'is-correct';
+          } else if (chosen === oIdx && oIdx !== q.correctIndex) {
+            stateClass = 'is-wrong';
+          }
+        }
+        return `
+          <button type="button" class="quiz-option-btn ${stateClass}" onclick="answerQuizOption(${idx}, ${oIdx})">
+            <span class="opt-letter">${opt.key}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (chosen !== null) {
+        if (chosen === q.correctIndex) {
+          feedbackHtml = `<div class="feedback-box is-correct"><strong>答對了！</strong>${q.explanation}</div>`;
+        } else {
+          feedbackHtml = `<div class="feedback-box is-wrong"><strong>差一點點！</strong>這個選項不是最符合本課重點的答案，可以點開「小提示」再選一次喔。</div>`;
+        }
+      }
+
+      const prevDisabled = idx === 0 ? 'disabled' : '';
+      const nextDisabled = idx === QUIZ_QUESTIONS.length - 1 ? 'disabled' : '';
+
+      stage.innerHTML = `
+        <div class="kicker"><span class="mono-code">Q${idx + 1} / 04</span><span>${q.tag}</span></div>
+        <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">${q.question}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        ${hintOpen ? `<div class="hint-box">${q.hint}</div>` : ``}
+        <div class="btn-row" style="justify-content: space-between;">
+          <button type="button" class="btn btn-ghost" onclick="toggleQuizHint(${idx})"><i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i><span>${hintOpen ? `隱藏小提示` : `需要小提示嗎？`}</span></button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="goToQuizStep(${idx - 1})"><i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i><span>上一題</span></button>
+            <button type="button" class="btn btn-primary" ${nextDisabled} onclick="goToQuizStep(${idx + 1})"><span>下一題</span><i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      `;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // --- Two-step inline reset (No confirm()/alert()) ---
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const spanEl = btn.querySelector('span');
+        if (spanEl) spanEl.textContent = '再按一次確認重置';
+        btn.style.borderColor = 'var(--error)';
+        btn.style.color = 'var(--error)';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            const s = btn.querySelector('span');
+            if (s) s.textContent = '重置學習紀錄';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const resetSpan = btn.querySelector('span');
+      if (resetSpan) resetSpan.textContent = '重置學習紀錄';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyAllState();
+      saveState();
+    }
+
+    function applyAllState() {
+      setInkSceneMode(appState.sceneMode || 'imagination');
+      selectLessonStep(appState.selectedLesson || 1);
+      selectDynasty(appState.selectedDynasty || 'qing');
+      selectPillar(appState.activePillar || 'writing');
+      renderQuizStep();
+      updateStatusSummary();
+    }
+
+    // --- Initialize ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      applyAllState();
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

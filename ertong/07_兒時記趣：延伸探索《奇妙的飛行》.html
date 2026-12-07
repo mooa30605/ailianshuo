@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>第七課延伸探索：奇妙的飛行｜《兒時記趣》互動學習卷</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese first) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects & ink-wash tones */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --label-tracking: 0.12em;
+
+      --ink-wash-subtle: rgba(28, 27, 24, 0.05);
+      --ink-wash-light: rgba(28, 27, 24, 0.10);
+      --ink-wash-mid: rgba(28, 27, 24, 0.22);
+      --ink-wash-deep: rgba(28, 27, 24, 0.48);
+      --moss-wash: rgba(74, 93, 70, 0.12);
+      --cinnabar-wash: rgba(158, 59, 43, 0.10);
+      --ochre-wash: rgba(138, 111, 72, 0.14);
+      --steam-white: #faf8f3;
+      --steam-mist: rgba(250, 248, 243, 0.86);
+
+      /* 3. Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      letter-spacing: 0.04em;
+    }
+
+    .mono-code {
+      font-family: var(--font-label);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Kiln Signature Treatments */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.18em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.2;
+      background-color: var(--cinnabar-wash);
+      border-radius: var(--rounded);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card-moss {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card-cinnabar {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: var(--rule-linen);
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+
+    /* Header / Hero */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .progress-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .step-pill:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .step-pill.is-done {
+      background-color: var(--moss-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .step-pill .step-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-ink-banner {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 180px;
+    }
+
+    .hero-ink-svg {
+      display: block;
+      width: 100%;
+      height: 190px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-cinnabar {
+      background-color: var(--background);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-cinnabar:hover {
+      background-color: var(--cinnabar-wash);
+    }
+
+    .btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 1: Reading + Interactive Ink Canvas */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .story-article {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .story-para {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .story-para:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .story-para.is-highlighted {
+      background-color: var(--surface-container-low);
+      border-left-color: var(--secondary);
+    }
+
+    .story-para.is-highlighted-cinnabar {
+      background-color: var(--cinnabar-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    .story-source-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      text-align: right;
+      margin: var(--space-sm) 0 0;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    .ink-canvas-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .scene-svg-wrap {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: 240px;
+      display: block;
+    }
+
+    .scene-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scene-tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .scene-tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .scene-tab-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .rhetoric-box {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    /* Red Turtle Culture Lab */
+    .turtle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .turtle-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .turtle-card:hover {
+      background-color: var(--surface-container);
+    }
+
+    .turtle-card.is-selected {
+      background-color: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+
+    .turtle-detail-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 2: Guided Q1 */
+    .scaffold-step {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .match-item {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .match-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+
+    .select-input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .feedback-inline {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .feedback-inline.is-visible {
+      display: block;
+    }
+    .feedback-inline.is-correct {
+      background-color: var(--moss-wash);
+      color: var(--secondary);
+      border-left: 2px solid var(--secondary);
+    }
+    .feedback-inline.is-wrong {
+      background-color: var(--cinnabar-wash);
+      color: var(--error);
+      border-left: 2px solid var(--error);
+    }
+
+    /* Feeling Checkboxes */
+    .feeling-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 44px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .choice-tile:hover {
+      background-color: var(--surface-container);
+    }
+
+    .choice-tile[aria-pressed="true"] {
+      background-color: var(--moss-wash);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    .choice-box {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+    }
+
+    .choice-tile[aria-pressed="true"] .choice-box {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Textareas & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 0.75rem 0.875rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      line-height: 1.6;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .text-input { min-height: 44px; }
+    .text-area { min-height: 112px; resize: vertical; }
+
+    .text-input:focus, .text-area:focus {
+      border-color: var(--outline);
+    }
+
+    .model-reveal {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+    }
+    .model-reveal.is-open { display: block; }
+
+    /* Section 3: Comparison Table & Quiz */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .kiln-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .formula-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .formula-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .formula-term {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .quiz-option-btn.is-chosen-correct {
+      background-color: var(--moss-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .quiz-option-btn.is-chosen-wrong {
+      background-color: var(--cinnabar-wash);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Section 4: Personal Reflection & Journal */
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inspiration-btn {
+      padding: var(--space-md);
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .inspiration-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .inspiration-btn.is-active {
+      background-color: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+
+    .reflection-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .journal-sheet {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .journal-preview-body {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .footer-note {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* SVG ink classes */
+    .ink-stroke { stroke: var(--on-surface); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-fill { fill: var(--on-surface); }
+    .ink-soft { fill: var(--ink-wash-light); }
+    .ink-mid { fill: var(--ink-wash-mid); }
+    .ink-moss { stroke: var(--secondary); fill: none; stroke-linecap: round; }
+    .ink-moss-fill { fill: var(--secondary); }
+    .ink-cinnabar { stroke: var(--tertiary); fill: none; stroke-linecap: round; }
+    .ink-cinnabar-fill { fill: var(--tertiary); }
+    .ink-steam { fill: var(--steam-mist); stroke: var(--outline-variant); stroke-width: 1; }
+    .ink-bg-wash { fill: var(--ink-wash-subtle); }
+
+    /* Responsive adjustments */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .scene-tabs { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .reading-layout,
+      .reflection-layout {
+        grid-template-columns: 1fr;
+      }
+      .stage-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-top-row {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .washi-card, .washi-card-moss, .washi-card-cinnabar, .scaffold-step, .story-article {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Header / Title Block -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="hero-title-group">
+          <div class="kicker">
+            <span class="mono-code">UNIT 07</span>
+            <span>第七課〈兒時記趣〉系列・延伸探索與生活連結</span>
+          </div>
+          <h1 class="display">奇妙的飛行</h1>
+          <p class="subhead-moss">從清代素帳的「鶴唳雲端」，飛進台灣阿公紅龜店裡那片香噴噴的水蒸氣雲海</p>
+        </div>
+        <div class="seal-stamp" aria-label="單元印記：物外之趣">物外之趣</div>
+      </div>
+
+      <!-- Ink-wash landscape illustration -->
+      <div class="hero-ink-banner" aria-hidden="true">
+        <svg class="hero-ink-svg" viewBox="0 0 960 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroPaperFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--surface-container-low)"/>
+              <stop offset="100%" stop-color="var(--background)"/>
+            </linearGradient>
+            <radialGradient id="inkSun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--cinnabar-wash)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <filter id="inkSoftBlur" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <rect width="960" height="190" fill="url(#heroPaperFade)"/>
+          <!-- Soft sun wash -->
+          <circle cx="770" cy="64" r="56" fill="url(#inkSun)"/>
+          <circle cx="770" cy="64" r="22" class="ink-cinnabar" stroke-width="1.2" stroke-opacity="0.45"/>
+
+          <!-- Distant ink wash hills -->
+          <path d="M0,165 Q140,115 290,148 T580,142 T960,152 L960,190 L0,190 Z" class="ink-soft"/>
+          <path d="M0,175 Q220,138 410,164 T790,155 T960,170 L960,190 L0,190 Z" class="ink-mid" opacity="0.45"/>
+
+          <!-- Rising steamer clouds (left) -->
+          <g filter="url(#inkSoftBlur)">
+            <ellipse cx="135" cy="128" rx="68" ry="26" class="ink-steam"/>
+            <ellipse cx="195" cy="110" rx="58" ry="24" class="ink-steam"/>
+            <ellipse cx="165" cy="84" rx="46" ry="20" class="ink-steam"/>
+            <ellipse cx="265" cy="96" rx="52" ry="18" class="ink-steam"/>
+          </g>
+
+          <!-- Bamboo steamer silhouette -->
+          <rect x="92" y="138" width="90" height="22" rx="2" class="ink-stroke" stroke-width="1.5"/>
+          <line x1="92" y1="149" x2="182" y2="149" class="ink-stroke" stroke-width="1"/>
+          <path d="M104,138 Q137,124 170,138" class="ink-stroke" stroke-width="1.5"/>
+
+          <!-- Ink brush wind arcs -->
+          <path d="M230,95 C340,72 440,56 575,68" class="ink-moss" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.65"/>
+          <path d="M260,118 C390,104 510,92 665,102" class="ink-stroke" stroke-width="1" opacity="0.35"/>
+
+          <!-- Soaring ink swallow / child-plane -->
+          <g transform="translate(565,58) rotate(-8)">
+            <path d="M-26,8 Q-4,-10 24,0 Q2,6 -12,18 Q-12,8 -26,8 Z" class="ink-fill" opacity="0.82"/>
+            <path d="M-4,2 Q10,-16 32,-12 Q16,-2 4,4" class="ink-moss" stroke-width="1.5"/>
+          </g>
+
+          <!-- Secondary tiny ink bird -->
+          <path d="M448,48 Q456,40 464,46 Q472,40 480,48" class="ink-stroke" stroke-width="1.4" opacity="0.6"/>
+          <path d="M488,36 Q494,31 500,35 Q506,31 512,36" class="ink-stroke" stroke-width="1.2" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Learning Progress & Quick Jump -->
+      <nav class="hero-meta-bar" aria-label="學習進度導覽">
+        <div class="progress-steps">
+          <a href="#step-1" id="nav-step-1" class="step-pill">
+            <span class="step-num">01</span><span>細讀文本與紅龜</span>
+          </a>
+          <a href="#step-2" id="nav-step-2" class="step-pill">
+            <span class="step-num">02</span><span>想一想（一）解析</span>
+          </a>
+          <a href="#step-3" id="nav-step-3" class="step-pill">
+            <span class="step-num">03</span><span>沈復與鄭宗弦對讀</span>
+          </a>
+          <a href="#step-4" id="nav-step-4" class="step-pill">
+            <span class="step-num">04</span><span>想一想（二）手札</span>
+          </a>
+        </div>
+        <div class="btn-row">
+          <span id="progress-summary" class="kicker">已完成 0 / 4 項探索</span>
+          <button type="button" id="reset-progress-btn" class="btn btn-ghost" onclick="handleResetProgress(this)">重設紀錄</button>
+        </div>
+      </nav>
+
+      <div class="washi-card">
+        <p class="prose">
+          在《兒時記趣》裡，清代的沈復靠著「明察秋毫」的眼力和想像力，把夏天的蚊子看成白鶴、把小草和土礫當成森林山谷。而在幾百年後的台灣，作家<strong>鄭宗弦</strong>寫下〈奇妙的飛行〉——沒有高級望遠鏡，只有阿公紅龜店裡滾燙的大鐵鍋與水蒸氣。跟著下面的四個步驟，我們一起走進水墨與蒸氣交織的童年世界。
+        </p>
+      </div>
+    </header>
+
+    <!-- STEP 1: Guided Reading & Red Turtle Exploration -->
+    <section id="step-1" class="section-block">
+      <div>
+        <div class="kicker"><span class="mono-code">STEP 01</span><span>品讀選文・追蹤想像起飛的三個時刻</span></div>
+        <h2 class="section-title">點擊左文段落或切換右側畫卷，看「水氣」如何變成「雲海」</h2>
+      </div>
+
+      <div class="reading-layout">
+        <!-- Left: Full Source Text -->
+        <article class="story-article" aria-label="鄭宗弦〈奇妙的飛行〉課文">
+          <p class="story-para" data-scene="0" onclick="selectScene(0)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(0);}">
+            你坐過飛機嗎？你曾經在雲霧裡飄過來、蕩過去嗎？
+          </p>
+          <p class="story-para is-highlighted" data-scene="0" onclick="selectScene(0)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(0);}">
+            我坐過一次飛機，那是有一回阿公參加「糕餅工會」辦的泰國旅遊，讓我跟著去的。雖然泰國的大象和猴子會表演特技，很有趣，可是讓我印象最深刻的，卻是飛行在空中時，那種浮浮沉沉的刺激，好像閉著眼睛盪秋千，隨時有要摔下來的驚險。只可惜窗外的雲朵美得像是雪堆，輕得像是棉絮，卻因為隔著一道玻璃，只能看，不能摸，不曉得如果整個人鑽進去，在裡面飄過來、蕩過去，會是什麼樣的滋味？
+          </p>
+          <p class="story-para" data-scene="0" onclick="selectScene(0)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(0);}">
+            我好羨慕那些跳傘和乘坐滑翔翼的人，可以在空中飛翔，把風當作汽車，把雲當成玩伴，好舒服，好暢快。不過，雖然我年紀小，不能學他們在空中飛行，可是我有阿公的紅龜店，我一樣可以享受在雲霧裡飄蕩的快樂。
+          </p>
+          <p class="story-para" data-scene="1" onclick="selectScene(1)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(1);}">
+            每一次阿公拉開那個又高又重的大鍋蓋，大灶裡面就會噴出好多好多的水蒸氣，像是一朵一朵的白雲，充滿整個屋子，白茫茫一片，叫人看不清眼前的東西。這時，我會偷偷鑽進水氣裡轉圈圈，想像自己是一隻小鳥，跌進一堆雲朵，在裡頭穿過來鑽過去，自由自在地飛翔。
+          </p>
+          <p class="story-para" data-scene="1" onclick="selectScene(1)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(1);}">
+            我們家的雲可不是普通的雲，我們家的雲是香的。如果那一灶蒸的是紅龜粿，那麼雲裡面會飄散出菜脯料鹹鹹的、古早味的香氣；如果那一灶炊的是紅麵龜，那麼水氣裡就會瀰漫紅豆餡甜甜的、新鮮的美味。水氣噴出來的顏色都是一樣雪白，不過，我只要深深吸一口氣，就知道等一會兒有什麼口味的點心可吃了，不論是鹹的還是甜的，阿公做的紅龜都是那麼好吃。
+          </p>
+          <p class="story-para" data-scene="1" onclick="selectScene(1)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(1);}">
+            通常阿公會發現我，然後說：「靠邊一點，小心燙！」
+          </p>
+          <p class="story-para" data-scene="2" onclick="selectScene(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(2);}">
+            他戴上厚厚的布手套，彎身往灶裡一兜，一籠熱騰騰的龜就冒著白煙上了鐵架了。
+          </p>
+          <p class="story-para" data-scene="2" onclick="selectScene(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(2);}">
+            隨著蒸籠一籠一籠上了鐵架，灶上的大鐵鍋完成了任務，高興地發出「咕嚕—咕嚕—」的歡呼聲，探頭過去看，會發現它不只滿頭熱汗，還因為太過激動，變成一頭狂牛似的，吐出滿嘴的泡泡。
+          </p>
+          <p class="story-para" data-scene="2" onclick="selectScene(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(2);}">
+            接著，阿公打開大電扇，把紅龜吹涼。
+          </p>
+          <p class="story-para" data-scene="2" onclick="selectScene(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(2);}">
+            一陣風吹起，我趕緊趁這空檔，竄到風扇前張開雙臂，體驗駕著狂風飛行的快感。身旁的水氣還很飽滿，雲尾一絲一絲掃過我的臉頰，瞇起眼睛，那種清涼的感覺，像在浪濤裡衝，像在冰山上滑，我覺得我不只是坐在飛機裡，而是我自己已經變成那一架飛機，一飛千里。
+          </p>
+          <p class="story-para" data-scene="2" onclick="selectScene(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectScene(2);}">
+            一陣陣狂風吹過，雲朵和煙霧很快就不見蹤影，眼前恢復了清楚明亮，彷彿什麼事都不曾發生過，然而空氣中還留著濃濃的香氣，叫人怎麼也忘不了剛剛那一場短暫的奇妙經驗。
+          </p>
+          <p class="story-source-note">——鄭宗弦〈奇妙的飛行〉，節選自《阿公的紅龜店》</p>
+        </article>
+
+        <!-- Right: Sticky Ink-Wash Scene Explorer -->
+        <aside class="stage-panel card-wrapper" aria-label="水墨情境圖解與修辭導讀">
+          <div class="ink-canvas-box">
+            <div class="scene-tabs" role="group" aria-label="切換飛行階段">
+              <button type="button" class="scene-tab-btn" id="scene-tab-0" aria-pressed="true" onclick="selectScene(0)">一・窗外看雲</button>
+              <button type="button" class="scene-tab-btn" id="scene-tab-1" aria-pressed="false" onclick="selectScene(1)">二・小鳥穿雲</button>
+              <button type="button" class="scene-tab-btn" id="scene-tab-2" aria-pressed="false" onclick="selectScene(2)">三・化身飛機</button>
+            </div>
+
+            <div class="scene-svg-wrap" id="scene-svg-container" aria-hidden="true"></div>
+
+            <div>
+              <h3 id="scene-title" style="font-family:var(--font-headline); font-size:1.25rem; margin:0 0 var(--space-xs);">起飛前的遺憾：隔著玻璃的雲</h3>
+              <p id="scene-summary" class="muted" style="margin:0;">
+                坐飛機時雖然感到浮浮沉沉的刺激，但雲朵隔著窗戶只能看不能摸。這個小小的遺憾，成了回到阿公紅龜店裡大膽想像的起點。
+              </p>
+            </div>
+
+            <div class="rhetoric-box">
+              <span class="tag-badge" id="scene-tag">寫作密碼・譬喻與感官</span>
+              <p id="scene-rhetoric" style="margin:0; font-size:0.9375rem;">
+                用「雪堆」、「棉絮」比喻窗外的雲朵（譬喻修辭）；把飛行時的起伏比作「閉著眼睛盪秋千」，讓沒坐過飛機的讀者也能立刻體會那種驚險感。
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sub-section: Textbook Annotation "紅龜" -->
+      <div class="washi-card-cinnabar" style="margin-top:var(--space-sm);">
+        <div class="kicker"><span class="mono-code">文化注釋</span><span>認識「紅龜」：為什麼水氣裡有不同的香味？</span></div>
+        <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:var(--space-xs) 0 var(--space-sm);">點擊下方的紅龜點心，分辨「紅龜粿」與「紅麵龜」</h3>
+        <p class="prose muted" style="margin-bottom:var(--space-md);">
+          課本注釋說明：「紅龜」是節慶祭祀或做壽用的食品，<strong>紅色象徵吉祥，龜的外形象徵長壽</strong>。糯米製的紅龜粿、麵粉製的紅麵龜，皆可簡稱為「紅龜」。
+        </p>
+
+        <div class="turtle-grid">
+          <button type="button" class="turtle-card" id="turtle-kueh" onclick="selectTurtle('kueh')" aria-pressed="false">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <strong style="font-family:var(--font-headline); font-size:1.2rem; color:var(--tertiary);">一、紅龜粿（鹹香派）</strong>
+              <span class="tag-badge">糯米製成</span>
+            </div>
+            <ul class="turtle-detail-list">
+              <li><strong>主要原料</strong>：糯米研磨成米漿壓乾製皮，口感Ｑ彈軟糯。</li>
+              <li><strong>課文香氣</strong>：雲裡面飄散出「菜脯料鹹鹹的、古早味的香氣」。</li>
+              <li><strong>蒸氣線索</strong>：吸一口氣就知道，等會兒有鹹點心可以吃！</li>
+            </ul>
+          </button>
+
+          <button type="button" class="turtle-card" id="turtle-mian" onclick="selectTurtle('mian')" aria-pressed="false">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <strong style="font-family:var(--font-headline); font-size:1.2rem; color:var(--tertiary);">二、紅麵龜（甜香派）</strong>
+              <span class="tag-badge">麵粉製成</span>
+            </div>
+            <ul class="turtle-detail-list">
+              <li><strong>主要原料</strong>：麵粉發酵揉製，像鬆軟的紅豆包，外皮印有龜甲紋。</li>
+              <li><strong>課文香氣</strong>：水氣裡瀰漫「紅豆餡甜甜的、新鮮的美味」。</li>
+              <li><strong>蒸氣線索</strong>：雖然噴出來都是雪白的煙，聞味道就能立刻分辨！</li>
+            </ul>
+          </button>
+        </div>
+
+        <div id="turtle-feedback" class="feedback-inline is-correct" style="margin-top:var(--space-md);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Guided Q1 -->
+    <section id="step-2" class="section-block">
+      <div>
+        <div class="kicker"><span class="mono-code">STEP 02</span><span>想一想（一）・步驟化閱讀思考</span></div>
+        <h2 class="section-title">作者把蒸籠冒出的煙和自己想像成什麼？在歷程中有什麼感受？</h2>
+        <p class="prose muted" style="margin-top:var(--space-xs);">
+          面對課本的第一個大問題，我們先拆成「事物變身配對」與「感受追蹤」，最後再組合成完整的回答。
+        </p>
+      </div>
+
+      <!-- 2-1 Matching -->
+      <div class="scaffold-step">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <h3 style="font-family:var(--font-headline); font-size:1.2rem; margin:0;">步驟 2-1：尋找想像變身（請選出最符合課文的選項）</h3>
+          <span class="tag-badge" id="q1-match-score">尚待配對 0 / 4</span>
+        </div>
+
+        <div class="match-grid">
+          <div class="match-item">
+            <label class="match-label" for="match-steam">1. 大灶噴出的白茫茫水蒸氣</label>
+            <select id="match-steam" class="select-input" onchange="checkMatchAnswer()">
+              <option value="">請選擇想像成的事物…</option>
+              <option value="cloud">一朵一朵香噴噴的白雲</option>
+              <option value="snow">隔著玻璃的雪堆</option>
+              <option value="bull">一頭吐泡泡的狂牛</option>
+            </select>
+          </div>
+
+          <div class="match-item">
+            <label class="match-label" for="match-bird">2. 偷偷鑽進水氣裡轉圈圈的「我」</label>
+            <select id="match-bird" class="select-input" onchange="checkMatchAnswer()">
+              <option value="">請選擇想像成的角色…</option>
+              <option value="bird">一隻跌進雲朵的小鳥</option>
+              <option value="kite">被線牽著的風箏</option>
+              <option value="plane">一飛千里的飛機</option>
+            </select>
+          </div>
+
+          <div class="match-item">
+            <label class="match-label" for="match-pot">3. 蒸籠移開後滾沸的大鐵鍋</label>
+            <select id="match-pot" class="select-input" onchange="checkMatchAnswer()">
+              <option value="">請選擇想像成的事物…</option>
+              <option value="drum">發出雷聲的大鼓</option>
+              <option value="bull">滿頭熱汗、吐泡泡的狂牛</option>
+              <option value="wave">拍打岸邊的海浪</option>
+            </select>
+          </div>
+
+          <div class="match-item">
+            <label class="match-label" for="match-fan">4. 竄到大電扇前張開雙臂的「我」</label>
+            <select id="match-fan" class="select-input" onchange="checkMatchAnswer()">
+              <option value="">請選擇想像成的角色…</option>
+              <option value="bird">跌進雲堆的小鳥</option>
+              <option value="plane">駕著狂風飛行的飛機</option>
+              <option value="cloud">四處飄散的白雲</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="match-feedback" class="feedback-inline" aria-live="polite"></div>
+      </div>
+
+      <!-- 2-2 Feeling Multi-select -->
+      <div class="scaffold-step">
+        <h3 style="font-family:var(--font-headline); font-size:1.2rem; margin:0;">步驟 2-2：追蹤感受變化（請勾選出作者在想像歷程中真實擁有的 3 種感受）</h3>
+        <div class="feeling-grid" id="feeling-options">
+          <button type="button" class="choice-tile" data-id="free" aria-pressed="false" onclick="toggleFeeling('free')">
+            <span class="choice-box" aria-hidden="true"></span>
+            <span>在香甜水氣中穿來鑽去，感到自由自在、快樂</span>
+          </button>
+          <button type="button" class="choice-tile" data-id="scared" aria-pressed="false" onclick="toggleFeeling('scared')">
+            <span class="choice-box" aria-hidden="true"></span>
+            <span>覺得蒸氣太燙很可怕，只想趕快逃離紅龜店</span>
+          </button>
+          <button type="button" class="choice-tile" data-id="cool" aria-pressed="false" onclick="toggleFeeling('cool')">
+            <span class="choice-box" aria-hidden="true"></span>
+            <span>在電扇狂風前清涼暢快，像在浪濤衝、冰山滑</span>
+          </button>
+          <button type="button" class="choice-tile" data-id="unforgettable" aria-pressed="false" onclick="toggleFeeling('unforgettable')">
+            <span class="choice-box" aria-hidden="true"></span>
+            <span>煙霧散去後留下濃郁香氣，感到難忘與奇妙</span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="verifyFeelings()">核對感受線索</button>
+        </div>
+        <div id="feeling-feedback" class="feedback-inline" aria-live="polite"></div>
+      </div>
+
+      <!-- 2-3 Guided Answer Builder -->
+      <div class="scaffold-step">
+        <div class="field-group">
+          <label class="field-label" for="q1-textarea">步驟 2-3：整理你的「想一想（一）」完整回答</label>
+          <p class="field-hint">試著用自己的話，把「煙霧變成什麼」、「自己從小鳥變成飛機的過程」，以及「感受」寫成一段完整的句子。</p>
+          <textarea id="q1-textarea" class="text-area" placeholder="例如：作者把大灶蒸籠冒出的水蒸氣想像成……。一開始他把自己想像成……，後來在電扇前更想像自己變成……。在這個過程中，他感受到……" oninput="saveQ1Text(this.value)"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="insertQ1Starter()">帶入句型鷹架提示</button>
+          <button type="button" class="btn btn-primary" onclick="toggleModelQ1()">對照課本參考解答</button>
+        </div>
+
+        <div id="q1-model-box" class="model-reveal">
+          <div class="kicker" style="margin-bottom:var(--space-xs);"><span class="mono-code">參考方向</span><span>你可以這樣核對自己的答案</span></div>
+          <p class="prose" style="font-size:0.9375rem;">
+            <strong>1. 想像成的事物：</strong>作者把蒸籠冒出的白煙想像成「一朵朵香噴噴的白雲」；把自己想像成「跌進雲朵裡的小鳥」，後來又在電扇前想像自己變成「一架一飛千里的飛機」（也把滾沸的大鐵鍋想像成激動吐泡的狂牛）。<br>
+            <strong>2. 歷程中的感受：</strong>剛開始在雲霧裡當小鳥時，感到<strong>自由自在、快樂與對美味點心的期待</strong>；吹電扇當飛機時，感受到<strong>駕著狂風的清涼與暢快（像衝浪、滑冰山）</strong>；煙霧散去後，空氣中仍留著香氣，讓他感到這是一場<strong>難以忘懷的奇妙經驗</strong>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Comparing Shen Fu & Zheng Zongxian -->
+    <section id="step-3" class="section-block">
+      <div>
+        <div class="kicker"><span class="mono-code">STEP 03</span><span>古今對讀・跨越百年的童心公式</span></div>
+        <h2 class="section-title">沈復《兒時記趣》與鄭宗弦〈奇妙的飛行〉，如何點亮平凡日常？</h2>
+        <p class="prose muted" style="margin-top:var(--space-xs);">
+          兩位作者相隔兩百多年，一個在清代蘇州的家園，一個在現代台灣的糕餅老店，卻用完全相同的「魔法」獲得快樂。
+        </p>
+      </div>
+
+      <!-- Formula Banner -->
+      <div class="formula-banner">
+        <div class="formula-item">
+          <span class="kicker">關鍵一・起點</span>
+          <span class="formula-term">敏銳的觀察</span>
+          <span class="muted">留心平凡事物（蚊子、草叢、水蒸氣、電扇）的細節變化。</span>
+        </div>
+        <div class="formula-item">
+          <span class="kicker">關鍵二・橋梁</span>
+          <span class="formula-term">豐富的想像</span>
+          <span class="muted">用譬喻與誇飾打破尺寸限制，把小空間化為天地雲海。</span>
+        </div>
+        <div class="formula-item">
+          <span class="kicker">關鍵三・收穫</span>
+          <span class="formula-term">物外之趣</span>
+          <span class="muted">超越物品本身的用途，得到屬於純真童心的快樂。</span>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">比較項目</th>
+              <th style="width:41%;">沈復《兒時記趣》（清代）</th>
+              <th style="width:41%;">鄭宗弦〈奇妙的飛行〉（現代）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>觀察到的平常事物</strong></td>
+              <td>夏蚊、白色蚊帳、線香煙、花臺叢草、蟲蟻、凸凹土礫</td>
+              <td>大灶噴出的水蒸氣、滾沸的大鐵鍋、大電扇、紅龜蒸籠</td>
+            </tr>
+            <tr>
+              <td><strong>運用的感官細節</strong></td>
+              <td><strong>視覺、聽覺</strong>（明察秋毫、夏蚊成雷）</td>
+              <td><strong>視覺、聽覺、嗅覺、觸覺</strong>（白茫茫、咕嚕聲、菜脯鹹香／紅豆甜香、雲尾掃臉清涼）</td>
+            </tr>
+            <tr>
+              <td><strong>想像變成的世界</strong></td>
+              <td>群鶴舞空、鶴唳雲端、山林野獸與丘壑</td>
+              <td>香噴噴的白雲、穿雲小鳥、狂牛大鍋、一飛千里的飛機</td>
+            </tr>
+            <tr>
+              <td><strong>運用的寫作技巧</strong></td>
+              <td><strong>譬喻</strong>（蚊喻鶴、草喻林）與<strong>誇飾</strong>（夏蚊成雷、拔山倒樹）</td>
+              <td><strong>譬喻</strong>（水氣喻雲、鍋喻狂牛）與<strong>誇飾</strong>（滿頭熱汗、一飛千里）</td>
+            </tr>
+            <tr>
+              <td><strong>心情與體會</strong></td>
+              <td>怡然稱快、怡然自得（二蟲被吞時呀然驚恐）</td>
+              <td>自由自在、清涼暢快、難以忘懷的奇妙經驗</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quick Comparative Check -->
+      <div class="quiz-card">
+        <div class="kicker"><span class="mono-code">隨堂小測驗</span><span>檢驗你是否讀懂兩篇作品的共通點</span></div>
+
+        <div>
+          <p style="font-weight:600; margin:0 0 var(--space-sm);">題目 1：〈奇妙的飛行〉中「灶上的大鐵鍋完成了任務，高興地發出『咕嚕—咕嚕—』的歡呼聲……變成一頭狂牛似的，吐出滿嘴的泡泡」，這句話與《兒時記趣》中的哪一句使用了最相近的「把小事物寫得氣勢驚人」手法？</p>
+          <div class="quiz-options" id="quiz-q1">
+            <button type="button" class="quiz-option-btn" data-val="A" onclick="answerQuiz(1, 'A')">A. 見藐小微物，必細察其紋理</button>
+            <button type="button" class="quiz-option-btn" data-val="B" onclick="answerQuiz(1, 'B')">B. 忽有龐然大物，拔山倒樹而來，蓋一癩蝦蟆也</button>
+            <button type="button" class="quiz-option-btn" data-val="C" onclick="answerQuiz(1, 'C')">C. 蹲其身，使與臺齊</button>
+          </div>
+          <div id="quiz-fb-1" class="feedback-inline" style="margin-top:var(--space-sm);" aria-live="polite"></div>
+        </div>
+
+        <hr class="section-divider" style="margin:0;">
+
+        <div>
+          <p style="font-weight:600; margin:0 0 var(--space-sm);">題目 2：比較〈奇妙的飛行〉與《兒時記趣》，關於兩位作者獲得樂趣的條件，下列敘述何者最正確？</p>
+          <div class="quiz-options" id="quiz-q2">
+            <button type="button" class="quiz-option-btn" data-val="A" onclick="answerQuiz(2, 'A')">A. 都要花錢去遙遠的外國旅遊才能發現樂趣</button>
+            <button type="button" class="quiz-option-btn" data-val="B" onclick="answerQuiz(2, 'B')">B. 都需要具備高超的科學儀器來研究自然</button>
+            <button type="button" class="quiz-option-btn" data-val="C" onclick="answerQuiz(2, 'C')">C. 都靠細心觀察平凡日常並發揮豐富的想像力</button>
+          </div>
+          <div id="quiz-fb-2" class="feedback-inline" style="margin-top:var(--space-sm);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Guided Q2 & Personal Journal -->
+    <section id="step-4" class="section-block">
+      <div>
+        <div class="kicker"><span class="mono-code">STEP 04</span><span>想一想（二）・寫下你的生活想像手札</span></div>
+        <h2 class="section-title">在你的生活中，是否有過類似的「奇妙想像」經驗？</h2>
+        <p class="prose muted" style="margin-top:var(--space-xs);">
+          如果一時想不到點子，可以先點選下方的生活靈感卡喚醒記憶，再一步步寫成你的專屬「生活觀察手札」。
+        </p>
+      </div>
+
+      <!-- Inspiration Triggers -->
+      <div class="inspiration-grid" aria-label="生活靈感喚醒卡">
+        <button type="button" class="inspiration-btn" id="insp-0" onclick="applyInspiration(0)">
+          <span class="kicker">靈感一・水氣雲霧</span>
+          <strong>浴室熱氣或湯鍋白煙</strong>
+          <span class="muted">像走進高山雲海或仙境</span>
+        </button>
+        <button type="button" class="inspiration-btn" id="insp-1" onclick="applyInspiration(1)">
+          <span class="kicker">靈感二・微觀世界</span>
+          <strong>雨後積水與飄落葉片</strong>
+          <span class="muted">像小船在汪洋大海航行</span>
+        </button>
+        <button type="button" class="inspiration-btn" id="insp-2" onclick="applyInspiration(2)">
+          <span class="kicker">靈感三・仰望天空</span>
+          <strong>放學時的晚霞與雲朵</strong>
+          <span class="muted">像棉花糖城堡或奔馳巨獸</span>
+        </button>
+        <button type="button" class="inspiration-btn" id="insp-3" onclick="applyInspiration(3)">
+          <span class="kicker">靈感四・風與聲音</span>
+          <strong>電風扇吹動陽台白床單</strong>
+          <span class="muted">像白帆船揚帆準備出航</span>
+        </button>
+      </div>
+
+      <div class="reflection-layout">
+        <!-- Left: Guided Form -->
+        <div class="scaffold-step">
+          <div class="field-group">
+            <label class="field-label" for="q2-object">1. 我觀察到的平凡事物與場景</label>
+            <input type="text" id="q2-object" class="text-input" placeholder="例如：下過雨的傍晚，操場邊的小水窪和飄落的榕樹葉" oninput="updateJournal()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="q2-sense">2. 我主要使用了哪一種感官？</label>
+            <select id="q2-sense" class="select-input" onchange="updateJournal()">
+              <option value="視覺（看見形狀與光影）">視覺（看見形狀與光影）</option>
+              <option value="聽覺（聽見特別的聲音）">聽覺（聽見特別的聲音）</option>
+              <option value="嗅覺（聞到記憶中的氣味）">嗅覺（聞到記憶中的氣味）</option>
+              <option value="觸覺（感受到風或溫度）">觸覺（感受到風或溫度）</option>
+              <option value="多種感官一起體驗">多種感官一起體驗</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="q2-imagine">3. 我把它想像成了什麼奇妙景象？</label>
+            <textarea id="q2-imagine" class="text-area" placeholder="例如：我蹲在水窪旁邊，把一片枯黃的樹葉當成探險家的小木船，水面上的波紋就像暴風雨的海浪，而旁邊的小石頭就是神祕的無人島……" oninput="updateJournal()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="q2-feeling">4. 這段想像帶給我的感受（我的物外之趣）</label>
+            <input type="text" id="q2-feeling" class="text-input" placeholder="例如：忘記考試的緊張，覺得自己變成小小航海王，非常開心自由" oninput="updateJournal()">
+          </div>
+        </div>
+
+        <!-- Right: Live Journal Sheet Preview -->
+        <aside class="journal-sheet" aria-label="我的生活觀察手札即時預覽">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <div class="kicker"><span class="mono-code">記趣手札</span><span>即時預覽</span></div>
+              <h3 style="font-family:var(--font-headline); font-size:1.3rem; margin:var(--space-xs) 0 0;">我的生活中的奇妙飛行</h3>
+            </div>
+            <span id="journal-status-tag" class="tag-badge">尚未填寫</span>
+          </div>
+
+          <div class="journal-preview-body" id="journal-preview">
+            <p class="muted" style="margin:0;">
+              左方填寫完成後，這裡會自動編排成一篇屬於你的「兒時記趣手札」，還能一鍵下載儲存為文字檔，交給老師或留作紀念。
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="downloadJournal()">
+              <span>下載手札紀錄 (.txt)</span>
+            </button>
+          </div>
+          <div id="journal-msg" class="feedback-inline" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>資料來源：國語文第一冊第七課〈兒時記趣〉延伸探索——鄭宗弦〈奇妙的飛行〉（節選自《阿公的紅龜店》）</span>
+      <span>學習進度與筆記會自動儲存於本頁學習空間中</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SCENES = [
+      {
+        title: `起飛前的遺憾：隔著玻璃的雲`,
+        summary: `坐飛機時雖然感到浮浮沉沉的刺激，但雲朵隔著窗戶只能看不能摸。這個小小的遺憾，成了回到阿公紅龜店裡大膽想像的起點。`,
+        tag: `寫作密碼・譬喻與感官`,
+        rhetoric: `用「雪堆」、「棉絮」比喻窗外的雲朵（譬喻修辭）；把飛行時的起伏比作「閉著眼睛盪秋千」，讓沒坐過飛機的讀者也能立刻體會那種驚險感。`
+      },
+      {
+        title: `第一段飛行：大灶水氣中的小鳥`,
+        summary: `鍋蓋一拉開，水蒸氣像一朵朵白雲湧進屋子。作者偷偷鑽進白茫茫的水氣裡轉圈圈，想像自己是一隻自由穿梭雲朵的小鳥。`,
+        tag: `寫作密碼・嗅覺摹寫與生活連結`,
+        rhetoric: `「我們家的雲是香的」結合了視覺（雪白）與嗅覺（菜脯鹹香、紅豆甜香），讓抽象的「雲」充滿了台灣古早味糕餅店的溫度。`
+      },
+      {
+        title: `第二段飛行：電扇狂風裡化身飛機`,
+        summary: `蒸籠上鐵架後，大鐵鍋像狂牛般吐泡歡呼；大電扇一開，作者張開雙臂竄到風前，感覺自己不再只是乘客，而是「一架一飛千里的飛機」。`,
+        tag: `寫作密碼・誇飾與層次推進`,
+        rhetoric: `從「羨慕跳傘者」→「當穿雲的小鳥」→「自己變成飛機」，想像力層層升級；「像在浪濤裡衝，像在冰山上滑」更強化了風吹拂臉頰的清涼快感。`
+      }
+    ];
+
+    const INSPIRATIONS = [
+      {
+        object: `冬天晚上洗熱水澡時的浴室白霧，或家人掀開熱湯鍋蓋瞬間噴出的蒸氣`,
+        sense: `多種感官一起體驗`,
+        imagine: `整間屋子頓時變得白茫茫一片，我伸手撥開面前的白煙，感覺自己像踏進了神秘的高山雲海裡，隨時會有神仙或飛鳥從旁邊飛過去。`,
+        feeling: `原本冷冰冰的身體瞬間暖和起來，覺得平凡的浴室變成了秘密基地，非常神奇有趣。`
+      },
+      {
+        object: `下過雨後的校園操場，積水的小水窪和幾片飄落的樹葉`,
+        sense: `視覺（看見形狀與光影）`,
+        imagine: `我蹲在水窪旁邊，輕輕吹動水面上那片黃色小葉子，把它想像成一艘正在橫渡太平洋的木船；被風吹起的小波紋，就像是正在拍打船身的驚濤駭浪。`,
+        feeling: `心情像跟著小船去環遊世界一樣，忘記了寫作業的煩惱，獲得專屬於自己的快樂。`
+      },
+      {
+        object: `傍晚放學回家的路上，夕陽照映下不斷變換形狀的雲朵`,
+        sense: `視覺（看見形狀與光影）`,
+        imagine: `看著橘紅色的雲層慢慢拉長，我把它想像成一條正在天空奔跑的火龍，或是蓬鬆巨大的草莓棉花糖城堡，好像隨時會從雲端掉下來一塊。`,
+        feeling: `走路回家的路途不再無聊，反而像一邊看空中電影一樣，感到很舒暢放鬆。`
+      },
+      {
+        object: `夏天午睡時，電風扇對著陽台或床單吹起一陣一陣的涼風`,
+        sense: `觸覺（感受到風或溫度）`,
+        imagine: `白色床單隨著電風扇的風勢高高鼓起，我躲在床單底下，覺得自己像站在大帆船的甲板上，正乘著強勁的海風迎面出航。`,
+        feeling: `風吹在臉上涼爽又舒服，好像真的在海上冒險一樣，有種說不出的暢快。`
+      }
+    ];
+
+    let appState = {
+      currentScene: 0,
+      selectedTurtle: '',
+      exploredTurtles: [],
+      matches: { steam: '', bird: '', pot: '', fan: '' },
+      matchSolved: false,
+      feelings: [],
+      feelingsVerified: false,
+      q1Text: '',
+      q1ModelOpen: false,
+      quiz: { q1: '', q2: '' },
+      q2: { object: '', sense: '視覺（看見形狀與光影）', imagine: '', feeling: '' },
+      activeInsp: -1
+    };
+
+    function getSceneSvg(idx) {
+      if (idx === 0) {
+        return `<svg class="scene-svg" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="240" fill="var(--background)"/>
+          <ellipse cx="210" cy="120" rx="145" ry="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <ellipse cx="210" cy="120" rx="128" ry="82" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="M95,148 Q135,108 182,124 Q225,95 270,122 Q305,112 328,145 L320,168 Q210,192 102,168 Z" class="ink-steam"/>
+          <path d="M120,104 Q158,82 195,98 Q230,78 265,98" class="ink-stroke" stroke-width="1.4" opacity="0.55"/>
+          <line x1="128" y1="78" x2="178" y2="128" class="ink-stroke" stroke-width="1" opacity="0.22"/>
+          <line x1="145" y1="72" x2="188" y2="115" class="ink-stroke" stroke-width="1" opacity="0.22"/>
+          <text x="210" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">隔著機窗看雪堆棉絮般的雲朵</text>
+        </svg>`;
+      }
+      if (idx === 1) {
+        return `<svg class="scene-svg" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="240" fill="var(--background)"/>
+          <ellipse cx="145" cy="120" rx="85" ry="38" class="ink-steam"/>
+          <ellipse cx="220" cy="96" rx="95" ry="44" class="ink-steam"/>
+          <ellipse cx="285" cy="118" rx="75" ry="34" class="ink-steam"/>
+          <ellipse cx="195" cy="64" rx="68" ry="26" class="ink-steam"/>
+          <!-- Traditional stove & steamer -->
+          <rect x="74" y="168" width="110" height="44" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.6"/>
+          <rect x="86" y="144" width="86" height="24" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="86" y1="156" x2="172" y2="156" class="ink-stroke" stroke-width="1"/>
+          <!-- Lid lifted on side -->
+          <path d="M40,148 Q64,128 84,154" class="ink-stroke" stroke-width="1.8"/>
+          <!-- Aroma dots (cinnabar & moss) -->
+          <circle cx="132" cy="118" r="3" class="ink-cinnabar-fill" opacity="0.7"/>
+          <circle cx="164" cy="98" r="2.5" class="ink-moss-fill" opacity="0.7"/>
+          <circle cx="198" cy="126" r="3" class="ink-cinnabar-fill" opacity="0.65"/>
+          <!-- Soaring ink bird -->
+          <g transform="translate(242,78) rotate(-10)">
+            <path d="M-24,6 Q-6,-14 20,-2 Q4,6 -10,14 Q-12,6 -24,6 Z" class="ink-fill" opacity="0.86"/>
+            <path d="M-2,2 Q10,-16 28,-12 Q14,-2 4,3" class="ink-moss" stroke-width="1.6"/>
+          </g>
+          <path d="M160,96 Q200,82 222,84" class="ink-moss" stroke-width="1.3" stroke-dasharray="4 4"/>
+          <text x="210" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">鑽進香噴噴的白雲，化身自由小鳥</text>
+        </svg>`;
+      }
+      return `<svg class="scene-svg" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="240" fill="var(--background)"/>
+        <!-- Fan on left -->
+        <circle cx="82" cy="122" r="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6"/>
+        <path d="M82,122 Q68,94 82,88 Q96,94 82,122 Z" class="ink-mid"/>
+        <path d="M82,122 Q110,108 116,122 Q110,136 82,122 Z" class="ink-mid"/>
+        <path d="M82,122 Q68,150 82,156 Q96,150 82,122 Z" class="ink-mid"/>
+        <line x1="82" y1="160" x2="82" y2="196" class="ink-stroke" stroke-width="2"/>
+        <line x1="60" y1="196" x2="104" y2="196" class="ink-stroke" stroke-width="2"/>
+        <!-- Wind streams -->
+        <path d="M128,96 Q210,82 350,92" class="ink-moss" stroke-width="1.6"/>
+        <path d="M132,122 Q225,114 368,120" class="ink-stroke" stroke-width="1.4" stroke-dasharray="8 5"/>
+        <path d="M128,148 Q215,156 348,144" class="ink-cinnabar" stroke-width="1.3" opacity="0.65"/>
+        <!-- Trailing cloud wisps -->
+        <ellipse cx="220" cy="112" rx="44" ry="14" class="ink-steam" opacity="0.7"/>
+        <!-- Child becoming plane silhouette -->
+        <g transform="translate(275,115) rotate(-6)">
+          <path d="M-36,4 L36,-4 L10,6 L24,24 L4,8 L-28,14 Z" class="ink-fill" opacity="0.88"/>
+          <path d="M-6,-2 L-24,-22 L6,-4" class="ink-moss" stroke-width="1.8"/>
+        </g>
+        <text x="210" y="228" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-body)">迎著電扇狂風，自己變成一架一飛千里的飛機</text>
+      </svg>`;
+    }
+
+    function selectScene(idx) {
+      appState.currentScene = idx;
+      const data = SCENES[idx];
+      if (!data) return;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`scene-tab-${i}`);
+        if (btn) btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+
+      const paras = document.querySelectorAll('.story-para');
+      paras.forEach(function(p) {
+        const pScene = Number(p.getAttribute('data-scene'));
+        p.classList.remove('is-highlighted', 'is-highlighted-cinnabar');
+        if (pScene === idx) {
+          p.classList.add(idx === 2 ? 'is-highlighted-cinnabar' : 'is-highlighted');
+        }
+      });
+
+      const svgWrap = document.getElementById('scene-svg-container');
+      if (svgWrap) svgWrap.innerHTML = getSceneSvg(idx);
+
+      const titleEl = document.getElementById('scene-title');
+      const sumEl = document.getElementById('scene-summary');
+      const tagEl = document.getElementById('scene-tag');
+      const rhetEl = document.getElementById('scene-rhetoric');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (rhetEl) rhetEl.textContent = data.rhetoric;
+
+      persistState();
+    }
+
+    function selectTurtle(type) {
+      appState.selectedTurtle = type;
+      if (appState.exploredTurtles.indexOf(type) === -1) {
+        appState.exploredTurtles.push(type);
+      }
+
+      const kuehBtn = document.getElementById('turtle-kueh');
+      const mianBtn = document.getElementById('turtle-mian');
+      if (kuehBtn) {
+        kuehBtn.classList.toggle('is-selected', type === 'kueh');
+        kuehBtn.setAttribute('aria-pressed', type === 'kueh' ? 'true' : 'false');
+      }
+      if (mianBtn) {
+        mianBtn.classList.toggle('is-selected', type === 'mian');
+        mianBtn.setAttribute('aria-pressed', type === 'mian' ? 'true' : 'false');
+      }
+
+      const fb = document.getElementById('turtle-feedback');
+      if (fb) {
+        fb.className = 'feedback-inline is-visible is-correct';
+        if (type === 'kueh') {
+          fb.textContent = `你打開了「紅龜粿」的蒸籠！糯米皮加上鹹香菜脯米，讓雪白水氣帶著濃濃古早鹹香；龜甲紋理象徵長壽與吉祥。`;
+        } else {
+          fb.textContent = `你打開了「紅麵龜」的蒸籠！發酵麵粉包著甜滋滋的紅豆餡，水蒸氣一衝出來就滿室甜香，是做壽與祭祀常見的喜氣點心。`;
+        }
+      }
+
+      updateProgressUI();
+      persistState();
+    }
+
+    function checkMatchAnswer() {
+      const steamEl = document.getElementById('match-steam');
+      const birdEl = document.getElementById('match-bird');
+      const potEl = document.getElementById('match-pot');
+      const fanEl = document.getElementById('match-fan');
+
+      appState.matches = {
+        steam: steamEl ? steamEl.value : '',
+        bird: birdEl ? birdEl.value : '',
+        pot: potEl ? potEl.value : '',
+        fan: fanEl ? fanEl.value : ''
+      };
+
+      const answers = { steam: 'cloud', bird: 'bird', pot: 'bull', fan: 'plane' };
+      let correctCount = 0;
+      let filledCount = 0;
+
+      Object.keys(answers).forEach(function(k) {
+        if (appState.matches[k]) filledCount++;
+        if (appState.matches[k] === answers[k]) correctCount++;
+      });
+
+      const badge = document.getElementById('q1-match-score');
+      if (badge) badge.textContent = `答對 ${correctCount} / 4`;
+
+      const fb = document.getElementById('match-feedback');
+      if (fb) {
+        if (filledCount === 0) {
+          fb.className = 'feedback-inline';
+        } else if (correctCount === 4) {
+          appState.matchSolved = true;
+          fb.className = 'feedback-inline is-visible is-correct';
+          fb.textContent = `全部配對正確！你看，作者先讓水氣變成「白雲」，自己變成雲裡的「小鳥」，再透過電扇狂風升級成「飛機」，想像一層比一層更有速度感。`;
+        } else if (filledCount === 4) {
+          appState.matchSolved = false;
+          fb.className = 'feedback-inline is-visible is-wrong';
+          fb.textContent = `目前答對 ${correctCount} 題。提示：先是「鑽進水氣」當小動物，後來吹到電扇風才變成高速飛行的交通工具喔！`;
+        } else {
+          appState.matchSolved = false;
+          fb.className = 'feedback-inline is-visible is-correct';
+          fb.textContent = `已作答 ${filledCount} 題（目前正確 ${correctCount} 題），請繼續完成剩下配對。`;
+        }
+      }
+
+      updateProgressUI();
+      persistState();
+    }
+
+    function toggleFeeling(id) {
+      const idx = appState.feelings.indexOf(id);
+      if (idx === -1) {
+        appState.feelings.push(id);
+      } else {
+        appState.feelings.splice(idx, 1);
+      }
+      renderFeelingButtons();
+      persistState();
+    }
+
+    function renderFeelingButtons() {
+      const tiles = document.querySelectorAll('#feeling-options .choice-tile');
+      tiles.forEach(function(tile) {
+        const id = tile.getAttribute('data-id');
+        const active = appState.feelings.indexOf(id) !== -1;
+        tile.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const box = tile.querySelector('.choice-box');
+        if (box) box.textContent = active ? '✓' : '';
+      });
+    }
+
+    function verifyFeelings() {
+      const fb = document.getElementById('feeling-feedback');
+      const selected = appState.feelings;
+      const hasWrong = selected.indexOf('scared') !== -1;
+      const hasAllRight = ['free', 'cool', 'unforgettable'].every(function(k) {
+        return selected.indexOf(k) !== -1;
+      });
+
+      if (fb) {
+        if (!hasWrong && hasAllRight && selected.length === 3) {
+          appState.feelingsVerified = true;
+          fb.className = 'feedback-inline is-visible is-correct';
+          fb.textContent = `完全掌握作者的心情歷程！雖然阿公提醒「小心燙」，但作者一點都不害怕，反而沉浸在自由、清涼與難忘的香氣裡。`;
+        } else if (hasWrong) {
+          appState.feelingsVerified = false;
+          fb.className = 'feedback-inline is-visible is-wrong';
+          fb.textContent = `再檢查看看喔！阿公說「小心燙」是關心提醒，作者其實「享受在雲霧裡飄蕩的快樂」，並沒有想逃離紅龜店。`;
+        } else {
+          appState.feelingsVerified = false;
+          fb.className = 'feedback-inline is-visible is-wrong';
+          fb.textContent = `請把三個正面感受都找出來（包含最後一段煙霧散去後的難忘餘韻）。`;
+        }
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function saveQ1Text(val) {
+      appState.q1Text = val;
+      updateProgressUI();
+      persistState();
+    }
+
+    function insertQ1Starter() {
+      const ta = document.getElementById('q1-textarea');
+      if (!ta) return;
+      if (ta.value.trim().length > 0 && ta.value.indexOf('在第一段想像中') !== -1) return;
+      const starter = `在第一段想像中，作者把蒸籠冒出的水蒸氣想像成＿＿＿＿，把自己想像成＿＿＿＿，這時他感到＿＿＿＿。\n到了第二段，當阿公打開電扇後，他又把自己想像成＿＿＿＿，感受到＿＿＿＿，留下一段＿＿＿＿的經驗。`;
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${starter}` : starter;
+      saveQ1Text(ta.value);
+    }
+
+    function toggleModelQ1() {
+      appState.q1ModelOpen = !appState.q1ModelOpen;
+      const box = document.getElementById('q1-model-box');
+      if (box) box.classList.toggle('is-open', appState.q1ModelOpen);
+      persistState();
+    }
+
+    function answerQuiz(qNum, choice) {
+      const key = `q${qNum}`;
+      appState.quiz[key] = choice;
+      renderQuizState(qNum, choice);
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderQuizState(qNum, choice) {
+      if (!choice) return;
+      const correctMap = { 1: 'B', 2: 'C' };
+      const isRight = choice === correctMap[qNum];
+
+      const container = document.getElementById(`quiz-q${qNum}`);
+      if (container) {
+        const btns = container.querySelectorAll('.quiz-option-btn');
+        btns.forEach(function(b) {
+          b.classList.remove('is-chosen-correct', 'is-chosen-wrong');
+          if (b.getAttribute('data-val') === choice) {
+            b.classList.add(isRight ? 'is-chosen-correct' : 'is-chosen-wrong');
+          }
+        });
+      }
+
+      const fb = document.getElementById(`quiz-fb-${qNum}`);
+      if (fb) {
+        fb.className = `feedback-inline is-visible ${isRight ? 'is-correct' : 'is-wrong'}`;
+        if (qNum === 1) {
+          fb.textContent = isRight
+            ? `答對了！「龐然大物，拔山倒樹而來」誇飾癩蝦蟆的氣勢，與把大鐵鍋比擬為「狂牛吐泡泡」同樣生動誇張，充滿童趣。`
+            : `再想一想：哪一個選項把原本不大的動物（癩蝦蟆）形容得像山倒樹拔一樣驚人？`;
+        } else {
+          fb.textContent = isRight
+            ? `答對了！無論是清代庭院還是現代糕餅店，只要「敏銳觀察＋豐富想像」，平凡日常也能變成物外之趣。`
+            : `再比對看看表格喔！兩位作者都沒有仰賴昂貴儀器或出國旅遊才找到這份樂趣。`;
+        }
+      }
+    }
+
+    function applyInspiration(idx) {
+      const item = INSPIRATIONS[idx];
+      if (!item) return;
+      appState.activeInsp = idx;
+
+      for (let i = 0; i < INSPIRATIONS.length; i++) {
+        const btn = document.getElementById(`insp-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+
+      const objEl = document.getElementById('q2-object');
+      const senseEl = document.getElementById('q2-sense');
+      const imgEl = document.getElementById('q2-imagine');
+      const feelEl = document.getElementById('q2-feeling');
+
+      if (objEl) objEl.value = item.object;
+      if (senseEl) senseEl.value = item.sense;
+      if (imgEl) imgEl.value = item.imagine;
+      if (feelEl) feelEl.value = item.feeling;
+
+      updateJournal();
+    }
+
+    function updateJournal() {
+      const objEl = document.getElementById('q2-object');
+      const senseEl = document.getElementById('q2-sense');
+      const imgEl = document.getElementById('q2-imagine');
+      const feelEl = document.getElementById('q2-feeling');
+
+      appState.q2 = {
+        object: objEl ? objEl.value : '',
+        sense: senseEl ? senseEl.value : '視覺（看見形狀與光影）',
+        imagine: imgEl ? imgEl.value : '',
+        feeling: feelEl ? feelEl.value : ''
+      };
+
+      const preview = document.getElementById('journal-preview');
+      const tag = document.getElementById('journal-status-tag');
+      const hasContent = appState.q2.object.trim() || appState.q2.imagine.trim() || appState.q2.feeling.trim();
+
+      if (tag) {
+        if (appState.q2.object.trim() && appState.q2.imagine.trim() && appState.q2.feeling.trim()) {
+          tag.textContent = `已完成手札`;
+        } else if (hasContent) {
+          tag.textContent = `書寫中`;
+        } else {
+          tag.textContent = `尚未填寫`;
+        }
+      }
+
+      if (preview) {
+        if (!hasContent) {
+          preview.innerHTML = `<p class="muted" style="margin:0;">左方填寫完成後，這裡會自動編排成一篇屬於你的「兒時記趣手札」，還能一鍵下載儲存為文字檔，交給老師或留作紀念。</p>`;
+        } else {
+          const safeObj = escapeHtml(appState.q2.object || `（尚未填寫觀察事物）`);
+          const safeSense = escapeHtml(appState.q2.sense);
+          const safeImg = escapeHtml(appState.q2.imagine || `（尚未寫出奇幻想像）`);
+          const safeFeel = escapeHtml(appState.q2.feeling || `（尚未記錄內心感受）`);
+          preview.innerHTML = `
+            <p style="margin:0;"><strong>【觀察起點】</strong>我在日常生活中留意到：${safeObj}。</p>
+            <p style="margin:0;"><strong>【感官密碼】</strong>透過「${safeSense}」，我展開了奇幻聯想——</p>
+            <p style="margin:0; padding-left:var(--space-md); border-left:var(--rule-moss-left);">${safeImg}</p>
+            <p style="margin:0;"><strong>【物外之趣】</strong>這段短短的體驗讓我感受到：${safeFeel}。</p>
+          `;
+        }
+      }
+
+      updateProgressUI();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function downloadJournal() {
+      const msg = document.getElementById('journal-msg');
+      if (!appState.q2.object.trim() && !appState.q2.imagine.trim()) {
+        if (msg) {
+          msg.className = 'feedback-inline is-visible is-wrong';
+          msg.textContent = `請先在左方輸入你的觀察與想像內容，或點選上方的靈感卡，再下載手札喔！`;
+        }
+        return;
+      }
+
+      const content = [
+        `《兒時記趣》第 7 單元：奇妙的飛行——延伸探索學習手札`,
+        `==================================================`,
+        ``,
+        `【課本想一想（一）筆記】`,
+        appState.q1Text.trim() ? appState.q1Text.trim() : `（尚未填寫）`,
+        ``,
+        `【課本想一想（二）我的生活想像經驗】`,
+        `1. 觀察到的事物：${appState.q2.object.trim()}`,
+        `2. 運用的感官：${appState.q2.sense}`,
+        `3. 想像成的景象：${appState.q2.imagine.trim()}`,
+        `4. 得到的物外之趣：${appState.q2.feeling.trim()}`,
+        ``,
+        `--------------------------------------------------`,
+        `敏銳觀察 ＋ 豐富想像 ＝ 屬於自己的物外之趣`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: '兒時記趣_奇妙的飛行學習手札.txt'
+        });
+        if (msg) {
+          msg.className = 'feedback-inline is-visible is-correct';
+          msg.textContent = `已匯出《奇妙的飛行學習手札.txt》！`;
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const step1Done = appState.exploredTurtles.length > 0;
+      const step2Done = appState.matchSolved || appState.q1Text.trim().length >= 12;
+      const step3Done = appState.quiz.q1 === 'B' && appState.quiz.q2 === 'C';
+      const step4Done = appState.q2.object.trim().length > 0 && appState.q2.imagine.trim().length > 0;
+
+      const flags = [step1Done, step2Done, step3Done, step4Done];
+      let doneCount = 0;
+
+      flags.forEach(function(done, i) {
+        if (done) doneCount++;
+        const pill = document.getElementById(`nav-step-${i + 1}`);
+        if (pill) pill.classList.toggle('is-done', done);
+      });
+
+      const sumEl = document.getElementById('progress-summary');
+      if (sumEl) sumEl.textContent = `已完成 ${doneCount} / 4 項探索`;
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設紀錄`;
+
+      appState = {
+        currentScene: 0,
+        selectedTurtle: '',
+        exploredTurtles: [],
+        matches: { steam: '', bird: '', pot: '', fan: '' },
+        matchSolved: false,
+        feelings: [],
+        feelingsVerified: false,
+        q1Text: '',
+        q1ModelOpen: false,
+        quiz: { q1: '', q2: '' },
+        q2: { object: '', sense: '視覺（看見形狀與光影）', imagine: '', feeling: '' },
+        activeInsp: -1
+      };
+
+      restoreUI();
+      persistState();
+    }
+
+    function restoreUI() {
+      selectScene(appState.currentScene || 0);
+
+      const kuehBtn = document.getElementById('turtle-kueh');
+      const mianBtn = document.getElementById('turtle-mian');
+      if (kuehBtn) {
+        kuehBtn.classList.toggle('is-selected', appState.selectedTurtle === 'kueh');
+        kuehBtn.setAttribute('aria-pressed', appState.selectedTurtle === 'kueh' ? 'true' : 'false');
+      }
+      if (mianBtn) {
+        mianBtn.classList.toggle('is-selected', appState.selectedTurtle === 'mian');
+        mianBtn.setAttribute('aria-pressed', appState.selectedTurtle === 'mian' ? 'true' : 'false');
+      }
+      const turtleFb = document.getElementById('turtle-feedback');
+      if (turtleFb && !appState.selectedTurtle) turtleFb.className = 'feedback-inline';
+
+      const steamEl = document.getElementById('match-steam');
+      const birdEl = document.getElementById('match-bird');
+      const potEl = document.getElementById('match-pot');
+      const fanEl = document.getElementById('match-fan');
+      if (steamEl) steamEl.value = appState.matches.steam || '';
+      if (birdEl) birdEl.value = appState.matches.bird || '';
+      if (potEl) potEl.value = appState.matches.pot || '';
+      if (fanEl) fanEl.value = appState.matches.fan || '';
+      checkMatchAnswer();
+
+      renderFeelingButtons();
+      if (appState.feelingsVerified) {
+        verifyFeelings();
+      } else {
+        const ffb = document.getElementById('feeling-feedback');
+        if (ffb) ffb.className = 'feedback-inline';
+      }
+
+      const q1Ta = document.getElementById('q1-textarea');
+      if (q1Ta) q1Ta.value = appState.q1Text || '';
+      const q1Model = document.getElementById('q1-model-box');
+      if (q1Model) q1Model.classList.toggle('is-open', Boolean(appState.q1ModelOpen));
+
+      if (appState.quiz.q1) {
+        renderQuizState(1, appState.quiz.q1);
+      } else {
+        const fb1 = document.getElementById('quiz-fb-1');
+        if (fb1) fb1.className = 'feedback-inline';
+        document.querySelectorAll('#quiz-q1 .quiz-option-btn').forEach(function(b) {
+          b.classList.remove('is-chosen-correct', 'is-chosen-wrong');
+        });
+      }
+
+      if (appState.quiz.q2) {
+        renderQuizState(2, appState.quiz.q2);
+      } else {
+        const fb2 = document.getElementById('quiz-fb-2');
+        if (fb2) fb2.className = 'feedback-inline';
+        document.querySelectorAll('#quiz-q2 .quiz-option-btn').forEach(function(b) {
+          b.classList.remove('is-chosen-correct', 'is-chosen-wrong');
+        });
+      }
+
+      for (let i = 0; i < INSPIRATIONS.length; i++) {
+        const btn = document.getElementById(`insp-${i}`);
+        if (btn) btn.classList.toggle('is-active', appState.activeInsp === i);
+      }
+
+      const objEl = document.getElementById('q2-object');
+      const senseEl = document.getElementById('q2-sense');
+      const imgEl = document.getElementById('q2-imagine');
+      const feelEl = document.getElementById('q2-feeling');
+      if (objEl) objEl.value = (appState.q2 && appState.q2.object) || '';
+      if (senseEl) senseEl.value = (appState.q2 && appState.q2.sense) || '視覺（看見形狀與光影）';
+      if (imgEl) imgEl.value = (appState.q2 && appState.q2.imagine) || '';
+      if (feelEl) feelEl.value = (appState.q2 && appState.q2.feeling) || '';
+
+      updateJournal();
+      updateProgressUI();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient state persistence error */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (err) {
+          /* Fallback to default initial state */
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

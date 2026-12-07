@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>兒時記趣｜第三單元：課文與注釋詳解（上）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette: unbleached linen, river clay, sumi charcoal, moss & cinnabar */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #3e5b3a;
+      --positive-bg: #e1e8de;
+      --warning: #8a6f48;
+      --error-bg: #f3e2df;
+      --tertiary-soft: #f2e5e2;
+      --secondary-soft: #e4eae2;
+      --ink-wash-light: rgba(28, 27, 24, 0.06);
+      --ink-wash-mid: rgba(28, 27, 24, 0.14);
+      --ink-wash-mist: rgba(74, 93, 70, 0.16);
+      --paper-glow: rgba(244, 241, 234, 0.92);
+
+      --focus: #1c1b18;
+
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Subtle paper grain & ink-wash background wash */
+    .paper-canvas {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 88% 4%, var(--ink-wash-mist), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 8% 35%, var(--ink-wash-light), transparent 72%);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-mono {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Kiln defining treatment 1: Vertical cinnabar seal stamp (one per page) */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+      position: relative;
+    }
+    .seal-stamp {
+      border: 1.5px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      background-color: var(--tertiary-soft);
+      border-radius: var(--rounded);
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    /* Series navigation breadcrumb bar */
+    .series-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .series-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .stage-anchor {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .stage-anchor:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Kiln defining treatment 2: Washi-stone panel with 2px sumi left spine */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .washi-card .metric-note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress & Summary Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section separators */
+    .lesson-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lesson-section.first-section {
+      padding-top: var(--space-md);
+      border-top: none;
+    }
+
+    /* Buttons (Kiln: 2px radius, sumi primary or outline secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--rule-linen);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Classical Chinese Interactive Reader Split (Text + Annotation Inspector) */
+    .reader-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scroll-paper {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--outline);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      position: relative;
+    }
+    .scroll-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    .classical-passage {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      line-height: 2.15;
+      color: var(--on-surface);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .gloss-btn {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--secondary);
+      padding: 0 var(--space-xs);
+      margin: 0 1px;
+      font-family: var(--font-headline);
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .gloss-btn:hover {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .gloss-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-bottom-color: var(--secondary);
+    }
+    .gloss-btn.seen::after {
+      content: "·";
+      color: var(--tertiary);
+      margin-left: 1px;
+      font-weight: 700;
+    }
+    .gloss-btn.active.seen::after {
+      color: var(--on-primary);
+    }
+
+    .translation-drawer {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.96875rem;
+      line-height: 1.75;
+    }
+    .translation-drawer[hidden] {
+      display: none;
+    }
+
+    /* Annotation Inspector Card */
+    .inspector-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .inspector-term-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .inspector-term {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .phonetic-tag {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+    }
+    .inspector-block-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .inspector-text {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.65;
+    }
+    .gloss-chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .gloss-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .gloss-chip:hover {
+      background-color: var(--surface-container);
+    }
+    .gloss-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Causal Formula & Schematic Diagram */
+    .schematic-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .causal-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: stretch;
+      margin-top: var(--space-md);
+    }
+    .causal-node {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .causal-node.outcome {
+      border-top-color: var(--tertiary);
+      background-color: var(--tertiary-soft);
+    }
+    .causal-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Kiln Table for Polyphone & Word Meaning Comparison */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    .word-highlight {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Ink-Wash Interactive Simulation Stage (Section 3) */
+    .ink-stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .canvas-frame {
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ink-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      overflow: hidden;
+    }
+    #inkSceneCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-xs) 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .sim-controls-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-btn-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step-choice-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .step-choice-btn.active {
+      background-color: var(--surface-container);
+      border-left-color: var(--tertiary);
+      border-color: var(--outline);
+      border-left-width: 3px;
+    }
+    .step-choice-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .step-choice-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 28px;
+      cursor: pointer;
+    }
+
+    /* Quiz / Guided Checkpoint Cards */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt-btn.correct {
+      background-color: var(--positive-bg);
+      box-shadow: inset 3px 0 0 var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-opt-btn.wrong {
+      background-color: var(--error-bg);
+      box-shadow: inset 3px 0 0 var(--error);
+      border-color: var(--error);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      background-color: var(--background);
+      border-left: 3px solid var(--secondary);
+    }
+    .quiz-feedback.is-error {
+      background-color: var(--error-bg);
+      border-left-color: var(--error);
+    }
+    .quiz-feedback.is-success {
+      background-color: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback[hidden] {
+      display: none;
+    }
+
+    /* Reflection / Creative Notebook Section */
+    .reflection-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .ink-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      line-height: 1.65;
+      resize: vertical;
+    }
+    .saved-card-preview {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Footer & Next Unit Preview */
+    .unit-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 820px) {
+      .reader-split,
+      .ink-stage-layout {
+        grid-template-columns: 1fr;
+      }
+      .causal-flow {
+        grid-template-columns: 1fr;
+      }
+      .causal-arrow {
+        transform: rotate(90deg);
+        padding: var(--space-xs) 0;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.14em;
+      }
+      .ink-canvas-wrap {
+        min-height: 280px;
+        height: 290px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="paper-canvas">
+  <div class="page-grid">
+
+    <!-- Series Orientation Bar (non-sticky header) -->
+    <header class="series-bar" aria-label="課程單元導覽">
+      <div class="kicker">
+        <span class="kicker-mono">UNIT 03 / 06</span>
+        <span>國一國文・《兒時記趣》沈復</span>
+      </div>
+      <nav class="series-pill-row" aria-label="本單元學習關卡">
+        <a class="stage-anchor" href="#sec-para1">第一關：第一段總說</a>
+        <a class="stage-anchor" href="#sec-para2">第二關：第二段蚊化鶴</a>
+        <a class="stage-anchor" href="#sec-inklab">第三關：素帳噴煙畫境</a>
+        <a class="stage-anchor" href="#sec-quiz">第四關：隨堂闖關與思考</a>
+      </nav>
+    </header>
+
+    <!-- Title Block with Kiln Cinnabar Stamp & Ink-Wash Vignette -->
+    <section class="title-block">
+      <div>
+        <div class="kicker">第三單元｜課文與注釋詳解（上）— 第一段與第二段</div>
+        <h1 class="display-title">從明察秋毫到青雲白鶴</h1>
+        <p class="subhead-moss">打開一雙「童心之眼」，看清沈復如何用細膩觀察力與水墨般的想像力，把嗡嗡夏蚊變成雲端白鶴。</p>
+        <p class="prose">
+          在上一單元認識了作者沈復與《浮生六記》之後，我們正式走進〈兒時記趣〉的課文。為了讓你學得紮實又輕鬆，我們把課文與注釋拆成（上）、（下）兩個單元：今天先專攻<strong>第一段（總說：觀察力與物外之趣）</strong>與<strong>第二段（夏蚊成雷、素帳噴煙化白鶴）</strong>，一步步搞懂每個文言詞義、破音字與想像魔法。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="單元印記：物外之趣">物外之趣</div>
+    </section>
+
+    <!-- Learning Progress Strip -->
+    <section class="card-grid" aria-label="本單元學習進度">
+      <div class="washi-card">
+        <div class="kicker kicker-mono">STEP 01 / GLOSSARY</div>
+        <div class="metric-val" id="stat-gloss">2 / 16</div>
+        <div class="metric-note">已點讀課本注釋詞條</div>
+      </div>
+      <div class="washi-card">
+        <div class="kicker kicker-mono">STEP 02 / INK LAB</div>
+        <div class="metric-val" id="stat-lab">實景：夏蚊</div>
+        <div class="metric-note">素帳噴煙想像實驗進度</div>
+      </div>
+      <div class="washi-card">
+        <div class="kicker kicker-mono">STEP 03 / CHECKPOINT</div>
+        <div class="metric-val" id="stat-quiz">0 / 6</div>
+        <div class="metric-note">隨堂引導問答已答對題數</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Paragraph 1 -->
+    <section id="sec-para1" class="lesson-section first-section reveal-item">
+      <div>
+        <div class="kicker">第一關｜課文第一段精讀（結構：全文總說）</div>
+        <h2 class="section-heading">為什麼作者總是能找到「物外之趣」？</h2>
+        <p class="prose">
+          閱讀古文時，第一段往往是整篇文章的「總綱」。請先試著自己默讀一次原文，再點擊畫有綠色底線的詞語，查看課本注釋與小老師提醒。
+        </p>
+      </div>
+
+      <div class="reader-split">
+        <div class="scroll-paper">
+          <div class="scroll-header">
+            <span class="kicker kicker-mono">PARAGRAPH 01 · 原文點讀</span>
+            <button type="button" class="btn btn-secondary" id="btn-trans-1" aria-expanded="false" onclick="toggleTranslation(1)">
+              顯示第一段白話語譯
+            </button>
+          </div>
+          <p class="classical-passage" aria-label="兒時記趣第一段課文">
+            <button type="button" class="gloss-btn active" data-gloss="p1_yu" onclick="selectGloss('p1_yu')">余</button>憶童稚時，能<button type="button" class="gloss-btn" data-gloss="p1_zhangmu" onclick="selectGloss('p1_zhangmu')">張目對日</button>，<button type="button" class="gloss-btn" data-gloss="p1_qiuhao" onclick="selectGloss('p1_qiuhao')">明察秋毫</button>。見<button type="button" class="gloss-btn" data-gloss="p1_miaoxiao" onclick="selectGloss('p1_miaoxiao')">藐小微物</button>，必細察其紋理，故時有<button type="button" class="gloss-btn" data-gloss="p1_wuwai" onclick="selectGloss('p1_wuwai')">物外之趣</button>。
+          </p>
+
+          <div class="gloss-chip-bank" aria-label="第一段注釋快速選單">
+            <button type="button" class="gloss-chip active" data-chip="p1_yu" onclick="selectGloss('p1_yu')">余／童稚</button>
+            <button type="button" class="gloss-chip" data-chip="p1_zhangmu" onclick="selectGloss('p1_zhangmu')">張目對日</button>
+            <button type="button" class="gloss-chip" data-chip="p1_qiuhao" onclick="selectGloss('p1_qiuhao')">明察秋毫</button>
+            <button type="button" class="gloss-chip" data-chip="p1_miaoxiao" onclick="selectGloss('p1_miaoxiao')">藐小微物</button>
+            <button type="button" class="gloss-chip" data-chip="p1_wuwai" onclick="selectGloss('p1_wuwai')">物外之趣</button>
+          </div>
+
+          <div class="translation-drawer" id="trans-drawer-1" hidden>
+            <strong>第一段白話語譯：</strong><br>
+            我回想小時候，能夠睜大眼睛對著太陽看，視力極好，連極細小的東西都能看得清清楚楚。看見極細小的物品，必定仔細觀察它的紋路脈絡，所以時常能體會到事物本身以外的樂趣。
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-live="polite" id="inspector-p1">
+          <div class="inspector-term-row">
+            <span class="inspector-term" id="p1-term">余</span>
+            <span class="phonetic-tag" id="p1-phonetic">音 ㄩˊ（第一人稱代詞）</span>
+          </div>
+          <div class="inspector-block-title">課本釋義與詞意</div>
+          <p class="inspector-text" id="p1-meaning"></p>
+          <div class="inspector-block-title">國一閱讀小撇步</div>
+          <p class="inspector-text muted-note" id="p1-tip"></p>
+        </aside>
+      </div>
+
+      <!-- Causal Logic Visual -->
+      <div class="schematic-box">
+        <div class="kicker">結構拆解｜第一段「總說」的因果密碼</div>
+        <p class="muted-note" style="margin: var(--space-xs) 0 0;">注意文中的關鍵連接詞「<strong>故</strong>」（所以）——它把「原因」和「結果」緊緊扣在一起：</p>
+        <div class="causal-flow">
+          <div class="causal-node">
+            <span class="kicker kicker-mono">CAUSE 01 · 先天眼力</span>
+            <strong>張目對日，明察秋毫</strong>
+            <span class="muted-note">視力極佳，連極微小的細節都看得見。</span>
+          </div>
+          <div class="causal-arrow" aria-hidden="true">＋</div>
+          <div class="causal-node">
+            <span class="kicker kicker-mono">CAUSE 02 · 後天習慣</span>
+            <strong>見藐小微物，必細察其紋理</strong>
+            <span class="muted-note">看到小東西，一定耐心、細心地端詳它的紋路。</span>
+          </div>
+          <div class="causal-arrow" aria-hidden="true">→</div>
+          <div class="causal-node outcome">
+            <span class="kicker kicker-mono">RESULT · 全文主旨</span>
+            <strong>故時有物外之趣</strong>
+            <span class="muted-note">因此常能在平凡小物身上，發現超越事物本身的樂趣！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Check 1 -->
+      <div class="quiz-card" id="quiz-box-q1">
+        <div class="kicker">即時檢核 1｜抓住第一段的總綱</div>
+        <p class="quiz-q-title">根據課文第一段：「余憶童稚時，能張目對日，明察秋毫。見藐小微物，必細察其紋理，故時有物外之趣。」下列哪一個說明最正確？</p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 0, this)">
+            <span class="quiz-opt-letter">A</span>
+            <span>作者認為藐小微物很有趣，所以期許大家多去野外抓昆蟲來養。</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 1, this)">
+            <span class="quiz-opt-letter">B</span>
+            <span>本段為全文綱領，作者能時常體會到「物外之趣」，是因為喜歡細心觀察事物。</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q1', 2, this)">
+            <span class="quiz-opt-letter">C</span>
+            <span>作者用驚恐的語氣表達自己視力太好，連陽光都能直視的困擾。</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" id="feedback-q1" hidden></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Paragraph 2 -->
+    <section id="sec-para2" class="lesson-section reveal-item">
+      <div>
+        <div class="kicker">第二關｜課文第二段精讀（分述之一：夏蚊化鶴）</div>
+        <h2 class="section-heading">討厭的夏蚊，如何飛成「鶴唳雲端」的水墨奇景？</h2>
+        <p class="prose">
+          第一段說明了觀察的重要，第二段馬上帶來第一個例子。夏天蚊子嗡嗡叫，一般人只覺得煩躁想打死牠；但童年的沈復卻把它分成「戶外空曠處」與「室內蚊帳裡」兩場戲來欣賞！請逐一點擊課本畫線注釋，特別注意<strong>破音字讀音</strong>。
+        </p>
+      </div>
+
+      <div class="reader-split">
+        <div class="scroll-paper">
+          <div class="scroll-header">
+            <span class="kicker kicker-mono">PARAGRAPH 02 · 原文點讀</span>
+            <button type="button" class="btn btn-secondary" id="btn-trans-2" aria-expanded="false" onclick="toggleTranslation(2)">
+              顯示第二段白話語譯
+            </button>
+          </div>
+          <p class="classical-passage" aria-label="兒時記趣第二段課文">
+            <button type="button" class="gloss-btn active" data-gloss="p2_leiming" onclick="selectGloss('p2_leiming')">夏蚊成雷</button>，<button type="button" class="gloss-btn" data-gloss="p2_sini" onclick="selectGloss('p2_sini')">私擬</button>作群鶴舞空，<button type="button" class="gloss-btn" data-gloss="p2_suoxiang" onclick="selectGloss('p2_suoxiang')">心之所向</button>，則<button type="button" class="gloss-btn" data-gloss="p2_huoqian" onclick="selectGloss('p2_huoqian')">或千或百</button>，果然鶴也。<button type="button" class="gloss-btn" data-gloss="p2_angshou" onclick="selectGloss('p2_angshou')">昂首</button>觀之，<button type="button" class="gloss-btn" data-gloss="p2_xiangjiang" onclick="selectGloss('p2_xiangjiang')">項為之強</button>。又留蚊於<button type="button" class="gloss-btn" data-gloss="p2_suzhang" onclick="selectGloss('p2_suzhang')">素帳</button>中，<button type="button" class="gloss-btn" data-gloss="p2_xupen" onclick="selectGloss('p2_xupen')">徐噴以煙</button>，使之沖煙飛鳴，<button type="button" class="gloss-btn" data-gloss="p2_qingyun" onclick="selectGloss('p2_qingyun')">作青雲白鶴觀</button>，果如鶴<button type="button" class="gloss-btn" data-gloss="p2_li" onclick="selectGloss('p2_li')">唳</button>雲端，為之<button type="button" class="gloss-btn" data-gloss="p2_yiran" onclick="selectGloss('p2_yiran')">怡然稱快</button>。
+          </p>
+
+          <div class="gloss-chip-bank" aria-label="第二段注釋快速選單">
+            <button type="button" class="gloss-chip active" data-chip="p2_leiming" onclick="selectGloss('p2_leiming')">夏蚊成雷</button>
+            <button type="button" class="gloss-chip" data-chip="p2_sini" onclick="selectGloss('p2_sini')">私擬</button>
+            <button type="button" class="gloss-chip" data-chip="p2_suoxiang" onclick="selectGloss('p2_suoxiang')">心之所向</button>
+            <button type="button" class="gloss-chip" data-chip="p2_huoqian" onclick="selectGloss('p2_huoqian')">或千或百</button>
+            <button type="button" class="gloss-chip" data-chip="p2_angshou" onclick="selectGloss('p2_angshou')">昂首</button>
+            <button type="button" class="gloss-chip" data-chip="p2_xiangjiang" onclick="selectGloss('p2_xiangjiang')">項為之強</button>
+            <button type="button" class="gloss-chip" data-chip="p2_suzhang" onclick="selectGloss('p2_suzhang')">素帳</button>
+            <button type="button" class="gloss-chip" data-chip="p2_xupen" onclick="selectGloss('p2_xupen')">徐噴以煙</button>
+            <button type="button" class="gloss-chip" data-chip="p2_qingyun" onclick="selectGloss('p2_qingyun')">作青雲白鶴觀</button>
+            <button type="button" class="gloss-chip" data-chip="p2_li" onclick="selectGloss('p2_li')">唳</button>
+            <button type="button" class="gloss-chip" data-chip="p2_yiran" onclick="selectGloss('p2_yiran')">怡然稱快</button>
+          </div>
+
+          <div class="translation-drawer" id="trans-drawer-2" hidden>
+            <strong>第二段白話語譯：</strong><br>
+            夏天的蚊子成群飛舞，嗡嗡聲像打雷一樣響亮，我暗自把牠們比擬作一群白鶴在空中飛舞。心裡這麼想著，那麼成千上百隻蚊子，看起來真的就變成白鶴了。我抬起頭專心看著牠們，脖子都因此僵硬了。我又把蚊子留在白色的蚊帳裡面，用煙慢慢地噴向牠們，讓牠們衝著煙霧一邊飛一邊叫，當作是白鶴在青雲中飛舞的景象來看，果然就像白鶴在雲端高聲鳴叫一樣，我為這景象高興得拍手叫好。
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-live="polite" id="inspector-p2">
+          <div class="inspector-term-row">
+            <span class="inspector-term" id="p2-term">夏蚊成雷</span>
+            <span class="phonetic-tag" id="p2-phonetic">寫作技巧：誇飾修辭</span>
+          </div>
+          <div class="inspector-block-title">課本注釋</div>
+          <p class="inspector-text" id="p2-meaning"></p>
+          <div class="inspector-block-title">詞性與文意拆解</div>
+          <p class="inspector-text muted-note" id="p2-tip"></p>
+        </aside>
+      </div>
+
+      <!-- Polyphone & Key Word Table (Kiln styling) -->
+      <div class="schematic-box">
+        <div class="kicker">字音與一詞多義辨析｜段考必考三組字</div>
+        <div class="table-wrap" style="margin-top: var(--space-sm);">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>字詞</th>
+                <th>本單元讀音與詞義</th>
+                <th>容易混淆的用法（對照記清楚）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="word-highlight">強</span></td>
+                <td>音 <strong>ㄐㄧㄤˋ</strong>，僵硬。「項為之<strong>強</strong>」指脖子僵硬。</td>
+                <td>音 ㄑㄧㄤˊ（強大、強壯）、音 ㄑㄧㄤˇ（勉強）。切記這裡不念 ㄑㄧㄤˊ！</td>
+              </tr>
+              <tr>
+                <td><span class="word-highlight">為</span></td>
+                <td>「項<strong>為</strong>之強」：音 <strong>ㄨㄟˋ</strong>，因為。<br>「<strong>為</strong>之怡然稱快」：音 <strong>ㄨㄟˋ</strong>，因為。</td>
+                <td>預告第四段：「盡為所吞」的「為」音 ㄨㄟˊ，作「被」解；兩者讀音與意思都不同。</td>
+              </tr>
+              <tr>
+                <td><span class="word-highlight">之</span></td>
+                <td>1.「昂首觀<strong>之</strong>」「使<strong>之</strong>沖煙飛鳴」：代詞，指「蚊子」。<br>2.「項為<strong>之</strong>強」：代詞，指「抬頭看蚊子」這件事。<br>3.「物外<strong>之</strong>趣」「心<strong>之</strong>所向」：助詞，「的」。</td>
+                <td>讀文言文時，只要問自己「『之』代替誰？」就能瞬間讀懂句子！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Guided Check 2 -->
+      <div class="quiz-card" id="quiz-box-q2">
+        <div class="kicker">即時檢核 2｜讀懂「項為之強」的畫面</div>
+        <p class="quiz-q-title">「昂首觀之，項為之強。」這句話呈現出作者當時什麼樣的狀態？</p>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 0, this)">
+            <span class="quiz-opt-letter">A</span>
+            <span>作者想用科學實驗的精神，測量蚊子的飛行速度。</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 1, this)">
+            <span class="quiz-opt-letter">B</span>
+            <span>作者抬頭看得出神，完全沉浸在對蚊子化為白鶴的想像之中。</span>
+          </button>
+          <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q2', 2, this)">
+            <span class="quiz-opt-letter">C</span>
+            <span>蚊子數量太少找不到，作者抬頭張望許久而感到不耐煩。</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" id="feedback-q2" hidden></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Ink-Wash Interactive Lab -->
+    <section id="sec-inklab" class="lesson-section reveal-item">
+      <div>
+        <div class="kicker">第三關｜水墨造境實驗室：想像力的兩步變身</div>
+        <h2 class="section-heading">親自體驗「徐噴以煙，作青雲白鶴觀」</h2>
+        <p class="prose">
+          為什麼把蚊子關進白色的蚊帳（<strong>素帳</strong>），再用煙慢慢噴（<strong>徐噴以煙</strong>），就能看見「鶴唳雲端」？這其實是一個結合「實景道具」與「心靈濾鏡」的絕妙過程。請依序切換下方三個步驟，並滑動煙霧濃度，觀察水墨畫面的轉變！
+        </p>
+      </div>
+
+      <div class="ink-stage-layout">
+        <div class="canvas-frame">
+          <div class="ink-canvas-wrap">
+            <canvas id="inkSceneCanvas" aria-label="兒時記趣第二段水墨動態畫境：呈現蚊子在素帳與煙霧中化為白鶴的過程"></canvas>
+          </div>
+          <div class="canvas-caption-bar">
+            <span id="canvas-stage-caption">目前畫境：第一幕・戶外「夏蚊成雷」—— 蚊群飛舞，嗡嗡聲如雷鳴。</span>
+            <span class="kicker kicker-mono" id="canvas-smoke-readout">SMOKE 0%</span>
+          </div>
+        </div>
+
+        <div class="sim-controls-panel">
+          <div class="kicker">步驟切換｜跟著沈復開啟想像濾鏡</div>
+          <div class="step-btn-group">
+            <button type="button" class="step-choice-btn active" id="sim-step-1" onclick="setInkStage(1)">
+              <span class="step-choice-title">步驟一｜實景：夏蚊成雷</span>
+              <span class="step-choice-sub">聽到蚊子成群嗡嗡叫（誇飾修辭）</span>
+            </button>
+            <button type="button" class="step-choice-btn" id="sim-step-2" onclick="setInkStage(2)">
+              <span class="step-choice-title">步驟二｜搭景：留蚊素帳，徐噴以煙</span>
+              <span class="step-choice-sub">白蚊帳當畫布，緩緩噴煙製造雲霧</span>
+            </button>
+            <button type="button" class="step-choice-btn" id="sim-step-3" onclick="setInkStage(3)">
+              <span class="step-choice-title">步驟三｜化境：青雲白鶴觀，鶴唳雲端</span>
+              <span class="step-choice-sub">蚊子化作白鶴沖煙鳴叫，怡然稱快！</span>
+            </button>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="smokeSlider">「徐噴以煙」煙霧濃度調整</label>
+              <span id="smokePercentLabel">0%</span>
+            </div>
+            <input type="range" id="smokeSlider" min="0" max="100" value="0" oninput="onSmokeInput(this.value)">
+          </div>
+
+          <div class="washi-card" style="background-color: var(--background);">
+            <div class="kicker kicker-mono">REALITY VS IMAGINATION</div>
+            <p class="inspector-text" id="stage-compare-text" style="margin-top: var(--space-xs);">
+              <strong>現實所見：</strong>成群的夏蚊發出嗡嗡噪聲。<br>
+              <strong>想像轉化：</strong>聲音被誇飾為「雷鳴」，試著按下一步把蚊子請進素帳吧！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Comprehensive Quiz & Creative Reflection -->
+    <section id="sec-quiz" class="lesson-section reveal-item">
+      <div>
+        <div class="kicker">第四關｜綜合闖關與課本「問題思考」</div>
+        <h2 class="section-heading">檢驗你的文言功力，再輪到你來發揮想像！</h2>
+        <p class="prose">
+          完成了第一、二段的詞義與畫境體驗，接下來透過四題精選練習確認學習成果，最後寫下屬於你自己的「素帳煙霧」新想像。
+        </p>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: minmax(0, 1fr);">
+        <!-- Q3 -->
+        <div class="quiz-card" id="quiz-box-q3">
+          <div class="kicker">闖關第 1 題｜破音字與字音辨析</div>
+          <p class="quiz-q-title">關於「昂首觀之，項為之強」與「鶴唳雲端」，下列哪一組讀音完全正確？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 0, this)">
+              <span class="quiz-opt-letter">A</span>
+              <span>為：ㄨㄟˊ ／ 強：ㄑㄧㄤˊ ／ 唳：ㄌㄧㄝˋ</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 1, this)">
+              <span class="quiz-opt-letter">B</span>
+              <span>為：ㄨㄟˋ ／ 強：ㄐㄧㄤˋ ／ 唳：ㄌㄧˋ</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q3', 2, this)">
+              <span class="quiz-opt-letter">C</span>
+              <span>為：ㄨㄟˋ ／ 強：ㄑㄧㄤˇ ／ 唳：ㄌㄟˋ</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="feedback-q3" hidden></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-card" id="quiz-box-q4">
+          <div class="kicker">闖關第 2 題｜詞義與句子理解</div>
+          <p class="quiz-q-title">「又留蚊於素帳中，徐噴以煙」這句話中，「素」與「徐」分別是什麼意思？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 0, this)">
+              <span class="quiz-opt-letter">A</span>
+              <span>「素」指白色的；「徐」指緩慢地。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 1, this)">
+              <span class="quiz-opt-letter">B</span>
+              <span>「素」指樸素簡陋的；「徐」指快速猛烈地。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q4', 2, this)">
+              <span class="quiz-opt-letter">C</span>
+              <span>「素」指吃素的；「徐」指姓徐的朋友。</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="feedback-q4" hidden></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-card" id="quiz-box-q5">
+          <div class="kicker">闖關第 3 題｜寫作手法分析（課本應用練習）</div>
+          <p class="quiz-q-title">本文第二段的物外之趣，建立在平凡的蚊子上。關於這段的寫作手法，下列敘述何者正確？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 0, this)">
+              <span class="quiz-opt-letter">A</span>
+              <span>用蚊子的渺小對比白鶴的巨大，目的是批判蚊子太擾人。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 1, this)">
+              <span class="quiz-opt-letter">B</span>
+              <span>發揮豐富的想像力，將蚊子巧妙地比喻為鶴，令人感到新奇。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q5', 2, this)">
+              <span class="quiz-opt-letter">C</span>
+              <span>運用科學家的冷靜視角，詳細記錄蚊子飛行的高度與數量。</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="feedback-q5" hidden></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-card" id="quiz-box-q6">
+          <div class="kicker">闖關第 4 題｜語氣與心情體會</div>
+          <p class="quiz-q-title">第二段結尾「果如鶴唳雲端，為之怡然稱快」，讀這句時應該用什麼樣的語氣？</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q6', 0, this)">
+              <span class="quiz-opt-letter">A</span>
+              <span>驚恐嚇到、急促緊張的語氣（類似嚇了一跳）。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q6', 1, this)">
+              <span class="quiz-opt-letter">B</span>
+              <span>安適愉快、得意叫好的舒暢語氣，展現滿滿的成就感與童趣。</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('q6', 2, this)">
+              <span class="quiz-opt-letter">C</span>
+              <span>無奈嘆息、覺得煙霧太嗆鼻的抱怨語氣。</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="feedback-q6" hidden></div>
+        </div>
+      </div>
+
+      <!-- Textbook Creative Prompt -->
+      <div class="reflection-box">
+        <div class="kicker">課本問題思考（三）｜換你接力想像！</div>
+        <h3 class="section-heading" style="font-size: 1.375rem;">「留蚊於素帳中，徐噴以煙，使之沖煙飛鳴」</h3>
+        <p class="muted-note" style="margin: 0;">
+          除了可以想像成「鶴唳雲端」以外，如果把白蚊帳、煙霧和嗡嗡飛舞的小蚊子換成現代或童話裡的東西，你還會想像成什麼景象？可以點選下方靈感提示，或直接寫出你自己的點子：
+        </p>
+
+        <div class="btn-row" aria-label="想像力靈感提示">
+          <button type="button" class="btn btn-ghost" onclick="fillPromptIdea('把蚊子想像成穿越白雲的特技飛行員，嗡嗡聲就是飛機引擎聲！')">靈感一：雲海特技戰機</button>
+          <button type="button" class="btn btn-ghost" onclick="fillPromptIdea('把素帳想成深山雲霧，蚊子就像提著微光在霧氣裡穿梭的小精靈。')">靈感二：霧林穿梭小精靈</button>
+          <button type="button" class="btn btn-ghost" onclick="fillPromptIdea('像科幻電影裡在星雲中快速巡航的小型太空船隊。')">靈感三：星雲巡航太空船</button>
+        </div>
+
+        <div>
+          <label class="field-label" for="creativeNoteInput">我的「青雲新想像」筆記：</label>
+          <textarea id="creativeNoteInput" class="ink-textarea" placeholder="例：我會把素帳裡的煙想像成山谷的晨霧，蚊子就像是乘風破浪的小飛龍…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="saveCreativeNote()">蓋章收藏筆記</button>
+          <button type="button" class="btn btn-secondary" id="resetProgressBtn" onclick="handleResetProgress(this)">重設本單元進度</button>
+          <span class="inline-status" id="noteStatusMsg" aria-live="polite"></span>
+        </div>
+
+        <div class="saved-card-preview" id="savedNotePreview" hidden>
+          <div class="kicker kicker-mono">MY IMAGINATION STAMP · 已收藏的童趣靈感</div>
+          <p id="savedNoteContent" style="margin: var(--space-xs) 0 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Unit Bridge -->
+    <footer class="unit-footer">
+      <div>
+        <strong>下集預告｜第四單元：課文與注釋詳解（下）— 第三段與第四段</strong><br>
+        接下來我們會走進土牆與草叢，把小草當森林、蟲蟻當野獸（神遊其中，怡然自得），還會遇見「拔山倒樹而來」的龐然大物癩蝦蟆，聽聽「怡然」和「呀然」究竟差在哪裡！
+      </div>
+      <div class="muted-note">
+        資料依據：國語文第一冊第七課〈兒時記趣〉（節選自清・沈復《浮生六記》）課文、注釋、鑑賞分析與問題思考。
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Grounded Textbook Data (Paragraph 1 & Paragraph 2)
+    // =========================================================================
+    const GLOSS_DATA = {
+      p1_yu: {
+        para: 1,
+        term: `余 ／ 童稚`,
+        phonetic: `余 ㄩˊ ｜ 稚 ㄓˋ`,
+        meaning: `余：第一人稱代詞，「我」。童稚：幼年、童年時期。`,
+        tip: `「余」在文言文裡常指「我」（與「吾」、「予」同義）。開頭點明「憶童稚時」，說明整篇文章是成年後的回憶。`
+      },
+      p1_zhangmu: {
+        para: 1,
+        term: `張目對日`,
+        phonetic: `張 ㄓㄤ ｜ 目 ㄇㄨˋ`,
+        meaning: `睜大眼睛看著太陽，形容童年視力極強、好奇心十足。`,
+        tip: `小叮嚀：這是古人回憶童年的誇飾體驗，現代醫學提醒千萬不要真的用眼睛直視太陽喔！`
+      },
+      p1_qiuhao: {
+        para: 1,
+        term: `明察秋毫`,
+        phonetic: `察 ㄔㄚˊ ｜ 毫 ㄏㄠˊ`,
+        meaning: `視力很好，能看見極微小的東西。秋毫，鳥獸在秋天新長的細毛，比喻極微小的東西。`,
+        tip: `重要成語！「明察秋毫」後來也常指人觀察入微、看事非常清楚，不會放過任何小細節。`
+      },
+      p1_miaoxiao: {
+        para: 1,
+        term: `藐小微物`,
+        phonetic: `藐 ㄇㄧㄠˇ（秒）`,
+        meaning: `極細小的物品。「藐」，音秒，細小、微小的意思。`,
+        tip: `注意「藐」的讀音與字形：上「艹」下「貌」，讀作 ㄇㄧㄠˇ，和「渺小」的「渺」同音同義。`
+      },
+      p1_wuwai: {
+        para: 1,
+        term: `物外之趣`,
+        phonetic: `之 ㄓ（助詞：的）`,
+        meaning: `事物本身以外的樂趣。`,
+        tip: `全文核心關鍵詞！事物本身很普通（蚊子、土石、雜草），但透過觀察和想像產生的樂趣，就是「物外之趣」。`
+      },
+      p2_leiming: {
+        para: 2,
+        term: `夏蚊成雷`,
+        phonetic: `修辭：誇飾`,
+        meaning: `夏天的蚊子成群飛舞，嗡嗡聲好像雷鳴一般。`,
+        tip: `課本寫作重點：這一句用「誇飾修辭」把微弱的蚊子嗡嗡聲放大成打雷聲，立刻讓讀者感受到滿屋蚊群的震撼感！`
+      },
+      p2_sini: {
+        para: 2,
+        term: `私擬`,
+        phonetic: `私 ㄙ ｜ 擬 ㄋㄧˇ`,
+        meaning: `私自比擬。「私」，心裡暗自；「擬」，比擬、比作。`,
+        tip: `代表這場遊戲是作者在腦海裡偷偷上演的「內心小劇場」，沒有跟大人說，自己玩得超開心。`
+      },
+      p2_suoxiang: {
+        para: 2,
+        term: `心之所向`,
+        phonetic: `向 ㄒㄧㄤˋ（往、到）`,
+        meaning: `內心所想到的。「向」，往、到。`,
+        tip: `只要心念一動、想像力往白鶴飛舞的方向去，眼前的蚊子就真的變成了白鶴，說明「想像力決定你看到的世界」。`
+      },
+      p2_huoqian: {
+        para: 2,
+        term: `或千或百`,
+        phonetic: `或 ㄏㄨㄛˋ（大約、有的）`,
+        meaning: `形容數目很多。`,
+        tip: `注意「千」、「百」在這裡都不是精確數字，而是文言文裡用來表示「數量極多」的虛數。`
+      },
+      p2_angshou: {
+        para: 2,
+        term: `昂首`,
+        phonetic: `昂 ㄤˊ（抬頭）`,
+        meaning: `抬起頭來。「昂」，高舉、抬起；「首」，頭。`,
+        tip: `從低頭看小物變成「昂首」看空中，視線往上拉高，也帶出群鶴在天際飛舞的開闊空間感。`
+      },
+      p2_xiangjiang: {
+        para: 2,
+        term: `項為之強`,
+        phonetic: `為 ㄨㄟˋ ｜ 強 ㄐㄧㄤˋ`,
+        meaning: `脖子因此僵硬了。項，脖子的後部；為，音為，因為；之，此，指「抬頭看蚊子」這件事；強，音降，僵硬。`,
+        tip: `超級大考點！一次出現兩個破音字：「為」念 ㄨㄟˋ（因為），「強」念 ㄐㄧㄤˋ（僵硬），這句側面寫出作者看得出神又專注。`
+      },
+      p2_suzhang: {
+        para: 2,
+        term: `素帳`,
+        phonetic: `素 ㄙㄨˋ（白色的）`,
+        meaning: `白色的蚊帳。「素」，白色的（沒有染色的絲織品或布料）。`,
+        tip: `為什麼特別強調「素」帳？因為白色蚊帳就像一張空白宣紙或純白畫布，襯托青色煙霧和蚊子才好看！`
+      },
+      p2_xupen: {
+        para: 2,
+        term: `徐噴以煙`,
+        phonetic: `徐 ㄒㄩˊ ｜ 以 ㄧˇ`,
+        meaning: `用煙慢慢地噴（蚊子）。「徐」，緩慢；「以」，用。`,
+        tip: `句法小解密：文言文常把「以煙」放在動詞後面，原意就是「以煙徐噴之」（用煙慢慢噴蚊子）。`
+      },
+      p2_qingyun: {
+        para: 2,
+        term: `作青雲白鶴觀`,
+        phonetic: `觀 ㄍㄨㄢ（景象、看待）`,
+        meaning: `當作是白鶴在青雲中飛舞來看。`,
+        tip: `青白色的煙霧＝「青雲」，在煙裡飛的蚊子＝「白鶴」。「作……觀」就是「把它看成……的景象」。`
+      },
+      p2_li: {
+        para: 2,
+        term: `唳`,
+        phonetic: `音 ㄌㄧˋ（立）`,
+        meaning: `鳥類高聲鳴叫。`,
+        tip: `常與鶴搭配使用，例如成語「風聲鶴唳」（把風吹聲和鶴鳴聲都當成敵兵，形容非常驚慌）。`
+      },
+      p2_yiran: {
+        para: 2,
+        term: `怡然稱快`,
+        phonetic: `怡 ㄧˊ（和悅、快樂）`,
+        meaning: `高興叫好。`,
+        tip: `語氣小提醒：這四個字滿溢著「舒暢又開心」的成就感！請記住這個「怡然」，第四段還會出現對比的「呀然」喔！`
+      }
+    };
+
+    const QUIZ_ANSWERS = {
+      q1: {
+        correct: 1,
+        okMsg: `答對了！第一段就是全文的「總綱」，先交代作者視力好（明察秋毫）又愛細心觀察小物，才常常獲得「物外之趣」。`,
+        errMsgs: [
+          `再看一次原文：「見藐小微物，必細察其紋理，故時有物外之趣。」重點不是抓昆蟲來養，而是「細心觀察」帶來樂趣喔。`,
+          ``,
+          `「張目對日，明察秋毫」是自豪地說明自己童年視力極好，並沒有感到困擾或驚恐喔！`
+        ]
+      },
+      q2: {
+        correct: 1,
+        okMsg: `沒錯！抬頭看到脖子都僵硬了，代表作者已經完全沉浸在「夏蚊變白鶴」的想像世界裡，忘記身體的痠痛。`,
+        errMsgs: [
+          `作者並非在用科學方法測量速度，而是把蚊子「私擬作群鶴舞空」，這是一場浪漫的想像遊戲。`,
+          ``,
+          `課文前一句寫「或千或百，果然鶴也」，可見蚊子數量很多，作者看得非常入迷，一點也不無聊。`
+        ]
+      },
+      q3: {
+        correct: 1,
+        okMsg: `全對！「為」念 ㄨㄟˋ（因為），「強」念 ㄐㄧㄤˋ（僵硬），「唳」念 ㄌㄧˋ（鳥高聲鳴叫），三個重要字音一次過關！`,
+        errMsgs: [
+          `小心破音字陷阱！「項為之強」是「脖子因為這件事而僵硬」，所以要念 ㄨㄟˋ 和 ㄐㄧㄤˋ；「唳」念 ㄌㄧˋ。`,
+          ``,
+          `「強」在這裡當「僵硬」解，不念 ㄑㄧㄤˇ（勉強）；「唳」念 ㄌㄧˋ，不念 ㄌㄟˋ。`
+        ]
+      },
+      q4: {
+        correct: 0,
+        okMsg: `完全正確！「素」是白色（白蚊帳），「徐」是緩慢（慢慢噴煙，才不會把蚊子嚇跑或燻死，煙霧才像青雲）。`,
+        errMsgs: [
+          ``,
+          `「素」在這裡指顏色（白色的），就像「素衣」；而「徐」是「慢慢地」，慢慢噴煙才能營造雲霧繚繞的感覺。`,
+          `文言文裡的「素」常指白色、本色，「徐」是副詞「慢慢地」（例如「清風徐來」），可不是人名喔！`
+        ]
+      },
+      q5: {
+        correct: 1,
+        okMsg: `太棒了！這正是第二段的精髓：發揮豐富的想像力，把平凡吵人的蚊子譬喻成優雅的白鶴，讓日常小事充滿新奇樂趣。`,
+        errMsgs: [
+          `作者並沒有要批判蚊子，也沒有刻意拿大小作對比來貶低蚊子，而是欣賞蚊子變成鶴的新奇趣味。`,
+          ``,
+          `作者並不是像科學家一樣做數據記錄，「或千或百」只是形容很多，重點在於把蚊子想像成白鶴的創意。`
+        ]
+      },
+      q6: {
+        correct: 1,
+        okMsg: `體會得真好！「怡然稱快」就是內心安適愉快、忍不住拍手叫好，充滿童年成功造出「青雲白鶴」奇景的喜悅。`,
+        errMsgs: [
+          `驚恐嚇到是第四段遇見癩蝦蟆時的「呀然驚恐」；「怡然」是快樂舒暢的意思喔！`,
+          ``,
+          `作者自己故意「徐噴以煙」製造雲霧，玩得超得意，絕對不是在抱怨煙嗆鼻！`
+        ]
+      }
+    };
+
+    const STAGE_DESCRIPTIONS = {
+      1: {
+        caption: `目前畫境：第一幕・戶外「夏蚊成雷」—— 蚊群飛舞，嗡嗡聲如雷鳴。`,
+        compare: `<strong>現實所見：</strong>成群的夏蚊發出嗡嗡噪聲。<br><strong>想像轉化：</strong>聲音被誇飾為「雷鳴」，心裡開始把牠們想像成空中飛舞的群鶴（私擬作群鶴舞空）。`
+      },
+      2: {
+        caption: `目前畫境：第二幕・室內「留蚊素帳，徐噴以煙」—— 白色蚊帳化作畫布，煙霧緩緩升起。`,
+        compare: `<strong>現實所見：</strong>把蚊子留在白色蚊帳（素帳）裡，用煙慢慢噴出。<br><strong>想像轉化：</strong>白帳配上淡淡青煙，正好為蚊群搭好「青雲」的舞台！`
+      },
+      3: {
+        caption: `目前畫境：第三幕・化境「青雲白鶴觀」—— 蚊子沖煙飛鳴，果如鶴唳雲端，怡然稱快！`,
+        compare: `<strong>現實所見：</strong>蚊子衝著煙霧飛舞嗡嗡叫。<br><strong>想像轉化：</strong>化身為白鶴在青雲間展翅高鳴（鶴唳雲端），讓作者高興叫好（怡然稱快）。`
+      }
+    };
+
+    // =========================================================================
+    // 2. Application State & Persistence (notebookAppApi)
+    // =========================================================================
+    const appState = {
+      seenGloss: ['p1_yu', 'p2_leiming'],
+      activeP1: 'p1_yu',
+      activeP2: 'p2_leiming',
+      trans1Open: false,
+      trans2Open: false,
+      inkStage: 1,
+      smokeLevel: 0,
+      quizCorrect: {},
+      creativeNote: ''
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments without host shim
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.seenGloss)) appState.seenGloss = saved.seenGloss;
+            if (typeof saved.activeP1 === 'string') appState.activeP1 = saved.activeP1;
+            if (typeof saved.activeP2 === 'string') appState.activeP2 = saved.activeP2;
+            if (typeof saved.trans1Open === 'boolean') appState.trans1Open = saved.trans1Open;
+            if (typeof saved.trans2Open === 'boolean') appState.trans2Open = saved.trans2Open;
+            if (typeof saved.inkStage === 'number') appState.inkStage = saved.inkStage;
+            if (typeof saved.smokeLevel === 'number') appState.smokeLevel = saved.smokeLevel;
+            if (saved.quizCorrect && typeof saved.quizCorrect === 'object') {
+              appState.quizCorrect = saved.quizCorrect;
+            }
+            if (typeof saved.creativeNote === 'string') appState.creativeNote = saved.creativeNote;
+          }
+        }
+      } catch (err) {
+        // Graceful fallback to initial state
+      }
+    }
+
+    function updateProgressMetrics() {
+      const totalClickable = Object.keys(GLOSS_DATA).length;
+      const seenCount = appState.seenGloss.filter(function(k) { return Boolean(GLOSS_DATA[k]); }).length;
+
+      const glossEl = document.getElementById('stat-gloss');
+      if (glossEl) glossEl.textContent = seenCount + ' / ' + totalClickable;
+
+      const labLabels = { 1: '實景：夏蚊', 2: '搭景：噴煙', 3: '化境：白鶴' };
+      const labEl = document.getElementById('stat-lab');
+      if (labEl) labEl.textContent = labLabels[appState.inkStage] || '實景：夏蚊';
+
+      const correctCount = Object.keys(appState.quizCorrect).filter(function(k) {
+        return appState.quizCorrect[k] === true;
+      }).length;
+      const quizEl = document.getElementById('stat-quiz');
+      if (quizEl) quizEl.textContent = correctCount + ' / 6';
+    }
+
+    // =========================================================================
+    // 3. Interactive Gloss Reader & Translations
+    // =========================================================================
+    function renderGlossInspector(key) {
+      const item = GLOSS_DATA[key];
+      if (!item) return;
+
+      const pPrefix = item.para === 1 ? 'p1' : 'p2';
+      const termEl = document.getElementById(pPrefix + '-term');
+      const phonEl = document.getElementById(pPrefix + '-phonetic');
+      const meanEl = document.getElementById(pPrefix + '-meaning');
+      const tipEl = document.getElementById(pPrefix + '-tip');
+
+      if (termEl) termEl.textContent = item.term;
+      if (phonEl) phonEl.textContent = item.phonetic;
+      if (meanEl) meanEl.textContent = item.meaning;
+      if (tipEl) tipEl.textContent = item.tip;
+
+      // Update active states within that paragraph
+      const allKeysInPara = Object.keys(GLOSS_DATA).filter(function(k) {
+        return GLOSS_DATA[k].para === item.para;
+      });
+      allKeysInPara.forEach(function(k) {
+        const inlineBtn = document.querySelector('[data-gloss="' + k + '"]');
+        const chipBtn = document.querySelector('[data-chip="' + k + '"]');
+        const isCurrent = (k === key);
+        const isSeen = appState.seenGloss.indexOf(k) !== -1;
+
+        if (inlineBtn) {
+          inlineBtn.classList.toggle('active', isCurrent);
+          inlineBtn.classList.toggle('seen', isSeen);
+        }
+        if (chipBtn) {
+          chipBtn.classList.toggle('active', isCurrent);
+        }
+      });
+    }
+
+    function selectGloss(key) {
+      const item = GLOSS_DATA[key];
+      if (!item) return;
+
+      if (appState.seenGloss.indexOf(key) === -1) {
+        appState.seenGloss.push(key);
+      }
+      if (item.para === 1) {
+        appState.activeP1 = key;
+      } else {
+        appState.activeP2 = key;
+      }
+
+      renderGlossInspector(key);
+      updateProgressMetrics();
+      persistState();
+    }
+
+    function applyTranslationState(paraNum, isOpen) {
+      const drawer = document.getElementById('trans-drawer-' + paraNum);
+      const btn = document.getElementById('btn-trans-' + paraNum);
+      if (drawer) drawer.hidden = !isOpen;
+      if (btn) {
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen
+          ? ('隱藏第' + (paraNum === 1 ? '一' : '二') + '段白話語譯')
+          : ('顯示第' + (paraNum === 1 ? '一' : '二') + '段白話語譯');
+      }
+    }
+
+    function toggleTranslation(paraNum) {
+      if (paraNum === 1) {
+        appState.trans1Open = !appState.trans1Open;
+        applyTranslationState(1, appState.trans1Open);
+      } else {
+        appState.trans2Open = !appState.trans2Open;
+        applyTranslationState(2, appState.trans2Open);
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // 4. Quiz Interactions
+    // =========================================================================
+    function renderQuizFeedback(qId, optIndex, clickedBtn) {
+      const data = QUIZ_ANSWERS[qId];
+      if (!data) return;
+
+      const box = document.getElementById('quiz-box-' + qId);
+      const fb = document.getElementById('feedback-' + qId);
+      if (box) {
+        const buttons = box.querySelectorAll('.quiz-opt-btn');
+        buttons.forEach(function(b) {
+          b.classList.remove('correct', 'wrong');
+        });
+      }
+
+      const isRight = optIndex === data.correct;
+      if (clickedBtn) {
+        clickedBtn.classList.add(isRight ? 'correct' : 'wrong');
+      }
+      if (fb) {
+        fb.hidden = false;
+        fb.classList.remove('is-success', 'is-error');
+        fb.classList.add(isRight ? 'is-success' : 'is-error');
+        fb.textContent = isRight ? data.okMsg : (data.errMsgs[optIndex] || '再仔細讀讀課文線索喔！');
+      }
+    }
+
+    function answerQuiz(qId, optIndex, btnEl) {
+      const data = QUIZ_ANSWERS[qId];
+      if (!data) return;
+      renderQuizFeedback(qId, optIndex, btnEl);
+      appState.quizCorrect[qId] = (optIndex === data.correct);
+      updateProgressMetrics();
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. Creative Note & Inline Two-Step Reset
+    // =========================================================================
+    function fillPromptIdea(text) {
+      const input = document.getElementById('creativeNoteInput');
+      if (!input) return;
+      input.value = text;
+      input.focus();
+      const status = document.getElementById('noteStatusMsg');
+      if (status) status.textContent = '已填入靈感草稿，你可以自由修改後按下「蓋章收藏筆記」。';
+    }
+
+    function renderSavedNote() {
+      const preview = document.getElementById('savedNotePreview');
+      const content = document.getElementById('savedNoteContent');
+      const input = document.getElementById('creativeNoteInput');
+
+      if (input && appState.creativeNote && input.value !== appState.creativeNote) {
+        input.value = appState.creativeNote;
+      }
+      if (preview && content) {
+        if (appState.creativeNote && appState.creativeNote.trim().length > 0) {
+          preview.hidden = false;
+          content.textContent = appState.creativeNote;
+        } else {
+          preview.hidden = true;
+          content.textContent = '';
+        }
+      }
+    }
+
+    function saveCreativeNote() {
+      const input = document.getElementById('creativeNoteInput');
+      const status = document.getElementById('noteStatusMsg');
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (text.length < 4) {
+        if (status) status.textContent = '請至少寫下 4 個字以上的想像畫面再收藏喔。';
+        input.focus();
+        return;
+      }
+      appState.creativeNote = text;
+      renderSavedNote();
+      if (status) status.textContent = '已為你的童趣筆記蓋上藏書章並保存！';
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      const status = document.getElementById('noteStatusMsg');
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認重設';
+        if (status) status.textContent = '確定要清除本單元的注釋紀錄與問答結果嗎？請再按一次按鈕。';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設本單元進度';
+
+      appState.seenGloss = ['p1_yu', 'p2_leiming'];
+      appState.activeP1 = 'p1_yu';
+      appState.activeP2 = 'p2_leiming';
+      appState.trans1Open = false;
+      appState.trans2Open = false;
+      appState.inkStage = 1;
+      appState.smokeLevel = 0;
+      appState.quizCorrect = {};
+      appState.creativeNote = '';
+
+      renderGlossInspector(appState.activeP1);
+      renderGlossInspector(appState.activeP2);
+      applyTranslationState(1, false);
+      applyTranslationState(2, false);
+      applyInkStageUI(1, 0);
+
+      ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].forEach(function(qId) {
+        const box = document.getElementById('quiz-box-' + qId);
+        const fb = document.getElementById('feedback-' + qId);
+        if (box) {
+          box.querySelectorAll('.quiz-opt-btn').forEach(function(b) {
+            b.classList.remove('correct', 'wrong');
+          });
+        }
+        if (fb) {
+          fb.hidden = true;
+          fb.textContent = '';
+        }
+      });
+
+      const input = document.getElementById('creativeNoteInput');
+      if (input) input.value = '';
+      renderSavedNote();
+      updateProgressMetrics();
+      if (status) status.textContent = '已重設所有進度，歡迎重新開始探索！';
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. Ink-Wash Canvas Simulation ("夏蚊成雷" -> "青雲白鶴觀")
+    // =========================================================================
+    const inkPalette = {
+      bg: '',
+      paper: '',
+      ink: '',
+      moss: '',
+      muted: '',
+      cinnabar: '',
+      ochre: '',
+      mist: ''
+    };
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '').replace('#', '').trim();
+      if (clean.length !== 6) return 'transparent';
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+    }
+
+    function readThemeTokensForCanvas() {
+      const styles = getComputedStyle(document.documentElement);
+      const getT = function(name) {
+        const val = styles.getPropertyValue(name);
+        return val ? val.trim() : '';
+      };
+      inkPalette.bg = getT('--surface-container-low');
+      inkPalette.paper = getT('--background');
+      inkPalette.ink = getT('--on-surface');
+      inkPalette.moss = getT('--secondary');
+      inkPalette.muted = getT('--on-surface-variant');
+      inkPalette.cinnabar = getT('--tertiary');
+      inkPalette.ochre = getT('--data-4');
+      inkPalette.mist = getT('--outline-variant');
+    }
+
+    const actors = [];
+    const wisps = [];
+    let animFrameId = null;
+
+    function initInkEntities() {
+      actors.length = 0;
+      wisps.length = 0;
+      for (let i = 0; i < 14; i++) {
+        actors.push({
+          x: 0.14 + (i * 0.056) % 0.72,
+          y: 0.22 + ((i * 37) % 52) / 100,
+          vx: (i % 2 === 0 ? 1 : -1) * (0.0005 + (i % 4) * 0.00018),
+          vy: ((i % 3) - 1) * 0.00035,
+          phase: i * 0.85,
+          scale: 0.78 + (i % 4) * 0.12
+        });
+      }
+      for (let j = 0; j < 18; j++) {
+        wisps.push({
+          x: 0.1 + (j * 0.048) % 0.8,
+          y: 0.82 - (j % 5) * 0.12,
+          r: 30 + (j % 4) * 18,
+          speed: 0.0003 + (j % 3) * 0.00015,
+          phase: j * 0.6
+        });
+      }
+    }
+
+    function applyInkStageUI(stage, smoke) {
+      const btns = [1, 2, 3];
+      btns.forEach(function(n) {
+        const b = document.getElementById('sim-step-' + n);
+        if (b) b.classList.toggle('active', n === stage);
+      });
+
+      const slider = document.getElementById('smokeSlider');
+      const pctLabel = document.getElementById('smokePercentLabel');
+      const readout = document.getElementById('canvas-smoke-readout');
+      if (slider) slider.value = String(smoke);
+      if (pctLabel) pctLabel.textContent = smoke + '%';
+      if (readout) readout.textContent = 'SMOKE ' + smoke + '%';
+
+      const desc = STAGE_DESCRIPTIONS[stage] || STAGE_DESCRIPTIONS[1];
+      const capEl = document.getElementById('canvas-stage-caption');
+      const cmpEl = document.getElementById('stage-compare-text');
+      if (capEl) capEl.textContent = desc.caption;
+      if (cmpEl) cmpEl.innerHTML = desc.compare;
+    }
+
+    function setInkStage(stage) {
+      appState.inkStage = stage;
+      if (stage === 1 && appState.smokeLevel > 25) {
+        appState.smokeLevel = 0;
+      } else if (stage === 2 && appState.smokeLevel < 45) {
+        appState.smokeLevel = 60;
+      } else if (stage === 3 && appState.smokeLevel < 65) {
+        appState.smokeLevel = 82;
+      }
+      applyInkStageUI(appState.inkStage, appState.smokeLevel);
+      updateProgressMetrics();
+      persistState();
+    }
+
+    function onSmokeInput(val) {
+      const num = parseInt(val, 10) || 0;
+      appState.smokeLevel = num;
+      if (num >= 40 && appState.inkStage === 1) {
+        appState.inkStage = 2;
+      }
+      applyInkStageUI(appState.inkStage, appState.smokeLevel);
+      updateProgressMetrics();
+      persistState();
+    }
+
+    function drawCrane(ctx, x, y, scale, wingAngle, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+
+      // White crane body silhouette with sumi ink outline
+      ctx.fillStyle = inkPalette.paper;
+      ctx.strokeStyle = inkPalette.ink;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Far wing
+      ctx.beginPath();
+      ctx.moveTo(-4, -2);
+      ctx.quadraticCurveTo(-18, -22 - wingAngle * 14, -34, -10 - wingAngle * 18);
+      ctx.quadraticCurveTo(-18, -4, -4, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Body & graceful neck
+      ctx.beginPath();
+      ctx.moveTo(-14, 4);
+      ctx.quadraticCurveTo(0, -4, 14, -2);
+      ctx.quadraticCurveTo(22, -4, 27, -10);
+      ctx.lineTo(35, -11); // beak
+      ctx.lineTo(27, -7);
+      ctx.quadraticCurveTo(18, 5, 4, 6);
+      ctx.quadraticCurveTo(-8, 6, -18, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Trailing legs
+      ctx.beginPath();
+      ctx.moveTo(-12, 6);
+      ctx.lineTo(-28, 13);
+      ctx.moveTo(-10, 7);
+      ctx.lineTo(-25, 16);
+      ctx.stroke();
+
+      // Near wing
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-8, -24 + wingAngle * 12, -24, -16 + wingAngle * 16);
+      ctx.quadraticCurveTo(-10, 2, 2, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tiny cinnabar crown dot on crane head
+      ctx.fillStyle = inkPalette.cinnabar;
+      ctx.beginPath();
+      ctx.arc(26.5, -10.5, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawMosquito(ctx, x, y, wingPhase, showSoundRing, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+
+      if (showSoundRing) {
+        const ringR = 8 + ((wingPhase * 5) % 14);
+        ctx.strokeStyle = inkPalette.moss;
+        ctx.globalAlpha = Math.max(0, 0.32 - (ringR - 8) * 0.022) * alpha;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = inkPalette.ink;
+      ctx.strokeStyle = inkPalette.ink;
+      ctx.lineWidth = 1.2;
+
+      // Body dot
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 4.2, 1.8, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fluttering wings
+      const flap = Math.sin(wingPhase * 4) * 3;
+      ctx.beginPath();
+      ctx.moveTo(-1, -1);
+      ctx.quadraticCurveTo(-6, -8 + flap, -1, -7 + flap);
+      ctx.moveTo(1, -1);
+      ctx.quadraticCurveTo(6, -8 - flap, 2, -6 - flap);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawInkMountains(ctx, w, h, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.28;
+      ctx.fillStyle = inkPalette.moss;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, h * 0.72);
+      ctx.quadraticCurveTo(w * 0.18, h * 0.56, w * 0.38, h * 0.70);
+      ctx.quadraticCurveTo(w * 0.62, h * 0.48, w * 0.85, h * 0.66);
+      ctx.lineTo(w, h * 0.60);
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawNetFrame(ctx, w, h, stage) {
+      if (stage < 2) return;
+      ctx.save();
+      // White mosquito net curtain borders ("素帳")
+      ctx.strokeStyle = inkPalette.ink;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.45;
+      ctx.strokeRect(18, 16, w - 36, h - 32);
+
+      // Soft woven curtain folds on left & right
+      ctx.fillStyle = inkPalette.paper;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.moveTo(18, 16);
+      ctx.lineTo(54, 16);
+      ctx.quadraticCurveTo(36, h * 0.5, 48, h - 16);
+      ctx.lineTo(18, h - 16);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(w - 18, 16);
+      ctx.lineTo(w - 54, 16);
+      ctx.quadraticCurveTo(w - 36, h * 0.5, w - 48, h - 16);
+      ctx.lineTo(w - 18, h - 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderInkScene(timeMs) {
+      const canvas = document.getElementById('inkSceneCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = canvas.clientWidth || 560;
+      const ch = canvas.clientHeight || 350;
+      if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Clear with warm paper wash
+      ctx.fillStyle = inkPalette.bg;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const t = (timeMs || 0) * 0.001;
+      const stage = appState.inkStage;
+      const smokeFrac = appState.smokeLevel / 100;
+
+      // Background subtle ink mountains appear in Stage 3
+      drawInkMountains(ctx, cw, ch, stage === 3 ? 1 : smokeFrac * 0.25);
+
+      // Draw drifting ink-smoke clouds ("徐噴以煙" -> "青雲")
+      if (smokeFrac > 0.02 || stage >= 2) {
+        const activeSmoke = Math.max(smokeFrac, stage === 3 ? 0.75 : 0.15);
+        wisps.forEach(function(wisp) {
+          wisp.y -= wisp.speed * (0.4 + activeSmoke);
+          if (wisp.y < 0.08) wisp.y = 0.92;
+          const wx = (wisp.x + Math.sin(t * 0.7 + wisp.phase) * 0.03) * cw;
+          const wy = wisp.y * ch;
+          const rad = wisp.r * (0.85 + activeSmoke * 0.6);
+
+          const grad = ctx.createRadialGradient(wx, wy, 2, wx, wy, rad);
+          const smokeHex = stage === 3 ? inkPalette.moss : inkPalette.muted;
+          grad.addColorStop(0, hexToRgba(smokeHex, 0.16 * activeSmoke));
+          grad.addColorStop(1, hexToRgba(smokeHex, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(wx, wy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Draw mosquito net frame ("素帳")
+      drawNetFrame(ctx, cw, ch, stage);
+
+      // Update & draw actors (mosquitoes -> cranes)
+      actors.forEach(function(act, idx) {
+        act.x += act.vx;
+        act.y += act.vy + Math.sin(t * 1.4 + act.phase) * 0.0004;
+        if (act.x < 0.10 || act.x > 0.90) act.vx *= -1;
+        if (act.y < 0.14 || act.y > 0.80) act.vy *= -1;
+
+        const px = act.x * cw;
+        const py = act.y * ch;
+
+        if (stage === 3) {
+          const wingAngle = Math.sin(t * 3.2 + act.phase);
+          drawCrane(ctx, px, py, act.scale * 0.85, wingAngle, 0.95);
+        } else {
+          const showRing = stage === 1 && idx % 2 === 0;
+          drawMosquito(ctx, px, py, t * 2.5 + act.phase, showRing, 0.88);
+        }
+      });
+
+      // Stage callout stamp in top-left of canvas
+      ctx.save();
+      ctx.fillStyle = inkPalette.ink;
+      ctx.font = '600 13px "Noto Serif TC", serif';
+      const titleMap = {
+        1: '【實景】夏蚊成雷',
+        2: '【造境】留蚊素帳，徐噴以煙',
+        3: '【化境】青雲白鶴，鶴唳雲端'
+      };
+      ctx.fillText(titleMap[stage] || titleMap[1], 28, 36);
+      ctx.restore();
+
+      animFrameId = requestAnimationFrame(renderInkScene);
+    }
+
+    // =========================================================================
+    // 7. Scroll Reveal & Initialization
+    // =========================================================================
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      readThemeTokensForCanvas();
+      initInkEntities();
+      await loadPersistedState();
+
+      renderGlossInspector(appState.activeP1);
+      renderGlossInspector(appState.activeP2);
+      applyTranslationState(1, appState.trans1Open);
+      applyTranslationState(2, appState.trans2Open);
+      applyInkStageUI(appState.inkStage, appState.smokeLevel);
+      renderSavedNote();
+
+      // Restore answered correct quizzes visually
+      Object.keys(appState.quizCorrect).forEach(function(qId) {
+        if (appState.quizCorrect[qId] === true && QUIZ_ANSWERS[qId]) {
+          const box = document.getElementById('quiz-box-' + qId);
+          if (box) {
+            const opts = box.querySelectorAll('.quiz-opt-btn');
+            const correctIdx = QUIZ_ANSWERS[qId].correct;
+            if (opts[correctIdx]) {
+              renderQuizFeedback(qId, correctIdx, opts[correctIdx]);
+            }
+          }
+        }
+      });
+
+      updateProgressMetrics();
+      initScrollReveal();
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        renderInkScene(0);
+        cancelAnimationFrame(animFrameId);
+      } else {
+        animFrameId = requestAnimationFrame(renderInkScene);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
