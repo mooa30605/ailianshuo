@@ -241,6 +241,9 @@ loadP();
 const stateOf=n=>P.lit[n]?"lit":P.opened[n]?"ink":"line";
 function send(o){if(!ENDPOINT||!who||who.trial)return;try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({cls:who.cls,seat:who.seat,ts:new Date().toISOString()},o)),keepalive:true}).catch(()=>{})}catch(e){}}
 
+/* 若是從對話裡的預覽網址打開（claudeusercontent.com），學習網頁會找不到：提醒改用正式網址 */
+if(/claudeusercontent\.com$/.test(location.hostname)){const d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99;background:#a8432f;color:#fff;padding:10px 16px;font-size:18px;text-align:center";
+ d.innerHTML='這是預覽網址，學習網頁會打不開。請改用正式網址：<a style="color:#ffe9b0;font-weight:700" href="https://mooa30605.github.io/ailianshuo/ertong/">mooa30605.github.io/ailianshuo/ertong</a>';document.body.append(d)}
 /* ===== 登入 ===== */
 function openLogin(){$("lCls").value=who?who.cls:"";$("lSeat").value=who?who.seat:"";$("lErr").textContent="";$("login").classList.add("open");$("lCls").focus()}
 $("lForm").onsubmit=e=>{e.preventDefault();const c=$("lCls").value.trim(),s=$("lSeat").value.trim();
