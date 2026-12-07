@@ -80,7 +80,7 @@ button{font:inherit;cursor:pointer}
 <div id="stage" aria-label="兒時記趣院落地圖"></div>
 <div id="say"></div>
 <div id="top"><h1 id="h1" aria-label="兒時記趣的異想天地"></h1><span id="count"></span><span class="sp"></span><button class="chip" id="who">登入</button></div>
-<div id="ctrl"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="rl" aria-label="向左轉">↺</button><button id="rr" aria-label="向右轉">↻</button><button id="home" aria-label="回到全景">⌂</button></div>
+<div id="ctrl"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="rl" aria-label="向左轉">↺</button><button id="rr" aria-label="向右轉">↻</button><button id="home" aria-label="回到全景">⌂</button><button id="snd" aria-label="音樂與音效開關" title="音樂與音效">🔊</button></div>
 <div id="cap"></div>
 
 <div id="panel" role="dialog" aria-labelledby="pT"><button class="x" id="pX" aria-label="關閉">×</button>
@@ -153,6 +153,82 @@ function brush(text,size,o){o=o||{};const chars=[...text].filter(c=>HZ[c]),n=cha
     if(q>=1&&now-t0>=durOf(st)+pause){k++;t0=now}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}}}
 const SEALNUM=["","壹","貳","參","肆","伍","陸","柒"];
 const $=id=>document.getElementById(id);
+/* ===== 聲音：全部用 WebAudio 即時合成，不需要任何音檔 ===== */
+const SND=(()=>{
+ let an=null,ctx=null,master=null,rv=null,bgm=null,sfxB=null,started=false,timer=null,nextT=0,beat=0,chordI=0,walk=2,muted=false;
+ try{muted=localStorage.getItem("ertong-v1-snd")==="0"}catch(e){}
+ const hz=m=>440*Math.pow(2,(m-69)/12),PENT=[0,2,4,7,9],last={};
+ const note=(deg,oct)=>62+oct*12+PENT[((deg%5)+5)%5]+12*Math.floor(deg/5); // D 大調五聲
+ function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ctx.destination);
+  master=ctx.createGain();master.gain.value=muted?0:1;master.connect(comp);an=ctx.createAnalyser();an.fftSize=2048;master.connect(an);
+  rv=ctx.createGain();rv.gain.value=1;const d1=ctx.createDelay(1),d2=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter();
+  d1.delayTime.value=.31;d2.delayTime.value=.47;fb.gain.value=.36;lp.type="lowpass";lp.frequency.value=2200;
+  rv.connect(d1);rv.connect(d2);d1.connect(lp);d2.connect(lp);lp.connect(fb);fb.connect(d1);fb.connect(d2);const wet=ctx.createGain();wet.gain.value=.55;lp.connect(wet);wet.connect(master);
+  bgm=ctx.createGain();bgm.gain.value=.5;bgm.connect(master);bgm.connect(rv);
+  sfxB=ctx.createGain();sfxB.gain.value=1;sfxB.connect(master);const sr=ctx.createGain();sr.gain.value=.25;sfxB.connect(sr);sr.connect(rv);return true}
+ // 基本零件
+ function tone(f0,f1,dur,type,vol,delay,dest,o){o=o||{};const t=ctx.currentTime+(delay||0),os=ctx.createOscillator(),g=ctx.createGain();os.type=type||"sine";
+  os.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const a=o.attack||.008;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let out=g;if(o.lp){const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=o.lp;os.connect(f);f.connect(g)}else os.connect(g);
+  if(o.vib){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=o.vib[0];lg.gain.value=o.vib[1];l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+dur+.1)}
+  if(o.trem){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=o.trem;lg.gain.value=vol*.6;l.connect(lg);lg.connect(g.gain);l.start(t);l.stop(t+dur+.1)}
+  g.connect(dest||sfxB);os.start(t);os.stop(t+dur+.1)}
+ function noise(dur,ft,f,q,vol,delay,dest,sweep){const t=ctx.currentTime+(delay||0),n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource();s.buffer=b;const fl=ctx.createBiquadFilter();fl.type=ft;fl.frequency.setValueAtTime(f,t);if(sweep)fl.frequency.exponentialRampToValueAtTime(sweep,t+dur);fl.Q.value=q;
+  const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.05,dur*.3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest||sfxB);s.start(t);s.stop(t+dur+.05)}
+ const bell=(f,vol,delay,len)=>{len=len||1.3;tone(f,f,len,"sine",vol,delay);tone(f*2.76,f*2.76,len*.5,"sine",vol*.25,delay);tone(f*4.1,f*4.1,len*.3,"sine",vol*.1,delay)};
+ const SFX={
+  hover:()=>tone(1318,1318,.14,"sine",.06),
+  open:()=>{tone(300,170,.2,"sine",.36);noise(.06,"bandpass",900,.9,.16);tone(600,600,.12,"sine",.06,.07)},
+  close:()=>tone(440,330,.18,"sine",.14),
+  page:()=>{noise(.42,"bandpass",1400,.7,.24,0,null,4200);noise(.25,"highpass",3000,.5,.08,.12)},
+  ready:()=>{bell(880,.16,0,1.1);bell(1318,.16,.16,1.4)},
+  pick:()=>tone(700,720,.07,"triangle",.1),
+  submit:()=>{tone(200,120,.35,"sine",.3);noise(.05,"lowpass",400,.7,.12)},
+  pass:()=>{[587,740,880,1175].forEach((f,i)=>bell(f,.15,i*.11,1.5));noise(1.2,"highpass",5000,.6,.035,.3)},
+  fail:()=>{tone(311,233,.6,"sine",.2);tone(262,196,.7,"sine",.18,.24)},
+  bloom:()=>{noise(1.3,"lowpass",300,.6,.08,0,null,2400);[784,988,1175].forEach((f,i)=>bell(f,.1,.2+i*.2,1.2))},
+  bug:()=>{for(let i=0;i<5;i++)tone(170+i*8,150,.22,"sawtooth",.09,i*.32,null,{lp:900,trem:38})},
+  growl:()=>{tone(95,55,.9,"sawtooth",.45,0,null,{lp:320,attack:.12});tone(110,60,.7,"sawtooth",.36,.7,null,{lp:300});noise(.9,"lowpass",160,.8,.25,0)},
+  tongue:()=>{noise(.07,"highpass",2500,.5,.18);tone(1000,220,.14,"square",.1,0,null,{lp:2000});tone(150,100,.3,"sine",.25,.12)},
+  shock:()=>{tone(1250,520,.2,"triangle",.14);tone(1500,700,.18,"triangle",.1,.12)},
+  croak:()=>{tone(130,90,.2,"sawtooth",.14,0,null,{lp:420});tone(125,85,.22,"sawtooth",.12,.26,null,{lp:420})},
+  crane:()=>{tone(760,1180,.9,"sine",.16,0,null,{vib:[6,18],attack:.12});tone(900,1400,.7,"sine",.08,.35,null,{vib:[7,14],attack:.1})},
+  steam:()=>{noise(1.2,"bandpass",1800,.5,.07,0,null,3200);tone(520,520,.9,"sine",.04,.1,null,{attack:.3})},
+  kid:()=>tone(640,880,.1,"sine",.12),
+  snake:()=>{noise(.8,"highpass",4500,.6,.2,0);noise(.5,"bandpass",6500,3,.06,.2)},
+  grave:()=>{bell(131,.26,0,2.2);tone(75,52,.7,"sawtooth",.07,.1,null,{lp:260});},
+  ghost:()=>{tone(540,170,1.1,"sine",.18,0,null,{trem:7,vib:[5,10]});noise(1.1,"bandpass",650,2,.08,0,null,320)},
+  tick:()=>tone(520,520,.05,"triangle",.07)
+ };
+ // 背景音樂：D 大調五聲音階，慢速、少音、帶殘響；一直循環
+ const PADS=[[-12,-5,0],[-14,-7,-2],[-10,-3,2],[-12,-5,-1]];
+ function pluck(m,t,v){const f=hz(m),o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+  o.type="triangle";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.003;lp.type="lowpass";lp.frequency.value=2000;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+  const g2=ctx.createGain();g2.gain.value=.25;o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(bgm);o.start(t);o2.start(t);o.stop(t+2.3);o2.stop(t+2.3)}
+ function flute(m,t,len,v){const f=hz(m),o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();o.type="sine";o.frequency.value=f;l.frequency.value=5;lg.gain.value=f*.006;l.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.35);g.gain.setValueAtTime(v,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(bgm);o.start(t);l.start(t);o.stop(t+len+.1);l.stop(t+len+.1)}
+ function pad(ms,t,len){ms.forEach(m=>{const f=hz(62+m),o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+3);g.gain.setValueAtTime(.045,t+len-3.5);g.gain.linearRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(bgm);o.start(t);o.stop(t+len+.1)})}
+ const BEAT=1.0;
+ function sched(){if(!ctx||ctx.state!=="running")return;while(nextT<ctx.currentTime+1.6){const t=nextT;
+   if(beat%16===0){pad(PADS[chordI%4].map(x=>x),t,17);chordI++}
+   if(beat%4===0)pluck(hz(62+PADS[(chordI+3)%4][0])>0?62+PADS[(chordI+3)%4][0]-12+12:50,t,.07);
+   if(Math.random()<.55){walk+=[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)];walk=Math.max(-2,Math.min(8,walk));pluck(note(walk,0)+12*(Math.random()<.2?1:0),t+(Math.random()<.4?.5:0),.05+Math.random()*.03)}
+   if(beat%24===12){const d=Math.floor(Math.random()*5)+2;flute(note(d,1),t,4+Math.random()*2,.045);if(Math.random()<.6)flute(note(d-1,1),t+2.8,3.6,.04)}
+   beat++;nextT+=BEAT}}
+ function start(){if(!init())return;if(ctx.state==="suspended")ctx.resume();if(started)return;started=true;nextT=ctx.currentTime+.4;timer=setInterval(sched,250)}
+ document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(!muted)ctx.resume()});
+ return{
+  start,get muted(){return muted},level(){if(!an)return 0;const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v));return m},
+  setMuted(m){muted=m;try{localStorage.setItem("ertong-v1-snd",m?"0":"1")}catch(e){}if(master)master.gain.setTargetAtTime(m?0:1,ctx.currentTime,.05);if(!m)start()},
+  play(name){if(muted||!ctx||ctx.state!=="running"||!SFX[name])return;const n=performance.now();if(last[name]&&n-last[name]<(name==="hover"?250:350))return;last[name]=n;try{SFX[name]()}catch(e){}}
+ }})();
+addEventListener("pointerdown",()=>SND.start(),{capture:true});
+addEventListener("keydown",()=>SND.start(),{capture:true});
+
 const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
 /* ===== 學生與進度 ===== */
@@ -175,6 +251,7 @@ $("lForm").onsubmit=e=>{e.preventDefault();const c=$("lCls").value.trim(),s=$("l
 ["lCls","lSeat"].forEach(id=>$(id).oninput=()=>$("lErr").textContent="");
 $("lTry").onclick=()=>{who={cls:"試玩",seat:"0",trial:true};loadP();$("login").classList.remove("open");refresh();if(view)view()};
 $("who").onclick=openLogin;
+{const sb=$("snd"),up=()=>{sb.textContent=SND.muted?"🔇":"🔊";sb.setAttribute("aria-pressed",String(!SND.muted))};up();sb.onclick=()=>{SND.setMuted(!SND.muted);up();if(!SND.muted)setTimeout(()=>SND.play("tick"),120)}}
 
 /* ===== 面板 ===== */
 let cur=0,view=null,celebrate=null,goto=null,showName=null;
@@ -195,15 +272,15 @@ function fillPanel(n){const u=U(n),st=stateOf(n),r=P.read[n]||0;
  if(st!=="lit")mk(need>0?"✍️ 開始挑戰（還要讀 "+mmss(need)+"）":"✍️ 開始挑戰","cin",()=>openQuiz(n),need>0);
  else{if(n===4)mk("🐸 重看奇想動畫","",()=>{closePanel();celebrate&&celebrate(4,true)});else mk("✨ 再看一次","",()=>{closePanel();celebrate&&celebrate(n,true)})}
  $("pNote").textContent=st==="lit"?"可以再讀網頁複習；網頁裡的小問答也記得做完喔。":"網頁裡的小問答也要做喔。挑戰共 4 題，要全對才會點亮，可以一直重考。"}
-function openPanel(n){if(!who){openLogin();return}cur=n;fillPanel(n);$("panel").classList.add("open");if(goto)goto(n);if(showName)showName(n)}
-function closePanel(){const was=cur;cur=0;if(showName&&was)showName(null);$("panel").classList.remove("open");$("pT").dataset.n=""}
+function openPanel(n){if(!who){openLogin();return}SND.play("open");cur=n;fillPanel(n);$("panel").classList.add("open");if(goto)goto(n);if(showName)showName(n)}
+function closePanel(){const was=cur;if(was)SND.play("close");cur=0;if(showName&&was)showName(null);$("panel").classList.remove("open");$("pT").dataset.n=""}
 $("pX").onclick=closePanel;
 
 /* ===== 閱讀網頁＋計時 ===== */
 let rn=0,rTimer=null,popped=false;
-function openReader(n){rn=n;const u=U(n);P.opened[n]=true;saveP();if(view)view();refresh();
+function openReader(n){SND.play("page");rn=n;const u=U(n);P.opened[n]=true;saveP();if(view)view();refresh();
  $("rT").textContent=String(n).padStart(2,"0")+" "+u.place+"・"+u.title;$("rframe").src=encodeURI(u.file);$("rPop").href=encodeURI(u.file);popped=false;$("reader").classList.add("open");tickR();
- clearInterval(rTimer);rTimer=setInterval(()=>{if(document.hidden&&!popped)return;P.read[rn]=(P.read[rn]||0)+1;if(P.read[rn]%5===0)saveP();tickR()},1000)}
+ clearInterval(rTimer);rTimer=setInterval(()=>{if(document.hidden&&!popped)return;P.read[rn]=(P.read[rn]||0)+1;if(P.read[rn]%5===0)saveP();if(P.read[rn]===READ_NEED&&!P.lit[rn])SND.play("ready");tickR()},1000)}
 function tickR(){const r=P.read[rn]||0,lit=P.lit[rn];$("rTime").textContent=lit?"已點亮，可以複習":"已讀 "+mmss(Math.min(r,READ_NEED))+" / 2:00";$("rBar").style.width=Math.min(100,r/READ_NEED*100)+"%";$("rQuiz").disabled=lit||r<READ_NEED;$("rQuiz").hidden=!!lit}
 function closeReader(){clearInterval(rTimer);saveP();$("reader").classList.remove("open");$("rframe").src="about:blank";refresh()}
 $("rBack").onclick=closeReader;$("rPop").onclick=()=>{popped=true};$("rQuiz").onclick=()=>{const n=rn;closeReader();openQuiz(n)};
@@ -216,7 +293,7 @@ function openQuiz(n){if((P.read[n]||0)<READ_NEED)return;closePanel();const u=U(n
  $("qT").textContent=String(n).padStart(2,"0")+" "+u.place+"・挑戰";$("qS").textContent="4 題全部答對，"+u.place+"就會點亮。";
  const F=$("qForm");F.replaceChildren();
  qs.items.forEach((it,i)=>{const d=document.createElement("div");d.className="q";const p=document.createElement("p");p.textContent=(i+1)+". "+it.q.q;d.append(p);
-  it.order.forEach((oi,k)=>{const l=document.createElement("label");const r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=oi;r.onchange=()=>$("qErr").textContent="";const s=document.createElement("span");s.textContent="("+"ABCD"[k]+") "+it.q.o[oi];l.append(r,s);d.append(l)});
+  it.order.forEach((oi,k)=>{const l=document.createElement("label");const r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=oi;r.onchange=()=>{$("qErr").textContent="";SND.play("pick")};const s=document.createElement("span");s.textContent="("+"ABCD"[k]+") "+it.q.o[oi];l.append(r,s);d.append(l)});
   const v=document.createElement("div");v.className="verdict";d.append(v);it.el=d;it.v=v;F.append(d)});
  $("qErr").textContent="";const B=$("qBtns");B.replaceChildren();const b=document.createElement("button");b.className="btn cin";b.type="button";b.textContent="交卷";b.onclick=grade;B.append(b);
  $("quiz").classList.add("open");$("quiz").querySelector(".card").scrollTop=0}
@@ -224,6 +301,7 @@ function grade(){const n=qs.n,ans=[];let miss=-1;
  qs.items.forEach((it,i)=>{const c=$("qForm").querySelector("input[name=q"+i+"]:checked");if(!c&&miss<0)miss=i;ans.push(c?+c.value:null)});
  if(miss>=0){$("qErr").textContent="第 "+(miss+1)+" 題還沒選答案喔。";qs.items[miss].el.scrollIntoView({block:"center",behavior:"smooth"});return}
  const res=qs.items.map((it,i)=>({n:it.q.n,chosen:"ABCD"[ans[i]],ok:ans[i]===it.q.a,concept:it.q.c}));const right=res.filter(r=>r.ok).length,pass=right===res.length;
+SND.play("submit");setTimeout(()=>SND.play(pass?"pass":"fail"),380);
  P.att[n]=(P.att[n]||0)+1;P.best[n]=Math.max(P.best[n]||0,right*25);const readSec=P.read[n]||0;
  P.log.push({n,t:Date.now(),right,res:res.map(r=>r.chosen).join("")});if(P.log.length>200)P.log.shift();
  send({type:"attempt",unit:n,place:U(n).place,attempt:P.att[n],correct:right,score:right*25,pass,readSec,answers:res});
@@ -504,7 +582,7 @@ function init3D(){
 
  // ===== 標籤 =====
  const tags={};let hovered=null;
- function setHover(n){if(n===hovered)return;if(hovered&&hovered!==cur){const b=U(hovered)._bw;b.svg.classList.remove("on");b.reset()}hovered=n;if(n){const b=U(n)._bw;b.svg.classList.add("on");if(n!==cur)b.play(1600)}}
+ function setHover(n){if(n===hovered)return;if(n)SND.play("hover");if(hovered&&hovered!==cur){const b=U(hovered)._bw;b.svg.classList.remove("on");b.reset()}hovered=n;if(n){const b=U(n)._bw;b.svg.classList.add("on");if(n!==cur)b.play(1600)}}
  showName=n=>{UNITS.forEach(u=>{if(u.n!==n&&u.n!==hovered){u._bw.svg.classList.remove("on")}});if(n){const b=U(n)._bw;b.svg.classList.add("on");if(n!==hovered)b.play(1600)}};
  UNITS.forEach(u=>{const el=document.createElement("div");el.className="tag";el.onclick=e=>{e.stopPropagation();openPanel(u.n)};stage.append(el);
   const bw=brush(u.place,44);const seal=document.createElement("div");seal.className="seal";seal.textContent=SEALNUM[u.n];el.append(bw.svg,seal);el.setAttribute("aria-label",String(u.n).padStart(2,"0")+" "+u.place);
@@ -552,13 +630,13 @@ function init3D(){
  const hazMove=e=>{ray.setFromCamera(ndc(e.clientX,e.clientY),camera);const o=new T.Vector3();curW=ray.ray.intersectPlane(gp0,o)?o:null};
  stage.addEventListener("pointermove",hazMove);stage.addEventListener("pointerdown",hazMove);stage.addEventListener("pointerleave",()=>{curW=null});
  stage.addEventListener("pointerup",e=>{if(e.pointerType==="touch")curW=null});
- $("zin").onclick=()=>{zoomGoal=Math.min(3.2,zoomGoal*1.25)};$("zout").onclick=()=>{zoomGoal=Math.max(.7,zoomGoal/1.25)};
+ $("zin").onclick=()=>{SND.play("tick");zoomGoal=Math.min(3.2,zoomGoal*1.25)};$("zout").onclick=()=>{zoomGoal=Math.max(.7,zoomGoal/1.25)};
  $("rl").onclick=()=>{angleGoal-=Math.PI/8};$("rr").onclick=()=>{angleGoal+=Math.PI/8};$("home").onclick=()=>{focusGoal.copy(HOME.f);zoomGoal=1;angleGoal=-.42;saved=null};
  goto=n=>{const u=U(n);if(!saved)saved={f:focusGoal.clone(),z:zoomGoal};focusGoal.set(u.pos[0]+(innerWidth>640?3:0),1,u.pos[1]+(innerWidth>640?0:3));zoomGoal=Math.max(zoomGoal,1.6);kidGo(u.pos[0]+1.6,u.pos[1]+3.4)};
 
  // ===== 小沈復 =====
  const QUOTES=["余憶童稚時，能張目對日，明察秋毫。","見藐小微物，必細察其紋理。","夏蚊成雷，私擬作群鶴舞空。","蹲其身，使與臺齊，定神細視。","神遊其中，怡然自得。","昂首觀之，項為之強。"];let qi=0;
- const sayEl=$("say");let sayT=0;function speak(){sayEl.textContent=QUOTES[qi++%QUOTES.length];sayEl.classList.add("show");sayT=4;kidJump=.6}
+ const sayEl=$("say");let sayT=0;function speak(){SND.play("kid");sayEl.textContent=QUOTES[qi++%QUOTES.length];sayEl.classList.add("show");sayT=4;kidJump=.6}
  let kidTarget=null,kidJump=0,kidFace=1;function kidGo(x,z){kidTarget=new T.Vector3(x,0,z)}
 
  // ===== 點亮動畫 =====
@@ -566,22 +644,23 @@ function init3D(){
  let seq=null;
  const rebloom=(n,go)=>{const gw=glows[n];gw.flowers.forEach(f=>f.g.scale.setScalar(.001));gw.bloom=go?0:-1};
  celebrate=(n,replay)=>{const u=U(n);rebloom(n,n!==4);if(n===4){startSeq();return}
-  focusGoal.set(u.pos[0],1,u.pos[1]);zoomGoal=1.9;saved={f:HOME.f.clone(),z:1};camBack=5.5;doBurst(u.pos[0],u.pos[1]);caption(u.line,5);kidJump=.7;
-  if(n===3)cranes.forEach((c,i)=>{c.m.visible=true;c.enter=1+i*.3});
+  focusGoal.set(u.pos[0],1,u.pos[1]);zoomGoal=1.9;saved={f:HOME.f.clone(),z:1};camBack=5.5;doBurst(u.pos[0],u.pos[1]);caption(u.line,5);kidJump=.7;SND.play("bloom");
+  if(n===3){cranes.forEach((c,i)=>{c.m.visible=true;c.enter=1+i*.3});setTimeout(()=>SND.play("crane"),700)}
+  if(n===7)setTimeout(()=>SND.play("steam"),600);
   if(UNITS.every(x=>P.lit[x.n])&&!replay)setTimeout(()=>{caption("七處院落全部點亮！別院的竹籬也亮起來了。",5);focusGoal.set(8,1,3);zoomGoal=.9;doBurst(17.5,7.7);view()},5800)};
  function startSeq(){const p=parts[4],o=p.g.position;seq={t:0,stage:0};closePanel();toad.visible=true;
   saved={f:HOME.f.clone(),z:1};camBack=0;focusGoal.set(o.x,.8,o.z+.3);zoomGoal=2.9;kidGo(o.x+1.2,o.z+2.4);
   bugs[0].position.set(o.x-.35,.56,o.z+.35);bugs[1].position.set(o.x+.35,.56,o.z+.35);bugs.forEach(b=>{b.visible=true;b.scale.set(.5,.33,1)});
-  toad.position.set(o.x+.2,.5,o.z-.6);toad.scale.set(.01,.01,1);caption("一日，見二蟲鬥草間，觀之，興正濃。",3)}
+  toad.position.set(o.x+.2,.5,o.z-.6);toad.scale.set(.01,.01,1);caption("一日，見二蟲鬥草間，觀之，興正濃。",3);SND.play("bug")}
  function stepSeq(dt){const s=seq,p=parts[4],o=p.g.position;s.t+=dt;const t=s.t;
   if(t<3){bugs.forEach((b,i)=>{const sg=i?1:-1;b.position.x=o.x+sg*(.18+Math.abs(Math.sin(t*6))*.2);b.position.y=.56+Math.abs(Math.sin(t*9+i))*.08})}
-  if(t>=3&&s.stage<1){s.stage=1;caption("忽有龐然大物，拔山倒樹而來——",3)}
+  if(t>=3&&s.stage<1){s.stage=1;caption("忽有龐然大物，拔山倒樹而來——",3);SND.play("growl")}
   if(t>=3&&t<5.5){const q=Math.min(1,(t-3)/1.6),hgt=.05+q*3.1;toad.scale.set(hgt*1.3,hgt,1);toad.position.y=.5;shake=q<1?.25:.08;
    p.grass.forEach((g,i)=>g.rotation.z=g.userData.base+Math.sin(t*20+i)*.5*q)}
-  if(t>=5.5&&s.stage<2){s.stage=2;shake=0;caption("蓋一癩蝦蟆也。舌一吐而二蟲盡為所吞。",3.2);bugs.forEach(b=>b.visible=false);p.grass.forEach(g=>g.rotation.z=g.userData.base)}
+  if(t>=5.5&&s.stage<2){s.stage=2;shake=0;SND.play("tongue");caption("蓋一癩蝦蟆也。舌一吐而二蟲盡為所吞。",3.2);bugs.forEach(b=>b.visible=false);p.grass.forEach(g=>g.rotation.z=g.userData.base)}
   if(t>=5.5&&t<6.2){toad.scale.y=3.15*(1+Math.sin((t-5.5)*20)*.06)}
-  if(t>=7.2&&s.stage<3){s.stage=3;caption("余年幼，方出神，不覺呀然驚恐。",2.6);kidJump=.8}
-  if(t>=9.8&&s.stage<4){s.stage=4;caption("神定，捉蝦蟆，鞭數十，驅之別院。",4);s.from=toad.position.clone()}
+  if(t>=7.2&&s.stage<3){s.stage=3;caption("余年幼，方出神，不覺呀然驚恐。",2.6);kidJump=.8;SND.play("shock")}
+  if(t>=9.8&&s.stage<4){s.stage=4;SND.play("croak");caption("神定，捉蝦蟆，鞭數十，驅之別院。",4);s.from=toad.position.clone()}
   if(t>=9.8){const q=Math.min(1,(t-9.8)/4.5),hgt=3.15-(3.15-.55)*Math.min(1,q*3);toad.scale.set(hgt*1.3,hgt,1);
    const to=new T.Vector3(17.5,0,8);toad.position.lerpVectors(s.from,to,q);toad.position.y=Math.abs(Math.sin(q*Math.PI*7))*2.2*(1-q*.5);
    focusGoal.set(toad.position.x,1,toad.position.z);zoomGoal=1.5;kidGo(toad.position.x-2,toad.position.z+2)}
@@ -610,7 +689,7 @@ function init3D(){
    g.motes.forEach(o=>{const q=(clock*.12+o.ph)%1;o.m.position.set(u.pos[0]+Math.cos(o.a+clock*.2)*2.6+Math.sin(q*9)*.3,4.5-q*4.4,u.pos[1]+Math.sin(o.a+clock*.2)*2.2);o.m.material.rotation=q*6;o.m.material.opacity=Math.sin(q*Math.PI)})});
   for(let i=burst.length-1;i>=0;i--){const b=burst[i];b.t+=dt;b.m.position.x+=b.v[0]*dt;b.m.position.z+=b.v[2]*dt;b.m.position.y+=(b.v[1]-b.t*4)*dt;b.m.material.opacity=Math.max(0,1-b.t/1.6);if(b.t>1.6){scene.remove(b.m);burst.splice(i,1)}}
   if(capT>0){capT-=dt;if(capT<=0)cap.classList.remove("show")}
-  hazCD-=dt;hazards.forEach(h=>{const near=!!curW&&Math.hypot(curW.x-h.x,curW.z-h.z)<4.4,was=h.t;h.t=near?1:0;if(near&&!was&&(hazCD<=0||hazLast!==h.k)){caption(h.msg,2.4);hazCD=1.6;hazLast=h.k}
+  hazCD-=dt;hazards.forEach(h=>{const near=!!curW&&Math.hypot(curW.x-h.x,curW.z-h.z)<4.4,was=h.t;h.t=near?1:0;if(near&&!was&&(hazCD<=0||hazLast!==h.k)){caption(h.msg,2.4);SND.play(h.k);hazCD=1.6;hazLast=h.k}
    h.v+=(h.t-h.v)*Math.min(1,dt*(h.t?10:4));const q=h.v,sc=Math.max(.001,q*(1+.14*Math.sin(Math.min(1,q)*Math.PI)));h.m.visible=q>.02;h.m.scale.set(h.sx*sc,h.sy*sc,1);
    h.m.position.y=h.k==="ghost"?.5*q+Math.sin(clock*2.2+h.ph)*.28*q:0;h.m.rotation.z=h.k==="snake"?Math.sin(clock*7+h.ph)*.06*q:0});
   mists.forEach(o=>{o.s.position.x=o.bx+Math.sin(clock*.15+o.ph)*1.6;o.s.position.y=o.y+Math.sin(clock*.3+o.ph)*.25});
